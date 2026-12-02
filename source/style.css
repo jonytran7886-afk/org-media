@@ -888,22 +888,26 @@ input[type=text],input[type=search],input[type=number],select,textarea{font-size
 @media print{.company-hero{background:white;color:var(--text-primary);padding:0}.company-hero h1,.company-hero p,.company-kicker{color:var(--text-primary)}.company-toc{display:none}.company-story-section{break-inside:auto}.company-story h2,.company-story h3{break-after:avoid}.company-hero:before{display:none}}
 
 /* Business Strategy & Execution Management 2027 (.biz-*) */
-.biz-header-card{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:var(--brand-primary);color:#fff;padding:24px 28px;border-radius:14px;margin-bottom:16px}
-.biz-header-main{min-width:0;flex:1}
+.biz-header-card{position:relative;overflow:hidden;display:flex;justify-content:flex-start;align-items:center;min-height:236px;background:var(--brand-primary);color:#fff;padding:26px 32px;border-radius:14px;margin-bottom:16px}
+.biz-header-banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% center;z-index:0;pointer-events:none}
+.biz-header-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,66,44,.97) 0%,rgba(19,75,50,.92) 44%,rgba(21,88,59,.45) 68%,rgba(21,88,59,.12) 100%)}
+.biz-header-card:not(.has-banner) .biz-header-scrim{display:none}
+.biz-header-main{position:relative;z-index:2;min-width:0;max-width:650px}
 .biz-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#cfe2d6;margin-bottom:8px}
 .biz-breadcrumb a{color:#e6f2eb;text-decoration:underline;text-underline-offset:2px}
 .biz-breadcrumb a:hover{color:#fff}
 .biz-header-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;color:#cde4d5;margin-bottom:4px}
-.biz-header-card h1{color:#fff;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin:0 0 6px}
-.biz-header-sub{color:#e5f0e9;font-size:14px;margin:0 0 12px;max-width:78ch}
-.biz-header-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:12px;color:#dbeae0}
+.biz-header-card h1{color:#fff;font-size:clamp(22px,2.4vw,30px);line-height:1.22;margin:0 0 6px}
+.biz-header-sub{color:#e5f0e9;font-size:14px;margin:0 0 12px;max-width:72ch}
+.biz-header-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12px;color:#dbeae0;margin-bottom:16px}
 .biz-header-meta strong{color:#fff}
 .biz-header-meta code{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.biz-header-actions{display:flex;flex-wrap:wrap;gap:8px;flex-none;justify-content:flex-end}
-.biz-header-actions .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.biz-header-actions{display:flex;flex-wrap:wrap;gap:8px}
+.biz-header-actions .btn{background:rgba(16,58,39,.72);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(4px)}
 .biz-header-actions .btn:hover{background:rgba(255,255,255,.22)}
 .biz-header-actions .btn.primary{background:#fff;color:var(--brand-primary);border-color:#fff}
 .biz-header-actions .btn.primary:hover{background:#edf5ee}
+@media(max-width:960px){.biz-header-card{padding:22px 20px;min-height:0}.biz-header-scrim{background:linear-gradient(180deg,rgba(16,66,44,.94) 0%,rgba(19,75,50,.88) 72%,rgba(21,88,59,.78) 100%)}.biz-header-banner-img{object-position:center center;opacity:.38}}
 
 .biz-nav-shell{background:var(--surface-card);border:1px solid var(--border-default);border-radius:12px;padding:12px 14px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
 .biz-nav-groups{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle)}

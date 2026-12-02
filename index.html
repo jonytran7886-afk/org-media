@@ -888,22 +888,26 @@ input[type=text],input[type=search],input[type=number],select,textarea{font-size
 @media print{.company-hero{background:white;color:var(--text-primary);padding:0}.company-hero h1,.company-hero p,.company-kicker{color:var(--text-primary)}.company-toc{display:none}.company-story-section{break-inside:auto}.company-story h2,.company-story h3{break-after:avoid}.company-hero:before{display:none}}
 
 /* Business Strategy & Execution Management 2027 (.biz-*) */
-.biz-header-card{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:var(--brand-primary);color:#fff;padding:24px 28px;border-radius:14px;margin-bottom:16px}
-.biz-header-main{min-width:0;flex:1}
+.biz-header-card{position:relative;overflow:hidden;display:flex;justify-content:flex-start;align-items:center;min-height:236px;background:var(--brand-primary);color:#fff;padding:26px 32px;border-radius:14px;margin-bottom:16px}
+.biz-header-banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% center;z-index:0;pointer-events:none}
+.biz-header-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,66,44,.97) 0%,rgba(19,75,50,.92) 44%,rgba(21,88,59,.45) 68%,rgba(21,88,59,.12) 100%)}
+.biz-header-card:not(.has-banner) .biz-header-scrim{display:none}
+.biz-header-main{position:relative;z-index:2;min-width:0;max-width:650px}
 .biz-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#cfe2d6;margin-bottom:8px}
 .biz-breadcrumb a{color:#e6f2eb;text-decoration:underline;text-underline-offset:2px}
 .biz-breadcrumb a:hover{color:#fff}
 .biz-header-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;color:#cde4d5;margin-bottom:4px}
-.biz-header-card h1{color:#fff;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin:0 0 6px}
-.biz-header-sub{color:#e5f0e9;font-size:14px;margin:0 0 12px;max-width:78ch}
-.biz-header-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:12px;color:#dbeae0}
+.biz-header-card h1{color:#fff;font-size:clamp(22px,2.4vw,30px);line-height:1.22;margin:0 0 6px}
+.biz-header-sub{color:#e5f0e9;font-size:14px;margin:0 0 12px;max-width:72ch}
+.biz-header-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12px;color:#dbeae0;margin-bottom:16px}
 .biz-header-meta strong{color:#fff}
 .biz-header-meta code{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.biz-header-actions{display:flex;flex-wrap:wrap;gap:8px;flex-none;justify-content:flex-end}
-.biz-header-actions .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.biz-header-actions{display:flex;flex-wrap:wrap;gap:8px}
+.biz-header-actions .btn{background:rgba(16,58,39,.72);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(4px)}
 .biz-header-actions .btn:hover{background:rgba(255,255,255,.22)}
 .biz-header-actions .btn.primary{background:#fff;color:var(--brand-primary);border-color:#fff}
 .biz-header-actions .btn.primary:hover{background:#edf5ee}
+@media(max-width:960px){.biz-header-card{padding:22px 20px;min-height:0}.biz-header-scrim{background:linear-gradient(180deg,rgba(16,66,44,.94) 0%,rgba(19,75,50,.88) 72%,rgba(21,88,59,.78) 100%)}.biz-header-banner-img{object-position:center center;opacity:.38}}
 
 .biz-nav-shell{background:var(--surface-card);border:1px solid var(--border-default);border-radius:12px;padding:12px 14px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
 .biz-nav-groups{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle)}
@@ -5379,7 +5383,9 @@ T\u1ED5ng t\u1EF7 tr\u1ECDng: `+R.weights.reduce((n,s)=>n+s,0)+"%"),v("[data-exp
       </div>
     </div>
   `;function E(){let $=v("#biz-channel-overview",e);M("[data-seg-metric]",$).forEach(x=>{x.onclick=()=>{p.channelMetric=x.dataset.segMetric,ht(),$.innerHTML=w(),E()}}),M("[data-open-channel]",$).forEach(x=>{x.onclick=()=>gn(x.dataset.openChannel)})}function B(){let $=v("#biz-upcoming-section",e),x=v("#biz-dash-task-filter",$);x&&(x.onchange=()=>{p.taskFilter=x.value,ht(),$.innerHTML=H(),B()})}E(),B(),M("[data-open-lead]",e).forEach($=>{$.onclick=()=>Yn($.dataset.openLead)}),M("[data-dash-rd]",e).forEach($=>{$.onchange=()=>{p.readiness[$.dataset.dashRd]=$.value,ht();let x=l.filter(C=>ne(C.id)==="S\u1EB5n s\xE0ng").length,b=v("#biz-readiness-preview h2",e);b&&(b.textContent=`20 \u0111i\u1EC1u ki\u1EC7n s\u1EB5n s\xE0ng (${x}/20 s\u1EB5n s\xE0ng)`)}})}function Gs(e,t="dashboard"){let i=N.businessStrategy2027;if(!i){e.innerHTML='<div class="notice">Ch\u01B0a t\xECm th\u1EA5y d\u1EEF li\u1EC7u Chi\u1EBFn l\u01B0\u1EE3c &amp; K\u1EBF ho\u1EA1ch kinh doanh 2027.</div>';return}let n=t==="print-plan",s=Go(n?"full-plan":t);if(s==="full-plan"){Wn(e),n&&setTimeout(()=>window.print(),120);return}let o=mn.find(l=>l.items.some(d=>d.tab===s))||mn[0],{meta:r}=i;e.innerHTML=`
-    <header class="biz-header-card">
+    <header class="biz-header-card has-banner">
+      <img class="biz-header-banner-img" src="assets/images/banners/organicvn-business-banner-2027.jpg" alt="Organic Vi\u1EC7t Nam \u2013 Chi\u1EBFn l\u01B0\u1EE3c & K\u1EBF ho\u1EA1ch kinh doanh 2027" referrerpolicy="no-referrer" decoding="async" fetchpriority="high" onerror="this.hidden=true;this.closest('.biz-header-card').classList.remove('has-banner')">
+      <div class="biz-header-scrim" aria-hidden="true"></div>
       <div class="biz-header-main">
         <div class="biz-breadcrumb" aria-label="\u0110\u01B0\u1EDDng d\u1EABn">
           <a href="#home">Trang ch\u1EE7</a>
@@ -5397,11 +5403,11 @@ T\u1ED5ng t\u1EF7 tr\u1ECDng: `+R.weights.reduce((n,s)=>n+s,0)+"%"),v("[data-exp
           <span>C\u1EA5p duy\u1EC7t: <strong>${a(r.approver)}</strong></span>
           <span>M\xE3 \u0111\u1EC1 xu\u1EA5t: <code>${a(r.id)}</code></span>
         </div>
-      </div>
-      <div class="biz-header-actions">
-        <a class="btn primary" href="#departments/kinh-doanh/full-plan">\u0110\u1ECDc to\xE0n b\u1ED9 k\u1EBF ho\u1EA1ch</a>
-        <a class="btn" href="#departments/kinh-doanh/plans">Danh m\u1EE5c k\u1EBF ho\u1EA1ch</a>
-        <a class="btn" href="#home">Quay l\u1EA1i trang ch\u1EE7</a>
+        <div class="biz-header-actions">
+          <a class="btn primary" href="#departments/kinh-doanh/full-plan">\u0110\u1ECDc to\xE0n b\u1ED9 k\u1EBF ho\u1EA1ch</a>
+          <a class="btn" href="#departments/kinh-doanh/plans">Danh m\u1EE5c k\u1EBF ho\u1EA1ch</a>
+          <a class="btn" href="#home">Quay l\u1EA1i trang ch\u1EE7</a>
+        </div>
       </div>
     </header>
 

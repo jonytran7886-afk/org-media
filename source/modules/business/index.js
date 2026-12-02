@@ -544,7 +544,9 @@ export function renderBusinessWorkspace(hostEl, rawTab = 'dashboard') {
   const { meta } = biz;
 
   hostEl.innerHTML = `
-    <header class="biz-header-card">
+    <header class="biz-header-card has-banner">
+      <img class="biz-header-banner-img" src="assets/images/banners/organicvn-business-banner-2027.jpg" alt="Organic Việt Nam – Chiến lược & Kế hoạch kinh doanh 2027" referrerpolicy="no-referrer" decoding="async" fetchpriority="high" onerror="this.hidden=true;this.closest('.biz-header-card').classList.remove('has-banner')">
+      <div class="biz-header-scrim" aria-hidden="true"></div>
       <div class="biz-header-main">
         <div class="biz-breadcrumb" aria-label="Đường dẫn">
           <a href="#home">Trang chủ</a>
@@ -562,11 +564,11 @@ export function renderBusinessWorkspace(hostEl, rawTab = 'dashboard') {
           <span>Cấp duyệt: <strong>${esc(meta.approver)}</strong></span>
           <span>Mã đề xuất: <code>${esc(meta.id)}</code></span>
         </div>
-      </div>
-      <div class="biz-header-actions">
-        <a class="btn primary" href="#departments/kinh-doanh/full-plan">Đọc toàn bộ kế hoạch</a>
-        <a class="btn" href="#departments/kinh-doanh/plans">Danh mục kế hoạch</a>
-        <a class="btn" href="#home">Quay lại trang chủ</a>
+        <div class="biz-header-actions">
+          <a class="btn primary" href="#departments/kinh-doanh/full-plan">Đọc toàn bộ kế hoạch</a>
+          <a class="btn" href="#departments/kinh-doanh/plans">Danh mục kế hoạch</a>
+          <a class="btn" href="#home">Quay lại trang chủ</a>
+        </div>
       </div>
     </header>
 
