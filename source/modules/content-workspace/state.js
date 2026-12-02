@@ -41,6 +41,8 @@ export const cwState = {
   checkingStatus: false,
   pinMode: 'verify',
   authenticated: false,
+  authError: null,
+  statusError: null,
   lockRemainingSec: 0,
   aiConfigured: true,
   loadingData: false,

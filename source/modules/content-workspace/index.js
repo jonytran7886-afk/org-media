@@ -223,14 +223,27 @@ function renderCurrentWorkspaceView() {
   renderMainWorkspace(activeHostEl, actions);
 }
 
+let statusRequestSeq = 0;
+
 async function refreshStatusAndRender(hostEl) {
+  const seq = ++statusRequestSeq;
   cwState.checkingStatus = true;
+  cwState.statusError = null;
+  cwState.authError = null;
   renderCurrentWorkspaceView();
 
   try {
-    const status = await fetchWorkspaceStatus();
+    let status = await fetchWorkspaceStatus(false);
+    const clientSignedIn = Boolean(fb?.getSyncState?.()?.user);
+    if (!status?.authenticated && clientSignedIn) {
+      status = await fetchWorkspaceStatus(true);
+    }
+    if (seq !== statusRequestSeq) return;
+
     cwState.checkingStatus = false;
     cwState.authenticated = Boolean(status?.authenticated);
+    cwState.authError = status?.authError || null;
+    cwState.statusError = null;
     cwState.pinMode = status?.pinMode || 'verify';
     cwState.lockRemainingSec = Number(status?.lockRemainingSec || 0);
     cwState.aiConfigured = Boolean(status?.aiConfigured);
@@ -243,9 +256,11 @@ async function refreshStatusAndRender(hostEl) {
       detachFirebaseListeners();
       resetUnlockedData();
     }
-  } catch {
+  } catch (err) {
+    if (seq !== statusRequestSeq) return;
     cwState.checkingStatus = false;
     cwState.unlocked = false;
+    cwState.statusError = err?.message || 'Không thể kết nối máy chủ xác thực phân hệ.';
   }
 
   if (activeHostEl === hostEl) {
@@ -257,13 +272,18 @@ function bindGlobalLifecycleOnce() {
   if (!authListenerBound) {
     authListenerBound = true;
     window.addEventListener('ovn-auth-changed', (e) => {
-      const user = e?.detail?.user;
+      const detail = e?.detail || {};
+      const syncUser = fb?.getSyncState?.()?.user || null;
+      const isSignedIn = Boolean(detail.uid || detail.user || syncUser);
+      const authReady = detail.ready ?? fb?.getSyncState?.()?.ready ?? true;
       const onCWRoute =
         location.hash.startsWith('#content-workspace') ||
         location.pathname.replace(/\/+$/, '') === '/content-workspace';
-      if (!user) {
-        lockContentWorkspace(false);
-      } else if (activeHostEl && onCWRoute) {
+      if (!isSignedIn) {
+        if (authReady) {
+          lockContentWorkspace(false);
+        }
+      } else if (activeHostEl && onCWRoute && !cwState.unlocked) {
         refreshStatusAndRender(activeHostEl);
       }
     });

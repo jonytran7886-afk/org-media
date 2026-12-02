@@ -29,23 +29,60 @@ export function renderPinGate(hostEl, state, { onUnlocked, onRefreshStatus, onBa
     return;
   }
 
-  if (!state.authenticated) {
+  if (state.statusError) {
     hostEl.innerHTML = `
       <div class="cw-gate-shell">
         <div class="cw-gate-card">
           <div class="cw-gate-icon" aria-hidden="true">${CW_ICONS.lock}</div>
           <h1>Không gian nội dung nội bộ</h1>
-          <p class="cw-gate-desc">
-            Vui lòng đăng nhập bằng tài khoản Google Organic Workplace đã xác minh trước khi nhập mã PIN truy cập khu vực quản lý kịch bản và nhật ký nội dung.
-          </p>
+          <p class="cw-gate-desc">${esc(state.statusError)}</p>
           <div class="cw-gate-actions">
             <button type="button" class="btn" id="cw-gate-back">Quay lại</button>
-            <button type="button" class="btn primary" id="cw-gate-signin">Đăng nhập Google</button>
+            <button type="button" class="btn primary" id="cw-gate-retry">Thử lại</button>
           </div>
         </div>
       </div>`;
 
     hostEl.querySelector('#cw-gate-back')?.addEventListener('click', onBack);
+    hostEl.querySelector('#cw-gate-retry')?.addEventListener('click', onRefreshStatus);
+    return;
+  }
+
+  if (!state.authenticated) {
+    const clientUser = fb?.getSyncState?.()?.user || null;
+    const userLabel = clientUser?.email || clientUser?.displayName || '';
+    let desc =
+      'Vui lòng đăng nhập bằng tài khoản Google Organic Workplace đã xác minh trước khi nhập mã PIN truy cập khu vực quản lý kịch bản và nhật ký nội dung.';
+    if (clientUser) {
+      if (state.authError === 'domain_forbidden') {
+        desc = `Tài khoản ${userLabel || 'Google hiện tại'} không thuộc tên miền nội bộ được cấp quyền truy cập phân hệ này.`;
+      } else if (state.authError === 'email_unverified') {
+        desc = `Tài khoản ${userLabel || 'Google hiện tại'} chưa xác minh email để truy cập phân hệ.`;
+      } else {
+        desc = `Đã nhận diện tài khoản ${userLabel || 'Google'}, nhưng máy chủ chưa xác thực được phiên đăng nhập. Vui lòng thử lại hoặc đăng nhập lại.`;
+      }
+    }
+
+    hostEl.innerHTML = `
+      <div class="cw-gate-shell">
+        <div class="cw-gate-card">
+          <div class="cw-gate-icon" aria-hidden="true">${CW_ICONS.lock}</div>
+          <h1>Không gian nội dung nội bộ</h1>
+          <p class="cw-gate-desc">${esc(desc)}</p>
+          <div class="cw-gate-actions">
+            <button type="button" class="btn" id="cw-gate-back">Quay lại</button>
+            ${
+              clientUser
+                ? `<button type="button" class="btn" id="cw-gate-retry">Thử lại</button>
+                   <button type="button" class="btn primary" id="cw-gate-signin">Đổi tài khoản Google</button>`
+                : `<button type="button" class="btn primary" id="cw-gate-signin">Đăng nhập Google</button>`
+            }
+          </div>
+        </div>
+      </div>`;
+
+    hostEl.querySelector('#cw-gate-back')?.addEventListener('click', onBack);
+    hostEl.querySelector('#cw-gate-retry')?.addEventListener('click', onRefreshStatus);
     hostEl.querySelector('#cw-gate-signin')?.addEventListener('click', async () => {
       if (fb && typeof fb.signIn === 'function') {
         await fb.signIn();

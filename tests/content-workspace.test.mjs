@@ -59,6 +59,47 @@ test('rejects unauthenticated and locked requests to Content Workspace APIs', as
   }
 });
 
+test('reports consistent /status authentication and domain diagnostics', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ovn-cw-'));
+  const pinStorePath = path.join(tmpDir, 'pin.json');
+  const router = createContentWorkspaceRouter({
+    verifyToken: async (t) => {
+      if (t === 'ok-org') return { uid: 'u1', email_verified: true, email: 'jony@organicvn.com' };
+      if (t === 'ok-other') return { uid: 'u2', email_verified: true, email: 'user@gmail.com' };
+      if (t === 'unverified') return { uid: 'u3', email_verified: false, email: 'u@organicvn.com' };
+      throw Error('bad');
+    },
+    aiConfiguredFn: () => true,
+    config: { apiKey: '', model: 'gpt-5.4-mini', projectId: 'fleet-gravity-c5fd2', timeout: 5000, maxOutputTokens: 1000, rpm: 30, domains: ['organicvn.com'] },
+    pinStorePath,
+  });
+  const s = await startServer(router);
+  try {
+    const dNoAuth = await (await fetch(`${s.base}/status`)).json();
+    assert.equal(dNoAuth.authenticated, false);
+    assert.equal(dNoAuth.authError, null);
+
+    const dBad = await (await fetch(`${s.base}/status`, { headers: { Authorization: 'Bearer bad' } })).json();
+    assert.equal(dBad.authenticated, false);
+    assert.equal(dBad.authError, 'token_invalid');
+
+    const dUnverified = await (await fetch(`${s.base}/status`, { headers: { Authorization: 'Bearer unverified' } })).json();
+    assert.equal(dUnverified.authenticated, false);
+    assert.equal(dUnverified.authError, 'email_unverified');
+
+    const dDomain = await (await fetch(`${s.base}/status`, { headers: { Authorization: 'Bearer ok-other' } })).json();
+    assert.equal(dDomain.authenticated, false);
+    assert.equal(dDomain.authError, 'domain_forbidden');
+
+    const dOk = await (await fetch(`${s.base}/status`, { headers: { Authorization: 'Bearer ok-org' } })).json();
+    assert.equal(dOk.authenticated, true);
+    assert.equal(dOk.authError, null);
+  } finally {
+    await s.close();
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test('handles PIN bootstrap setup, wrong PIN lockout (5 tries -> 60s), verify, analyze, tool, and lock', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ovn-cw-'));
   const pinStorePath = path.join(tmpDir, 'pin.json');

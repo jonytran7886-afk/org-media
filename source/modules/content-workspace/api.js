@@ -18,10 +18,10 @@ export function clearUnlockToken() {
   sessionExpiresAt = null;
 }
 
-async function getBearerHeader() {
+async function getBearerHeader(forceRefresh = false) {
   if (!fb || typeof fb.getAIAuthToken !== 'function') return {};
   try {
-    const token = await fb.getAIAuthToken();
+    const token = await fb.getAIAuthToken(forceRefresh);
     return token ? { Authorization: `Bearer ${token}` } : {};
   } catch {
     return {};
@@ -29,9 +29,10 @@ async function getBearerHeader() {
 }
 
 async function requestJson(url, options = {}) {
-  const authHeaders = await getBearerHeader();
+  const { forceRefresh = false, ...fetchOptions } = options;
+  const authHeaders = await getBearerHeader(forceRefresh);
   const headers = {
-    ...(options.headers || {}),
+    ...(fetchOptions.headers || {}),
     ...authHeaders,
   };
   if (unlockToken) {
@@ -39,7 +40,7 @@ async function requestJson(url, options = {}) {
   }
 
   const res = await fetch(url, {
-    ...options,
+    ...fetchOptions,
     headers,
     credentials: 'same-origin',
   });
@@ -70,8 +71,8 @@ async function requestJson(url, options = {}) {
   return data;
 }
 
-export async function fetchWorkspaceStatus() {
-  const data = await requestJson('/api/content-workspace/status', { method: 'GET' });
+export async function fetchWorkspaceStatus(forceRefresh = false) {
+  const data = await requestJson('/api/content-workspace/status', { method: 'GET', forceRefresh });
   if (!data?.unlocked) {
     clearUnlockToken();
   }

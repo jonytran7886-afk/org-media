@@ -226,7 +226,18 @@ class FirebaseTrackerBridge {
     this.syncState = { ...this.syncState, ...patch };
     this.callbacks?.onSyncStateChange(this.syncState);
     if ('user' in patch) {
-      window.dispatchEvent(new CustomEvent('ovn-auth-changed', { detail: { uid: this.syncState.user?.uid || null } }));
+      const u = this.syncState.user;
+      window.dispatchEvent(
+        new CustomEvent('ovn-auth-changed', {
+          detail: {
+            uid: u?.uid || null,
+            email: u?.email || null,
+            emailVerified: Boolean(u?.emailVerified),
+            ready: this.syncState.ready,
+            user: u ? { uid: u.uid, email: u.email, displayName: u.displayName } : null,
+          },
+        })
+      );
     }
   }
 
@@ -425,8 +436,17 @@ class FirebaseTrackerBridge {
     }
   }
 
-  async getAIAuthToken(): Promise<string | null> {
-    return auth.currentUser ? auth.currentUser.getIdToken() : null;
+  async getAIAuthToken(forceRefresh = false): Promise<string | null> {
+    if (typeof auth.authStateReady === 'function') {
+      await auth.authStateReady();
+    }
+    if (!auth.currentUser) return null;
+    try {
+      return await auth.currentUser.getIdToken(forceRefresh);
+    } catch (error) {
+      console.error('Failed to retrieve Firebase ID token:', error);
+      return null;
+    }
   }
 
   async saveProject(projectId: string, record: ProjectRecord): Promise<boolean> {

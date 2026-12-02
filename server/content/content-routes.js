@@ -68,10 +68,14 @@ export function createContentWorkspaceRouter({
   const attempts = new Map();
   const rates = new Map();
 
+  const resolvedProjectId = config?.projectId || getAIConfig().projectId;
   const verifyFirebase =
     verifyToken ||
     (async (token) => {
-      const app = getApps().find((a) => a.name === 'organic-ai') || initializeApp({ projectId: config.projectId }, 'organic-ai');
+      const appName = `organic-cw-${resolvedProjectId}`;
+      const app =
+        getApps().find((a) => a.name === appName) ||
+        initializeApp({ projectId: resolvedProjectId }, appName);
       return getAuth(app).verifyIdToken(token);
     });
 
@@ -119,20 +123,39 @@ export function createContentWorkspaceRouter({
     return { configured: false, source: 'none' };
   }
 
-  async function requireVerifiedUser(req, res) {
+  async function verifyRequestUser(req) {
+    const authHeader = req.get('authorization');
+    if (!authHeader) return { user: null, authError: null };
+    const token = authHeader.match(/^Bearer (.{1,8000})$/i)?.[1];
+    if (!token) return { user: null, authError: 'token_invalid' };
     try {
-      const token = req.get('authorization')?.match(/^Bearer (.{1,8000})$/)?.[1];
-      if (!token) throw Error('missing');
-      const user = await verifyFirebase(token);
-      if (!user?.uid || !user.email_verified) throw Error('unverified');
-      if (config.domains.length && !config.domains.includes(user.email?.split('@')[1]?.toLowerCase())) {
-        throw Error('domain_forbidden');
+      const decoded = await verifyFirebase(token);
+      if (!decoded?.uid) return { user: null, authError: 'token_invalid' };
+      if (!decoded.email_verified) return { user: null, authError: 'email_unverified' };
+      const domains = Array.isArray(config?.domains) ? config.domains : [];
+      if (domains.length && !domains.includes(decoded.email?.split('@')[1]?.toLowerCase())) {
+        return { user: null, authError: 'domain_forbidden' };
       }
-      return user;
-    } catch {
-      res.status(401).json({ error: 'Vui lòng đăng nhập tài khoản Google đã xác minh để truy cập phân hệ.' });
+      return { user: decoded, authError: null };
+    } catch (err) {
+      console.warn('[content-workspace] ID token verification failed:', err?.code || err?.message || 'unknown');
+      return { user: null, authError: 'token_invalid' };
+    }
+  }
+
+  async function requireVerifiedUser(req, res) {
+    const { user, authError } = await verifyRequestUser(req);
+    if (!user) {
+      const message =
+        authError === 'domain_forbidden'
+          ? 'Tài khoản Google hiện tại không thuộc tên miền nội bộ được cấp quyền.'
+          : authError === 'email_unverified'
+          ? 'Tài khoản Google hiện tại chưa xác minh email.'
+          : 'Vui lòng đăng nhập tài khoản Google đã xác minh để truy cập phân hệ.';
+      res.status(401).json({ error: message, authError: authError || 'missing_token' });
       return null;
     }
+    return user;
   }
 
   function resolvePinSession(req, uid) {
@@ -199,19 +222,7 @@ export function createContentWorkspaceRouter({
 
   router.get('/status', async (req, res) => {
     const mode = await getPinMode();
-    const authHeader = req.get('authorization');
-    let user = null;
-    if (authHeader) {
-      try {
-        const token = authHeader.match(/^Bearer (.{1,8000})$/)?.[1];
-        if (token) {
-          const decoded = await verifyFirebase(token);
-          if (decoded?.uid && decoded.email_verified) user = decoded;
-        }
-      } catch {
-        user = null;
-      }
-    }
+    const { user, authError } = await verifyRequestUser(req);
     const attemptKey = user ? `uid:${user.uid}` : `ip:${req.ip}`;
     const att = attempts.get(attemptKey);
     const lockRemainingSec = att && att.lockedUntil > Date.now() ? Math.ceil((att.lockedUntil - Date.now()) / 1000) : 0;
@@ -220,6 +231,7 @@ export function createContentWorkspaceRouter({
       pinConfigured: mode.configured,
       pinMode: mode.configured ? 'verify' : 'setup',
       authenticated: Boolean(user),
+      authError,
       unlocked: Boolean(activeSess),
       expiresAt: activeSess ? activeSess.sess.expiresAt : null,
       lockRemainingSec,
