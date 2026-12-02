@@ -12,6 +12,8 @@ import {
   bindBudget,
 } from '../communications/widgets.js';
 import { openCampaignModal } from '../../shared/modals.js';
+import { renderBusinessWorkspace } from '../business/index.js';
+import { renderRelatedBusinessPlanPanel } from '../business/cross-link.js';
 
 const TABS = [
   { id: 'overview', label: 'Tổng quan' },
@@ -143,6 +145,11 @@ export function renderDepartmentWorkspace(hostEl, deptId, tab = 'overview') {
         <a class="btn" href="#departments">← Danh mục phòng ban</a>
       </div>
     `;
+    return;
+  }
+
+  if (dept.workspaceMode === 'business') {
+    renderBusinessWorkspace(hostEl, tab);
     return;
   }
 
@@ -295,6 +302,8 @@ export function renderDepartmentWorkspace(hostEl, deptId, tab = 'overview') {
             </div>
           </section>
         </div>
+
+        ${renderRelatedBusinessPlanPanel()}
       `;
       renderRoadmaps();
       renderUpcomingPanel('#dept-comms-upcoming', 8);

@@ -1,0 +1,1436 @@
+{
+  "meta": {
+    "id": "ORG-BIZ-2027-001",
+    "codeNote": "Mã định danh kỹ thuật đề xuất trong hệ thống, không phải mã văn bản chính thức đã được doanh nghiệp ban hành.",
+    "pageTitle": "Chiến lược & Kế hoạch kinh doanh 2027",
+    "pageSubtitle": "Chiến dịch Tết Đinh Mùi và phát triển thị trường sau Tết",
+    "englishTag": "Business Strategy & Execution Management",
+    "documentTitle": "Kế hoạch kinh doanh – Chiến dịch kinh doanh Tết Đinh Mùi 2027 & Kế hoạch sau Tết đầu năm 2027",
+    "shortDocTitle": "Kế hoạch kinh doanh Tết Đinh Mùi 2027 – Organic Việt Nam",
+    "company": "CÔNG TY CỔ PHẦN TẬP ĐOÀN ORGANIC VIỆT NAM",
+    "companyShort": "ORG",
+    "author": "Nguyễn Thị Liên",
+    "authorRole": "Giám đốc Kinh doanh",
+    "approver": "Ban Tổng Giám đốc",
+    "status": "Trình phê duyệt – Chưa xác nhận ban hành",
+    "statusShort": "Trình phê duyệt",
+    "sourcePages": 11,
+    "sourceSectionsCount": 11,
+    "scopeLevelNote": "Trang quản trị cấp phòng ban là Chiến lược & Kế hoạch kinh doanh 2027; tài liệu hiện có là Kế hoạch kinh doanh Tết Đinh Mùi 2027 và sau Tết đầu năm 2027. Các kế hoạch quý II, quý III, quý IV và chiến lược dài hạn khác sẽ được bổ sung sau.",
+    "expectedPdfPath": "/documents/ORG_Ke_hoach_Kinh_doanh_Tet_2027.pdf",
+    "pdfAttached": false
+  },
+  "ecosystem": {
+    "formula": "FARM → FOOD → DISTRIBUTION → ADIGO → CUSTOMER",
+    "components": [
+      {
+        "name": "ORGANIC VIỆT NAM",
+        "role": "Tập đoàn định hướng hệ sinh thái",
+        "description": "Định hướng chiến lược, đầu tư, quản trị và phát triển hệ sinh thái."
+      },
+      {
+        "name": "ORGANIC FARM",
+        "role": "Nền tảng nông nghiệp",
+        "description": "Tạo nền tảng sản xuất nông nghiệp và nguồn nguyên liệu."
+      },
+      {
+        "name": "ORGANIC FOOD",
+        "role": "Phát triển sản phẩm",
+        "description": "Phát triển sản phẩm và tạo giá trị gia tăng từ thực phẩm."
+      },
+      {
+        "name": "ORGANIC DISTRIBUTION",
+        "role": "Chuỗi cung ứng & phân phối",
+        "description": "Tổ chức chuỗi cung ứng, lưu kho, bảo quản, vận chuyển và phân phối."
+      },
+      {
+        "name": "ADIGO",
+        "role": "Nền tảng công nghệ",
+        "description": "Nền tảng công nghệ hỗ trợ quản trị, kết nối dữ liệu, tổ chức thương mại và phát triển thị trường."
+      },
+      {
+        "name": "ADIGO MART",
+        "role": "Bán lẻ trực tiếp",
+        "description": "Phát triển hệ thống bán lẻ trực tiếp và trải nghiệm khách hàng."
+      },
+      {
+        "name": "ADIGO MARKETPLACE",
+        "role": "Thương mại số",
+        "description": "Định hướng phát triển nền tảng thương mại số, kết nối nhà cung cấp, đối tác kinh doanh và người tiêu dùng."
+      }
+    ],
+    "governanceBoundaries": [
+      "Bộ phận Kinh doanh là đầu mối tổ chức hoạt động thương mại, phát triển khách hàng, quản lý các kênh bán hàng, sản lượng và doanh thu.",
+      "Kinh doanh phối hợp với các cấu phần trong hệ sinh thái nhưng không thay thế chức năng sản xuất, chất lượng, chuỗi cung ứng, tài chính hoặc công nghệ.",
+      "Không mặc định ADIGO đã hoàn thành toàn bộ chức năng quản trị đơn hàng, CRM, truy xuất nguồn gốc hoặc thanh toán.",
+      "Không mặc định tất cả các cấu phần là pháp nhân độc lập."
+    ]
+  },
+  "kpiOverviewCards": [
+    {
+      "id": "kpi-tet-chicken",
+      "value": "10.000 con",
+      "title": "Mục tiêu sản lượng gà dịp Tết",
+      "badge": "Mục tiêu",
+      "route": "#departments/kinh-doanh/tet-campaign",
+      "note": "Kế hoạch chiến dịch Tết Đinh Mùi 2027"
+    },
+    {
+      "id": "kpi-tet-pig",
+      "value": "500 con",
+      "title": "Mục tiêu sản lượng heo dịp Tết",
+      "badge": "Mục tiêu",
+      "route": "#departments/kinh-doanh/tet-campaign",
+      "note": "Triển khai đồng bộ trên 6 kênh bán hàng"
+    },
+    {
+      "id": "kpi-channels",
+      "value": "06",
+      "title": "Kênh kinh doanh",
+      "badge": "Đề xuất",
+      "route": "#departments/kinh-doanh/channels",
+      "note": "K1 đến K6 · Tổng tỷ trọng 100%"
+    },
+    {
+      "id": "kpi-sales-reps",
+      "value": "06",
+      "title": "Nhân viên kinh doanh chính thức",
+      "badge": "Đề xuất",
+      "route": "#departments/kinh-doanh/hr-ctv",
+      "note": "Mỗi nhân viên phụ trách trực tiếp 1 kênh"
+    },
+    {
+      "id": "kpi-deposit",
+      "value": "30%",
+      "title": "Tỷ lệ đặt cọc theo kế hoạch",
+      "badge": "Đề xuất",
+      "route": "#departments/kinh-doanh/sales-process",
+      "note": "70% còn lại thanh toán khi nhận & nghiệm thu"
+    },
+    {
+      "id": "kpi-post-tet",
+      "value": "1.000 con/ngày",
+      "title": "KPI gà sau Tết",
+      "badge": "Mục tiêu",
+      "route": "#departments/kinh-doanh/post-tet",
+      "note": "Vận hành thường xuyên ngay sau Tết 2027"
+    }
+  ],
+  "featuredPlans": [
+    {
+      "id": "PLAN-TET-2027",
+      "title": "Chiến dịch kinh doanh Tết Đinh Mùi 2027",
+      "tag": "Trọng điểm 01 · Mùa vụ Tết",
+      "metricHighlight": "10.000 con gà · 500 con heo",
+      "bullets": [
+        "Mục tiêu 10.000 con gà và 500 con heo nuôi theo mô hình ứng dụng thảo dược.",
+        "Phân bổ theo 6 kênh khách hàng với 6 nhân viên kinh doanh và mạng lưới CTV.",
+        "Bán theo đơn đặt trước; đặt cọc 30%, thanh toán 70% còn lại.",
+        "Giao hàng từ đầu tháng 12 âm lịch theo 3 đợt phối hợp nguồn cung."
+      ],
+      "ctaLabel": "Xem kế hoạch Tết",
+      "route": "#departments/kinh-doanh/tet-campaign"
+    },
+    {
+      "id": "PLAN-POST-TET-2027",
+      "title": "Kế hoạch kinh doanh sau Tết đầu năm 2027",
+      "tag": "Trọng điểm 02 · Duy trì & mở rộng",
+      "metricHighlight": "KPI 1.000 con gà/ngày",
+      "bullets": [
+        "KPI 1.000 con gà/ngày; chuyển đổi từ mùa vụ sang hệ thống kinh doanh thường xuyên.",
+        "Duy trì 6 kênh kinh doanh, 6 nhân viên và mạng lưới CTV.",
+        "Phát triển đại lý, khách hàng mua định kỳ và phát triển song song sản phẩm heo.",
+        "Mở rộng thị trường từ Kỳ Anh ra toàn tỉnh Hà Tĩnh và các địa bàn tiếp theo."
+      ],
+      "ctaLabel": "Xem kế hoạch sau Tết",
+      "route": "#departments/kinh-doanh/post-tet"
+    }
+  ],
+  "businessProducts": {
+    "overview": "Organic Việt Nam triển khai kinh doanh sản phẩm gà và heo được nuôi theo mô hình ứng dụng thảo dược.",
+    "groups": [
+      {
+        "id": "PROD-CHICKEN",
+        "name": "Nhóm sản phẩm gà nuôi theo mô hình ứng dụng thảo dược",
+        "variants": ["Gà Kiến", "Gà Cỏ", "Gà Mía", "Sản phẩm từ mô hình chăn nuôi ứng dụng thảo dược"],
+        "specsPhase1": [
+          "Gà nguyên con",
+          "Làm sạch",
+          "Đóng gói hút chân không",
+          "Thực hiện theo tiêu chuẩn được phê duyệt",
+          "Không bán nửa con trong phạm vi kế hoạch kinh doanh này"
+        ],
+        "tetTarget": "10.000 con",
+        "postTetTarget": "1.000 con/ngày"
+      },
+      {
+        "id": "PROD-PIG",
+        "name": "Nhóm sản phẩm heo nuôi theo mô hình ứng dụng thảo dược",
+        "variants": ["Sản phẩm thịt heo được nuôi theo mô hình thảo dược của hệ thống trang trại Organic Việt Nam"],
+        "specsPhase1": [
+          "Quy cách nguyên con hoặc quy cách thành phẩm theo phương án sản xuất được duyệt"
+        ],
+        "tetTarget": "500 con",
+        "postTetTarget": "Phát triển song song (tài liệu chưa quy định KPI heo/ngày sau Tết)"
+      }
+    ],
+    "unconfirmedSpecs": [
+      "Giá bán lẻ, giá bán sỉ và giá sàn",
+      "Trọng lượng sản phẩm cụ thể",
+      "Giá trị dinh dưỡng công bố",
+      "Hạn sử dụng",
+      "Quy cách bao bì chi tiết",
+      "Tiêu chuẩn hoặc chứng nhận chính thức",
+      "Công dụng sức khỏe"
+    ],
+    "unconfirmedNote": "Các thông số trên chưa được tự thiết lập và bắt buộc phải được bộ phận chuyên môn (Sản xuất/FARM, FOOD/QA, Pháp chế, Tài chính – Kế toán) xác nhận trước khi thương mại hóa.",
+    "principles": [
+      "Bán hàng theo đơn đặt trước, có xác nhận và đặt cọc.",
+      "Phân bổ sản lượng theo 6 kênh khách hàng.",
+      "Mỗi kênh có một nhân viên kinh doanh chịu trách nhiệm trực tiếp.",
+      "Mỗi nhân viên xây dựng mạng lưới CTV riêng.",
+      "Gà và heo được triển khai đồng bộ trên cùng 6 kênh bán hàng."
+    ]
+  },
+  "salesChannels": [
+    {
+      "id": "K1",
+      "name": "Hộ gia đình, cộng đồng",
+      "sharePct": 30,
+      "tetChicken": 3000,
+      "tetPig": 150,
+      "postTetChickenPerDay": 300,
+      "refDailyChicken30": "100",
+      "refDailyPig30": "5",
+      "assignedStaff": "Chưa phân công (01 nhân viên chính thức – không tự gán tên)",
+      "ctvNetwork": "Đề xuất nhân viên phụ trách tự xây dựng và phát triển CTV (chưa ấn định số lượng bắt buộc)",
+      "approachMethods": [
+        "Tiếp cận theo cụm dân cư",
+        "Khai thác hội nhóm",
+        "Sử dụng Zalo và Facebook",
+        "Bán theo nhóm gia đình",
+        "Kết nối người quen",
+        "Giới thiệu trực tiếp"
+      ],
+      "targetDeliverable": "Đạt 3.000 con gà & 150 con heo dịp Tết (30% tỷ trọng) và 300 con gà/ngày sau Tết qua mạng lưới hộ gia đình – cộng đồng.",
+      "executionProgress": "Chưa cập nhật",
+      "issuesToResolve": [
+        "Chốt bảng giá bán lẻ và quy cách trọng lượng gà nguyên con/sản phẩm heo",
+        "Hoàn tất tuyển dụng nhân sự phụ trách K1 và bộ tài liệu tư vấn Zalo/Facebook"
+      ],
+      "supportingTools": ["Website", "Fanpage Facebook", "Zalo OA", "Catalogue điện tử", "Biểu mẫu Online", "Bộ hỏi đáp tư vấn"]
+    },
+    {
+      "id": "K2",
+      "name": "Cửa hàng, đại lý, chợ",
+      "sharePct": 25,
+      "tetChicken": 2500,
+      "tetPig": 125,
+      "postTetChickenPerDay": 250,
+      "refDailyChicken30": "84",
+      "refDailyPig30": "4–5",
+      "assignedStaff": "Chưa phân công (01 nhân viên chính thức – không tự gán tên)",
+      "ctvNetwork": "Đề xuất nhân viên phụ trách mở rộng điểm bán, tiểu thương và đầu mối giới thiệu",
+      "approachMethods": [
+        "Gặp trực tiếp chủ cửa hàng",
+        "Tiếp cận tiểu thương tại chợ",
+        "Tiếp cận cửa hàng thực phẩm",
+        "Chào hàng",
+        "Gửi catalogue",
+        "Giới thiệu giá sỉ",
+        "Giới thiệu chính sách nhập hàng được phê duyệt"
+      ],
+      "targetDeliverable": "Đạt 2.500 con gà & 125 con heo dịp Tết (25% tỷ trọng) và 250 con gà/ngày sau Tết; phát triển đại lý phân phối ổn định.",
+      "executionProgress": "Chưa cập nhật",
+      "issuesToResolve": [
+        "Xác nhận giá bán sỉ, giá sàn và mức chiết khấu đại lý từ Kế toán – Tài chính",
+        "Hoàn thiện điều kiện bảo quản chuỗi lạnh và lịch giao Đợt 2 (giữa tháng 12 ÂL)"
+      ],
+      "supportingTools": ["Catalogue in & điện tử", "Bảng giá & chiết khấu theo 6 kênh", "Bảng quy cách sản phẩm", "Phiếu đặt hàng & hợp đồng"]
+    },
+    {
+      "id": "K3",
+      "name": "Trường học, bếp ăn",
+      "sharePct": 10,
+      "tetChicken": 1000,
+      "tetPig": 50,
+      "postTetChickenPerDay": 100,
+      "refDailyChicken30": "34",
+      "refDailyPig30": "2",
+      "assignedStaff": "Chưa phân công (01 nhân viên chính thức – không tự gán tên)",
+      "ctvNetwork": "Phát triển đầu mối giới thiệu bộ phận mua hàng và bếp ăn tập thể",
+      "approachMethods": [
+        "Làm việc với người phụ trách mua hàng",
+        "Làm việc với bếp ăn tập thể",
+        "Gửi hồ sơ sản phẩm",
+        "Gửi báo giá",
+        "Xây dựng phương án cung ứng"
+      ],
+      "targetDeliverable": "Đạt 1.000 con gà & 50 con heo dịp Tết (10% tỷ trọng) và 100 con gà/ngày sau Tết qua đơn hàng định kỳ của trường học & bếp ăn.",
+      "executionProgress": "Chưa cập nhật",
+      "issuesToResolve": [
+        "Hoàn thiện đầy đủ bộ hồ sơ pháp lý, kiểm dịch, an toàn thực phẩm và truy xuất (Mr. Sang)",
+        "Xác nhận năng lực cung ứng ổn định định kỳ sau Tết"
+      ],
+      "supportingTools": ["Hồ sơ năng lực ORG", "Bộ hồ sơ pháp lý & ATTP", "Hồ sơ mô hình thảo dược", "Bảng giá & phương án cung ứng"]
+    },
+    {
+      "id": "K4",
+      "name": "Cơ quan, doanh nghiệp",
+      "sharePct": 20,
+      "tetChicken": 2000,
+      "tetPig": 100,
+      "postTetChickenPerDay": 200,
+      "refDailyChicken30": "67",
+      "refDailyPig30": "3–4",
+      "assignedStaff": "Chưa phân công (01 nhân viên chính thức – không tự gán tên)",
+      "ctvNetwork": "Phát triển đầu mối kết nối công đoàn, hành chính và đơn vị sự kiện",
+      "approachMethods": [
+        "Tiếp cận lãnh đạo",
+        "Phòng hành chính",
+        "Công đoàn",
+        "Bộ phận mua hàng",
+        "Khai thác đơn hàng thực phẩm",
+        "Khai thác nhu cầu quà Tết",
+        "Khai thác nhu cầu tiệc tất niên và sự kiện cuối năm"
+      ],
+      "targetDeliverable": "Đạt 2.000 con gà & 100 con heo dịp Tết (20% tỷ trọng) và 200 con gà/ngày sau Tết; ưu tiên giao sớm từ đầu tháng 12 ÂL (Đợt 1).",
+      "executionProgress": "Chưa cập nhật",
+      "issuesToResolve": [
+        "Ban Tổng Giám đốc chỉ đạo Trang trại xác nhận bằng văn bản khả năng giao hàng từ đầu tháng 12 ÂL",
+        "Hoàn tất hồ sơ năng lực, hợp đồng mẫu và chứng từ thanh toán/nghiệm thu"
+      ],
+      "supportingTools": ["Hồ sơ năng lực ORG", "Catalogue sản phẩm", "Phiếu xác nhận đơn & hợp đồng", "Biểu mẫu thanh toán & nghiệm thu"]
+    },
+    {
+      "id": "K5",
+      "name": "Hội, đoàn thể",
+      "sharePct": 10,
+      "tetChicken": 1000,
+      "tetPig": 50,
+      "postTetChickenPerDay": 100,
+      "refDailyChicken30": "34",
+      "refDailyPig30": "2",
+      "assignedStaff": "Chưa phân công (01 nhân viên chính thức – không tự gán tên)",
+      "ctvNetwork": "Kết nối đầu mối cộng đồng để giới thiệu sản phẩm và gom đơn tự nguyện",
+      "approachMethods": [
+        "Kết nối Hội Phụ nữ",
+        "Hội Nông dân",
+        "Các tổ chức",
+        "Các đầu mối cộng đồng",
+        "Tổ chức chương trình giới thiệu",
+        "Gom đơn trên cơ sở tự nguyện"
+      ],
+      "targetDeliverable": "Đạt 1.000 con gà & 50 con heo dịp Tết (10% tỷ trọng) và 100 con gà/ngày sau Tết thông qua hoạt động giới thiệu cộng đồng.",
+      "executionProgress": "Chưa cập nhật",
+      "issuesToResolve": [
+        "Lưu ý tuân thủ: không mặc định các hội, đoàn thể là đơn vị mua hàng trực tiếp hoặc đơn vị bảo chứng chất lượng sản phẩm"
+      ],
+      "supportingTools": ["Hồ sơ mô hình chăn nuôi ứng dụng thảo dược", "Catalogue", "Bộ hỏi đáp tư vấn", "Biểu mẫu gom đơn tự nguyện"]
+    },
+    {
+      "id": "K6",
+      "name": "Mạng lưới nội bộ",
+      "sharePct": 5,
+      "tetChicken": 500,
+      "tetPig": 25,
+      "postTetChickenPerDay": 50,
+      "refDailyChicken30": "17",
+      "refDailyPig30": "1",
+      "assignedStaff": "Chưa phân công (01 nhân viên chính thức – không tự gán tên)",
+      "ctvNetwork": "Khuyến khích cán bộ nhân viên, cổ đông và đối tác giới thiệu khách hàng",
+      "approachMethods": [
+        "Cán bộ nhân viên",
+        "Cổ đông",
+        "Đối tác",
+        "Người thân",
+        "Các mối quan hệ cá nhân",
+        "Khuyến khích giới thiệu khách hàng"
+      ],
+      "targetDeliverable": "Đạt 500 con gà & 25 con heo dịp Tết (5% tỷ trọng) và 50 con gà/ngày sau Tết từ mạng lưới nội bộ và người quen.",
+      "executionProgress": "Chưa cập nhật",
+      "issuesToResolve": [
+        "Thống nhất cơ chế ghi nhận một đầu mối khách hàng để tránh trùng lặp và tranh chấp hoa hồng"
+      ],
+      "supportingTools": ["Zalo OA", "Biểu mẫu Online", "Tài liệu giới thiệu nội bộ", "Quy định ghi nhận đầu mối"]
+    }
+  ],
+  "channelGeneralSteps": [
+    "Xây dựng danh sách khách hàng mục tiêu.",
+    "Tổ chức gặp gỡ.",
+    "Giới thiệu sản phẩm.",
+    "Gửi báo giá.",
+    "Theo dõi nhu cầu.",
+    "Chốt đơn."
+  ],
+  "channelOwnershipRule": "Mỗi khách hàng được ghi nhận một đầu mối phụ trách để tránh trùng lặp và tranh chấp hoa hồng.",
+  "salesKpis": {
+    "assumedSellingDays": 30,
+    "pdfTotalChickenPerDay": 336,
+    "pdfTotalPigPerDay": 17,
+    "exactDailyChicken30": "333,33",
+    "exactDailyPig30": "16,67",
+    "unitDiscrepancyNote": "Lưu ý quan trọng về dữ liệu gốc: Bảng nguồn PDF có tiêu đề cột heo là \"Heo/30 ngày\", nhưng hàng tổng ghi 17 con/ngày. Đây là điểm chưa thống nhất về đơn vị trong tài liệu gốc. Hệ thống giữ nguyên số liệu tham chiếu gốc (336 con gà/ngày; 17 con heo/ngày ở giả định 30 ngày), không dùng số làm tròn để thay thế mục tiêu tổng chính thức (10.000 con gà và 500 con heo). Bình quân toán học chính xác trên 30 ngày là ~333,33 con gà/ngày và ~16,67 con heo/ngày.",
+    "managementKpis": [
+      "Hoàn thành sản lượng gà và heo được giao.",
+      "Xây dựng mạng lưới CTV hoạt động thực tế.",
+      "Phát triển khách hàng mới.",
+      "Phát triển khách hàng mua lại.",
+      "Đạt tỷ lệ chuyển đổi từ khách hàng tiềm năng sang đơn hàng.",
+      "Hoàn thành doanh số.",
+      "Hoàn thành mục tiêu tiền đặt cọc và thanh toán.",
+      "Báo cáo kết quả kinh doanh hằng ngày.",
+      "Báo cáo kết quả kinh doanh hằng tuần."
+    ],
+    "managementKpiConstraint": "Không tự thiết lập tỷ lệ chuyển đổi mục tiêu hoặc doanh số bằng tiền khi chưa được Ban Tổng Giám đốc và Tài chính – Kế toán phê duyệt.",
+    "hrPolicy": {
+      "staffCount": 6,
+      "fixedSalaryPerRep": 8000000,
+      "monthlyFixedTotal": 48000000,
+      "repTerms": [
+        "Lương cố định dự kiến: 8.000.000 đồng/người/tháng.",
+        "Thưởng KPI theo mức độ hoàn thành chỉ tiêu.",
+        "Thưởng vượt doanh số theo chính sách được phê duyệt."
+      ],
+      "ctvTerms": [
+        "CTV không hưởng lương cố định.",
+        "Mỗi nhân viên kinh doanh chủ động tuyển dụng và phát triển mạng lưới CTV riêng (không ấn định số lượng CTV bắt buộc).",
+        "Hưởng hoa hồng theo đơn hàng hoàn thành và đã thu được tiền."
+      ],
+      "policyNote": "Chính sách cụ thể do Kinh doanh phối hợp Kế toán – Tài chính xây dựng và trình Ban điều hành phê duyệt.",
+      "salaryExclusions": [
+        "Lương Giám đốc Kinh doanh",
+        "Thưởng KPI của nhân viên",
+        "Thưởng vượt doanh số",
+        "Hoa hồng CTV",
+        "Bảo hiểm và các khoản chi phí nhân sự khác",
+        "Chi phí đi thị trường",
+        "Chi phí truyền thông",
+        "Chi phí vận hành"
+      ],
+      "budgetWarning": "48.000.000 đồng/tháng (6 × 8.000.000 đ) chỉ là chi phí lương cố định tham chiếu của 06 nhân viên kinh doanh, KHÔNG phải tổng ngân sách kinh doanh."
+    }
+  },
+  "salesProcess": {
+    "steps": [
+      {
+        "step": 1,
+        "title": "Tiếp cận khách hàng",
+        "details": ["Giới thiệu doanh nghiệp Organic Việt Nam", "Giới thiệu sản phẩm gà & heo", "Giới thiệu mô hình chăn nuôi ứng dụng thảo dược", "Giới thiệu chính sách bán hàng được duyệt"]
+      },
+      {
+        "step": 2,
+        "title": "Tư vấn và báo giá",
+        "details": ["Thống nhất sản phẩm & quy cách", "Thống nhất số lượng", "Thống nhất giá bán", "Thống nhất địa điểm giao hàng", "Thống nhất ngày giao hàng"]
+      },
+      {
+        "step": 3,
+        "title": "Xác nhận đơn và đặt cọc 30%",
+        "details": ["Khách hàng xác nhận đơn hàng và thanh toán trước 30% giá trị đơn", "Điều kiện: Giá và chính sách đã được xác nhận", "Điều kiện: Nguồn hàng và lịch giao đã được xác nhận", "Không nhận đơn vượt quá năng lực cung ứng"]
+      },
+      {
+        "step": 4,
+        "title": "Chuẩn bị hàng và giao hàng",
+        "details": ["Bộ phận Vận hành căn cứ đơn hàng để chuẩn bị sản phẩm", "Thực hiện sơ chế, đóng gói", "Bảo quản theo quy chuẩn", "Giao hàng theo lịch đã xác nhận"]
+      },
+      {
+        "step": 5,
+        "title": "Thanh toán 70% còn lại",
+        "details": ["Khách hàng thanh toán 70% giá trị đơn còn lại khi nhận và nghiệm thu hàng hóa theo thỏa thuận"]
+      },
+      {
+        "step": 6,
+        "title": "Đối soát và chăm sóc sau bán",
+        "details": ["Kế toán đối soát tiền đặt cọc và thanh toán", "Kinh doanh xác nhận hoàn thành đơn", "Tiếp tục chăm sóc khách hàng", "Theo dõi nhu cầu mua lại sau Tết"]
+      }
+    ],
+    "depositPct": 30,
+    "remainingPct": 70,
+    "returnPolicy": {
+      "statusNote": "Nội dung chính sách trình duyệt – chưa phải điều khoản bán hàng chính thức. Cần xác nhận của bộ phận Pháp chế (Mr. Sang) và không được làm hạn chế các quyền bắt buộc của người tiêu dùng.",
+      "rules": [
+        "Không áp dụng đổi hàng theo nhu cầu chủ quan sau khi khách đã nhận đúng hàng và kiểm tra.",
+        "Trường hợp hàng hóa có lỗi do nhà sản xuất: tiếp nhận thông tin, xác minh, lập biên bản.",
+        "Thực hiện đổi trả hoặc thu hồi theo chính sách được phê duyệt.",
+        "Có quy trình truy xuất lô hàng.",
+        "Xác định rõ trách nhiệm giữa các bộ phận."
+      ]
+    }
+  },
+  "businessTimeline": {
+    "calendarWarning": "Ưu tiên giữ mốc Âm lịch theo tài liệu gốc. Tháng 10, 11, 12 âm lịch chuẩn bị Tết Đinh Mùi thuộc giai đoạn cuối năm âm lịch Bính Ngọ trước Tết (không nhầm với cuối năm Đinh Mùi sau Tết). \"Đầu tháng 12 âm lịch\" là khung ưu tiên giao Đợt 1, chưa phải ngày giao cố định được cam kết cho từng đơn nếu chưa có xác nhận nguồn hàng.",
+    "coordinationRules": [
+      "Không nhận đơn vượt khả năng cung ứng.",
+      "Không xuất bán đồng loạt toàn bộ đàn.",
+      "Tổ chức bán và giao so le theo từng lứa, từng đợt đặt hàng.",
+      "Kinh doanh cập nhật đơn hàng hằng ngày để Trang trại và Vận hành chủ động chuẩn bị nguồn cung."
+    ],
+    "phases": [
+      {
+        "id": "PHASE-01",
+        "code": "GIAI ĐOẠN 01",
+        "lunarPeriod": "Tháng 10 Âm lịch (cuối năm âm lịch trước Tết Đinh Mùi)",
+        "title": "Chuẩn bị bộ máy kinh doanh",
+        "tasks": [
+          "Tuyển dụng 06 nhân viên kinh doanh",
+          "Xây dựng mạng lưới CTV",
+          "Hoàn thiện hồ sơ sản phẩm",
+          "Hoàn thiện tài liệu kinh doanh",
+          "Hoàn thiện bảng giá",
+          "Hoàn thiện công cụ bán hàng",
+          "Đào tạo đội ngũ",
+          "Tiếp cận khách hàng",
+          "Giới thiệu sản phẩm"
+        ]
+      },
+      {
+        "id": "PHASE-02",
+        "code": "GIAI ĐOẠN 02",
+        "lunarPeriod": "Tháng 11 Âm lịch (trước Tết Đinh Mùi)",
+        "title": "Khai thác khách hàng và chốt đơn",
+        "tasks": [
+          "Tập trung khai thác 6 kênh khách hàng",
+          "Chốt đơn đặt hàng",
+          "Xác nhận số lượng gà và heo",
+          "Thu đặt cọc 30% theo điều kiện được duyệt",
+          "Tổng hợp đơn hàng",
+          "Phân bổ sản lượng theo từng kênh",
+          "Phân bổ theo từng khách hàng",
+          "Phân bổ theo từng đợt giao"
+        ]
+      },
+      {
+        "id": "PHASE-03",
+        "code": "GIAI ĐOẠN 03",
+        "lunarPeriod": "Đầu tháng 12 Âm lịch (Đầu tháng Chạp trước Tết)",
+        "title": "Bắt đầu giao hàng",
+        "tasks": [
+          "Ưu tiên cơ quan, doanh nghiệp",
+          "Phục vụ đơn vị tổ chức tiệc tất niên, tổng kết cuối năm",
+          "Phục vụ hội nghị, sự kiện, party",
+          "Ưu tiên các đơn hàng cần sử dụng sớm"
+        ]
+      },
+      {
+        "id": "PHASE-04",
+        "code": "GIAI ĐOẠN 04",
+        "lunarPeriod": "Giữa và cuối tháng 12 Âm lịch (Cao điểm tháng Chạp)",
+        "title": "Hoàn thành giao hàng cao điểm Tết",
+        "tasks": [
+          "Giao hàng cho đại lý, cửa hàng, nhà hàng, bếp ăn (Đợt 2)",
+          "Giao hàng cho hộ gia đình (Đợt 3)",
+          "Phục vụ các nhóm khách hàng mua sắm Tết",
+          "Hoàn tất đơn hàng theo lịch đã cam kết"
+        ]
+      },
+      {
+        "id": "PHASE-05",
+        "code": "GIAI ĐOẠN 05",
+        "lunarPeriod": "Sau Tết Đinh Mùi đầu năm 2027",
+        "title": "Chuyển đổi sang hệ thống kinh doanh thường xuyên",
+        "tasks": [
+          "Duy trì 6 kênh kinh doanh",
+          "Duy trì 06 nhân sự và mạng lưới CTV",
+          "Mở rộng thị trường từ Kỳ Anh ra Hà Tĩnh và các địa bàn tiếp theo",
+          "Phát triển đại lý phân phối và khách hàng mua thường xuyên",
+          "Triển khai mục tiêu KPI 1.000 con gà/ngày & phát triển song song sản phẩm heo"
+        ]
+      }
+    ],
+    "upcomingStageGroups": [
+      "Chuẩn bị bộ máy kinh doanh",
+      "Tuyển dụng và đào tạo",
+      "Hoàn thiện sản phẩm, tài liệu, giá và chính sách",
+      "Tiếp cận khách hàng",
+      "Chốt đơn và thu đặt cọc",
+      "Xác nhận nguồn hàng",
+      "Giao hàng đầu tháng Chạp",
+      "Giao hàng giữa tháng Chạp",
+      "Giao hàng cuối tháng Chạp",
+      "Tiếp nối kinh doanh sau Tết"
+    ]
+  },
+  "supplyReadiness": {
+    "earlyDecReasons": {
+      "occasions": ["Tổng kết cuối năm", "Tiệc tất niên", "Hội nghị", "Sự kiện", "Party"],
+      "customerGroups": [
+        "Cơ quan nhà nước",
+        "Các ban ngành, đoàn thể",
+        "Doanh nghiệp",
+        "Nhà máy",
+        "Khu công nghiệp",
+        "Các tổ chức, hội nhóm",
+        "Đơn vị kinh doanh",
+        "Nhà hàng",
+        "Bếp ăn",
+        "Đơn vị tổ chức sự kiện",
+        "Khách hàng có nhu cầu đặt thực phẩm phục vụ chương trình cuối năm"
+      ],
+      "keyMessage": "Sản phẩm gà và heo cần sẵn sàng cung ứng từ đầu tháng 12 âm lịch, không chờ đến sát Tết mới bắt đầu giao hàng. Đây là nhóm khách hàng có khả năng tạo ra đơn hàng số lượng lớn và cần ưu tiên tiếp cận ngay từ tháng 10 và tháng 11 âm lịch."
+    },
+    "farmConfirmationItems": [
+      "Tổng đàn gà đủ điều kiện xuất bán theo mục tiêu 10.000 con.",
+      "Tổng đàn heo đủ điều kiện xuất bán theo mục tiêu 500 con.",
+      "Thời điểm từng lứa gà và heo đạt tiêu chuẩn xuất bán.",
+      "Năng lực xử lý nguyên liệu, sơ chế, làm sạch và đóng gói hút chân không.",
+      "Năng lực bảo quản, lưu kho và vận chuyển.",
+      "Khả năng giao đúng tiến độ và đúng số lượng cam kết.",
+      "Phương án dự phòng khi thiếu hụt hoặc chậm tiến độ."
+    ],
+    "farmConfirmationDisclaimer": "7 hạng mục trên là yêu cầu xác nhận năng lực từ Sản xuất/Trang trại, KHÔNG phải số lượng nguồn hàng đã được xác nhận thực tế.",
+    "deliveryWaves": [
+      {
+        "wave": "Đợt 1",
+        "timing": "Đầu tháng 12 âm lịch",
+        "priorityTargets": "Cơ quan, doanh nghiệp, tiệc tất niên, sự kiện",
+        "allocationRule": "Căn cứ đơn đặt hàng thực tế, khả năng cung ứng và lịch xuất đàn được xác nhận (không tự chia đều 1/3 mục tiêu)"
+      },
+      {
+        "wave": "Đợt 2",
+        "timing": "Giữa tháng 12 âm lịch",
+        "priorityTargets": "Đại lý, cửa hàng, nhà hàng, bếp ăn, đơn hàng số lượng lớn",
+        "allocationRule": "Căn cứ đơn đặt hàng thực tế, khả năng cung ứng và lịch xuất đàn được xác nhận"
+      },
+      {
+        "wave": "Đợt 3",
+        "timing": "Cuối tháng 12 âm lịch",
+        "priorityTargets": "Hộ gia đình và nhu cầu tiêu dùng Tết",
+        "allocationRule": "Căn cứ đơn đặt hàng thực tế, khả năng cung ứng và lịch xuất đàn được xác nhận"
+      }
+    ],
+    "waveDisclaimer": "Không tự chia 10.000 con gà và 500 con heo thành ba đợt bằng nhau; không tự sinh ngày xuất đàn, số lượng từng lứa hoặc công suất giao hàng.",
+    "coordinationDepts": [
+      {
+        "dept": "Kinh doanh – Nguyễn Thị Liên",
+        "duties": ["Tổng hợp đơn hàng", "Dự báo sản lượng", "Lập lịch giao hàng", "Tổng hợp nhu cầu từng kênh"]
+      },
+      {
+        "dept": "Sản xuất/Trang trại",
+        "duties": ["Xác nhận số lượng", "Xác nhận thời điểm xuất đàn", "Xác nhận tiến độ chuẩn bị", "Xác nhận khả năng đáp ứng"]
+      },
+      {
+        "dept": "Vận hành",
+        "duties": ["Lập kế hoạch sơ chế", "Đóng gói", "Bảo quản", "Vận chuyển"]
+      },
+      {
+        "dept": "Kế toán – Tài chính",
+        "duties": ["Kiểm soát tiền đặt cọc", "Kiểm soát thanh toán", "Quản lý dòng tiền theo từng đợt"]
+      },
+      {
+        "dept": "Pháp chế",
+        "duties": ["Bảo đảm hồ sơ", "Điều kiện kinh doanh", "Quy trình đưa sản phẩm ra thị trường"]
+      }
+    ],
+    "bgdDirectiveNote": "Yêu cầu Ban Tổng Giám đốc chỉ đạo bộ phận Sản xuất/Trang trại ban hành văn bản xác nhận: (1) Khả năng cung ứng 10.000 con gà; (2) Khả năng cung ứng 500 con heo; (3) Sản lượng có thể xuất bán từ đầu tháng 12 âm lịch; (4) Tiến độ giao hàng theo từng đợt. Đây là điều kiện quan trọng để Kinh doanh chốt đơn, nhận đặt cọc và cam kết lịch giao hàng.",
+    "readinessSlots": [
+      {
+        "batchCode": "T12-DOT1-GA (Chờ xác nhận)",
+        "productType": "Gà nuôi theo mô hình thảo dược (nguyên con)",
+        "targetQty": "Theo đơn Đợt 1 (thuộc tổng 10.000 con)",
+        "confirmedQty": "Chờ xác nhận",
+        "expectedDate": "Đầu tháng 12 ÂL (chờ lịch xuất đàn)",
+        "confirmedDate": "Chờ xác nhận",
+        "processingCap": "Chờ xác nhận",
+        "storageCap": "Chờ xác nhận",
+        "deliveryCap": "Chờ xác nhận",
+        "allocatedQty": "Chờ xác nhận",
+        "availableForOrder": "Chờ xác nhận",
+        "confirmedBy": "Chưa xác nhận",
+        "status": "Chờ xác nhận"
+      },
+      {
+        "batchCode": "T12-DOT2-GA (Chờ xác nhận)",
+        "productType": "Gà nuôi theo mô hình thảo dược (nguyên con)",
+        "targetQty": "Theo đơn Đợt 2 (thuộc tổng 10.000 con)",
+        "confirmedQty": "Chờ xác nhận",
+        "expectedDate": "Giữa tháng 12 ÂL (chờ lịch xuất đàn)",
+        "confirmedDate": "Chờ xác nhận",
+        "processingCap": "Chờ xác nhận",
+        "storageCap": "Chờ xác nhận",
+        "deliveryCap": "Chờ xác nhận",
+        "allocatedQty": "Chờ xác nhận",
+        "availableForOrder": "Chờ xác nhận",
+        "confirmedBy": "Chưa xác nhận",
+        "status": "Chờ xác nhận"
+      },
+      {
+        "batchCode": "T12-DOT3-GA (Chờ xác nhận)",
+        "productType": "Gà nuôi theo mô hình thảo dược (nguyên con)",
+        "targetQty": "Theo đơn Đợt 3 (thuộc tổng 10.000 con)",
+        "confirmedQty": "Chờ xác nhận",
+        "expectedDate": "Cuối tháng 12 ÂL (chờ lịch xuất đàn)",
+        "confirmedDate": "Chờ xác nhận",
+        "processingCap": "Chờ xác nhận",
+        "storageCap": "Chờ xác nhận",
+        "deliveryCap": "Chờ xác nhận",
+        "allocatedQty": "Chờ xác nhận",
+        "availableForOrder": "Chờ xác nhận",
+        "confirmedBy": "Chưa xác nhận",
+        "status": "Chờ xác nhận"
+      },
+      {
+        "batchCode": "T12-HEO (Chờ xác nhận)",
+        "productType": "Heo nuôi theo mô hình thảo dược",
+        "targetQty": "Theo 3 đợt (thuộc tổng 500 con)",
+        "confirmedQty": "Chờ xác nhận",
+        "expectedDate": "Từ đầu tháng 12 ÂL (chờ lịch xuất đàn)",
+        "confirmedDate": "Chờ xác nhận",
+        "processingCap": "Chờ xác nhận",
+        "storageCap": "Chờ xác nhận",
+        "deliveryCap": "Chờ xác nhận",
+        "allocatedQty": "Chờ xác nhận",
+        "availableForOrder": "Chờ xác nhận",
+        "confirmedBy": "Chưa xác nhận",
+        "status": "Chờ xác nhận"
+      },
+      {
+        "batchCode": "SAU-TET-GOI-LUA (Chờ xác nhận)",
+        "productType": "Gà gối lứa sau Tết (1.000 con/ngày)",
+        "targetQty": "KPI 1.000 con gà/ngày",
+        "confirmedQty": "Chờ xác nhận",
+        "expectedDate": "Ngay sau Tết Đinh Mùi 2027",
+        "confirmedDate": "Chờ xác nhận",
+        "processingCap": "Chờ xác nhận",
+        "storageCap": "Chờ xác nhận",
+        "deliveryCap": "Chờ xác nhận",
+        "allocatedQty": "Chờ xác nhận",
+        "availableForOrder": "Chờ xác nhận",
+        "confirmedBy": "Chưa xác nhận",
+        "status": "Chờ xác nhận"
+      }
+    ]
+  },
+  "salesEnablement": {
+    "onlineTools": [
+      {
+        "name": "Website",
+        "purpose": "Giới thiệu Organic Việt Nam, vùng nuôi, sản phẩm, liên hệ và đặt hàng",
+        "dept": "Truyền thông – Marketing",
+        "owner": "Mr. Luân",
+        "version": "Dự án D01",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-D01",
+        "commsRefLabel": "Xem dự án D01 (Truyền thông)"
+      },
+      {
+        "name": "Fanpage Facebook",
+        "purpose": "Truyền thông thương hiệu, sản phẩm, video và chương trình bán hàng",
+        "dept": "Truyền thông – Marketing",
+        "owner": "Mr. Luân",
+        "version": "Dự án D03",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-D03",
+        "commsRefLabel": "Xem dự án D03 (Truyền thông)"
+      },
+      {
+        "name": "Zalo OA",
+        "purpose": "Giới thiệu sản phẩm, gửi báo giá, chăm sóc và tiếp nhận khách hàng",
+        "dept": "Truyền thông – Marketing",
+        "owner": "Mr. Luân",
+        "version": "Dự án D03",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-D03",
+        "commsRefLabel": "Xem dự án D03 (Truyền thông)"
+      },
+      {
+        "name": "YouTube",
+        "purpose": "Lưu trữ video giới thiệu trang trại, quy trình nuôi và sản phẩm",
+        "dept": "Truyền thông – Marketing",
+        "owner": "Mr. Luân",
+        "version": "Dự án D03 · D07",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-D07",
+        "commsRefLabel": "Xem dự án D07 (Truyền thông)"
+      },
+      {
+        "name": "TVC quảng cáo",
+        "purpose": "Video giới thiệu doanh nghiệp và sản phẩm gà, heo",
+        "dept": "Truyền thông – Marketing",
+        "owner": "Mr. Luân",
+        "version": "Dự án D05",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-D05",
+        "commsRefLabel": "Xem dự án D05 (Truyền thông)"
+      },
+      {
+        "name": "Catalogue điện tử",
+        "purpose": "Hình ảnh, đặc điểm, quy cách và thông tin sản phẩm",
+        "dept": "Truyền thông – Marketing",
+        "owner": "Mr. Luân",
+        "version": "Dự án C02",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-C02",
+        "commsRefLabel": "Xem dự án C02 (Truyền thông)"
+      },
+      {
+        "name": "Biểu mẫu Online",
+        "purpose": "Ghi nhận khách hàng, đơn đặt hàng, đặt cọc, lịch giao và kết quả bán hàng",
+        "dept": "Kinh doanh & Truyền thông",
+        "owner": "Nguyễn Thị Liên",
+        "version": "Đề xuất",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "",
+        "commsRefLabel": ""
+      }
+    ],
+    "offlineMaterials": [
+      {
+        "name": "1. Hồ sơ năng lực Organic Việt Nam",
+        "purpose": "Giới thiệu doanh nghiệp, hệ sinh thái FARM – FOOD – DISTRIBUTION – ADIGO",
+        "dept": "Truyền thông",
+        "owner": "Mr. Luân",
+        "version": "Bản dự thảo (DOC-CORP-PROFILE)",
+        "status": "Đã có bản dự thảo trong hệ thống",
+        "updatedAt": "25/11/2026",
+        "commsRefRoute": "#about-company",
+        "commsRefLabel": "Mở Hồ sơ năng lực OVN →"
+      },
+      {
+        "name": "2. Catalogue giới thiệu sản phẩm gà và heo",
+        "purpose": "Giới thiệu sản phẩm, quy cách, nguồn nuôi ứng dụng thảo dược",
+        "dept": "Truyền thông – Marketing",
+        "owner": "Mr. Luân",
+        "version": "Liên kết dự án C02",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-C02",
+        "commsRefLabel": "Liên kết C02 (Truyền thông)"
+      },
+      {
+        "name": "3. Hồ sơ giới thiệu mô hình chăn nuôi ứng dụng thảo dược",
+        "purpose": "Giải thích quy trình chăn nuôi ứng dụng thảo dược, xác minh chất lượng",
+        "dept": "Truyền thông & Sản xuất",
+        "owner": "Mr. Luân + FARM",
+        "version": "Liên kết DOC-TRN-CHICKEN-01",
+        "status": "Đang chuẩn bị (chưa đính kèm file)",
+        "updatedAt": "",
+        "commsRefRoute": "#documents/view/DOC-TRN-CHICKEN-01",
+        "commsRefLabel": "Xem hồ sơ trên Thư viện →"
+      },
+      {
+        "name": "4. Bộ hồ sơ pháp lý và hồ sơ đủ điều kiện kinh doanh thực phẩm",
+        "purpose": "Chứng minh tư cách pháp nhân, cơ sở, thú y, ATTP, công bố sản phẩm",
+        "dept": "Pháp chế",
+        "owner": "Mr. Sang",
+        "version": "Chờ hoàn thiện",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "",
+        "commsRefLabel": ""
+      },
+      {
+        "name": "5. Bảng giá và chính sách chiết khấu theo 6 kênh",
+        "purpose": "Áp dụng thống nhất giá bán lẻ, giá sỉ, giá sàn và chiết khấu K1–K6",
+        "dept": "Kế toán – Tài chính",
+        "owner": "Ms. Ngọc",
+        "version": "Chờ phê duyệt",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "",
+        "commsRefLabel": ""
+      },
+      {
+        "name": "6. Bảng quy cách sản phẩm, bao bì, trọng lượng",
+        "purpose": "Chuẩn hóa quy cách gà nguyên con hút chân không và quy cách heo",
+        "dept": "Sản xuất / FOOD / QA",
+        "owner": "Chờ xác nhận",
+        "version": "Liên kết dự án C01",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-C01",
+        "commsRefLabel": "Liên kết C01 (Truyền thông)"
+      },
+      {
+        "name": "7. Phiếu đăng ký đặt hàng, phiếu xác nhận đơn và hợp đồng",
+        "purpose": "Xác nhận đơn đặt trước, điều kiện đặt cọc 30% và lịch giao hàng",
+        "dept": "Kinh doanh & Pháp chế",
+        "owner": "Nguyễn Thị Liên + Mr. Sang",
+        "version": "Chờ hoàn thiện",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "",
+        "commsRefLabel": ""
+      },
+      {
+        "name": "8. Biểu mẫu thanh toán, giao nhận và nghiệm thu",
+        "purpose": "Đối soát đặt cọc 30%, thu 70% còn lại và biên bản giao nhận",
+        "dept": "Kế toán & Vận hành",
+        "owner": "Ms. Ngọc",
+        "version": "Chờ hoàn thiện",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "",
+        "commsRefLabel": ""
+      },
+      {
+        "name": "9. Bộ hỏi đáp và tài liệu hướng dẫn tư vấn khách hàng",
+        "purpose": "Chuẩn hóa tư vấn, xử lý thắc mắc cho 6 nhân viên và CTV",
+        "dept": "Truyền thông & Kinh doanh",
+        "owner": "Mr. Luân + Nguyễn Thị Liên",
+        "version": "Liên kết dự án C03",
+        "status": "Chưa có tài liệu",
+        "updatedAt": "",
+        "commsRefRoute": "#p10/project-C03",
+        "commsRefLabel": "Liên kết C03 (Truyền thông)"
+      }
+    ],
+    "principles": [
+      "Thống nhất Bộ nhận diện Organic Việt Nam & ADIGO.",
+      "Thống nhất Thông tin sản phẩm (đặc biệt quy cách giai đoạn đầu chỉ bán gà nguyên con, không bán nửa con).",
+      "Thống nhất Giá bán và chính sách chiết khấu được phê duyệt.",
+      "Thống nhất Nội dung truyền thông được phê duyệt."
+    ]
+  },
+  "departmentResponsibilities": [
+    {
+      "id": "LEAD-BIZ",
+      "department": "Kinh doanh",
+      "lead": "Nguyễn Thị Liên",
+      "roleTitle": "Giám đốc Kinh doanh",
+      "coordinatingUnits": "Ban Tổng Giám đốc, Kế toán – Tài chính, Truyền thông – Marketing, Pháp chế, Sản xuất/Trang trại, Vận hành",
+      "summary": "Lập kế hoạch, phân bổ 6 kênh, tuyển 6 nhân viên, xây dựng CTV, chính sách kinh doanh, KPI, đào tạo và quản lý doanh số.",
+      "deliverables": [
+        "Kế hoạch kinh doanh tổng thể và chi tiết từng kênh K1–K6",
+        "Tuyển dụng 06 nhân viên kinh doanh có lương cố định & mạng lưới CTV",
+        "Phối hợp xây dựng chính sách lương, thưởng, KPI, hoa hồng",
+        "Chương trình đào tạo, quy trình bán hàng, quản trị đội ngũ & doanh số"
+      ],
+      "detailed16Duties": [
+        "Xây dựng kế hoạch kinh doanh tổng thể.",
+        "Xây dựng kế hoạch chi tiết từng kênh.",
+        "Tuyển dụng 06 nhân viên kinh doanh có lương cố định.",
+        "Tuyển dụng và phát triển mạng lưới CTV không lương cố định.",
+        "Xây dựng chính sách lương.",
+        "Xây dựng chính sách thưởng.",
+        "Xây dựng KPI.",
+        "Xây dựng chính sách hoa hồng.",
+        "Phối hợp Kế toán xây dựng chính sách thương mại đồng bộ.",
+        "Xây dựng chương trình đào tạo.",
+        "Xây dựng quy trình bán hàng.",
+        "Quản trị đội ngũ.",
+        "Kiểm soát tiến độ đơn hàng.",
+        "Kiểm soát đặt cọc.",
+        "Theo dõi giao hàng.",
+        "Quản lý doanh số."
+      ],
+      "completionCondition": "Hoàn thành các đầu việc phân công và chỉ tiêu sản lượng được Ban Tổng Giám đốc phê duyệt.",
+      "status": "Đang trình phê duyệt kế hoạch"
+    },
+    {
+      "id": "LEAD-COM",
+      "department": "Truyền thông – Marketing",
+      "lead": "Mr. Luân",
+      "roleTitle": "Phụ trách Truyền thông – Marketing",
+      "coordinatingUnits": "Kinh doanh, Sản xuất/Trang trại, Công nghệ (ADIGO)",
+      "summary": "Website, Fanpage, Zalo OA, YouTube, TVC, catalogue, hình ảnh, video, nội dung, thiết kế ấn phẩm Online và Offline.",
+      "deliverables": [
+        "Hồ sơ năng lực doanh nghiệp",
+        "Catalogue sản phẩm gà và heo",
+        "Bộ hình ảnh thực tế trang trại & quy trình chăn nuôi",
+        "Bộ video giới thiệu mô hình nuôi ứng dụng thảo dược & TVC sản phẩm",
+        "Bộ nội dung truyền thông chuẩn hóa cho nhân viên & CTV"
+      ],
+      "completionCondition": "Thống nhất với Chiến lược truyền thông tổng thể 2027 (V2.1) và Kế hoạch truyền thông đợt 1; bàn giao trước khi triển khai bán hàng.",
+      "status": "Chờ xác nhận triển khai đồng bộ"
+    },
+    {
+      "id": "LEAD-LEG",
+      "department": "Pháp chế",
+      "lead": "Mr. Sang",
+      "roleTitle": "Phụ trách Pháp chế",
+      "coordinatingUnits": "Kinh doanh, Sản xuất/Trang trại, FOOD/QA, Kế toán",
+      "summary": "Hồ sơ pháp lý doanh nghiệp, cơ sở sản xuất, điều kiện kinh doanh thực phẩm, hồ sơ sản phẩm gà và heo, nhãn mác, giấy tờ nguồn gốc và chất lượng.",
+      "deliverables": [
+        "Rà soát & hoàn thiện 20 nhóm hồ sơ pháp lý và hồ sơ sản phẩm",
+        "Thẩm định quy định đổi trả, hợp đồng đặt hàng, nhãn hàng hóa"
+      ],
+      "completionCondition": "Hoàn thiện bộ hồ sơ đủ điều kiện kinh doanh và xác nhận quy định áp dụng trước khi thương mại hóa.",
+      "status": "Chờ thông tin / Đang rà soát"
+    },
+    {
+      "id": "LEAD-FIN",
+      "department": "Kế toán – Tài chính",
+      "lead": "Ms. Ngọc",
+      "roleTitle": "Phụ trách Kế toán – Tài chính",
+      "coordinatingUnits": "Kinh doanh, Sản xuất/Trang trại, Vận hành, Ban Tổng Giám đốc",
+      "summary": "Giá vốn, giá bán, giá sàn, lợi nhuận, chi phí, ngân sách, chiết khấu, hoa hồng, thanh toán, công nợ và dòng tiền.",
+      "deliverables": [
+        "Bảng tính giá vốn thực tế gà & heo và chi phí cấu thành (22 hạng mục)",
+        "Bảng giá bán lẻ/sỉ/theo kênh, giá sàn, chiết khấu & lợi nhuận mục tiêu",
+        "Phối hợp chốt chính sách thưởng KPI & hoa hồng CTV",
+        "Cơ chế kiểm soát đặt cọc 30%, thanh toán 70% và công nợ"
+      ],
+      "completionCondition": "Bảng giá, giá sàn, chiết khấu và ngân sách bán hàng được thẩm định và phê duyệt trước khi chào bán.",
+      "status": "Chờ thông tin giá vốn & dự toán"
+    },
+    {
+      "id": "LEAD-FARM",
+      "department": "Sản xuất/Trang trại",
+      "lead": "Chưa bổ nhiệm cá nhân (Đầu mối chức năng)",
+      "roleTitle": "Bộ phận Sản xuất / Trang trại (Không tự gán tên)",
+      "coordinatingUnits": "Kinh doanh, Vận hành, Pháp chế, Ban Tổng Giám đốc",
+      "summary": "Xác nhận số lượng đàn gà 10.000 con và heo 500 con, thời điểm xuất đàn từ đầu tháng 12 âm lịch, tiến độ chuẩn bị, đàn gối lứa sau Tết và phương án dự phòng.",
+      "deliverables": [
+        "Văn bản xác nhận khả năng cung ứng 10.000 con gà & 500 con heo",
+        "Lịch xuất đàn từng lứa từ đầu tháng 12 âm lịch & 3 đợt giao hàng",
+        "Kế hoạch đàn gối lứa đáp ứng KPI 1.000 con gà/ngày sau Tết"
+      ],
+      "completionCondition": "Ban Tổng Giám đốc chỉ đạo xác nhận bằng văn bản trước khi Kinh doanh chốt đơn và thu cọc 30%.",
+      "status": "Chờ xác nhận"
+    },
+    {
+      "id": "LEAD-OPS",
+      "department": "Vận hành",
+      "lead": "Chưa bổ nhiệm cá nhân (Đầu mối chức năng)",
+      "roleTitle": "Bộ phận Vận hành (Không tự gán tên)",
+      "coordinatingUnits": "Kinh doanh, Sản xuất/Trang trại, Kế toán – Tài chính",
+      "summary": "Lập kế hoạch sơ chế, làm sạch, đóng gói hút chân không, bảo quản, lưu kho và vận chuyển giao nhận đúng lịch theo 3 đợt.",
+      "deliverables": [
+        "Kế hoạch sơ chế, đóng gói hút chân không theo quy cách được duyệt",
+        "Phương án bảo quản chuỗi lạnh & điều phối giao nhận Đợt 1–2–3"
+      ],
+      "completionCondition": "Xác nhận năng lực sơ chế, đóng gói, bảo quản và giao nhận khớp lịch xuất đàn.",
+      "status": "Chờ xác nhận"
+    }
+  ],
+  "financeRequirements": {
+    "owner": "Ms. Ngọc",
+    "items": [
+      "1. Giá vốn thực tế một con gà.",
+      "2. Giá vốn thực tế một con heo.",
+      "3. Chi phí sản xuất.",
+      "4. Chi phí chăn nuôi.",
+      "5. Chi phí xử lý nguyên liệu và sơ chế.",
+      "6. Chi phí bao bì.",
+      "7. Chi phí vận chuyển.",
+      "8. Giá bán lẻ.",
+      "9. Giá bán sỉ.",
+      "10. Giá bán theo từng nhóm khách hàng.",
+      "11. Giá sàn không được phép bán thấp hơn.",
+      "12. Chiết khấu đại lý.",
+      "13. Hoa hồng nhân viên.",
+      "14. Hoa hồng CTV.",
+      "15. Lợi nhuận gộp.",
+      "16. Lợi nhuận sau chi phí.",
+      "17. Lợi nhuận mục tiêu của công ty.",
+      "18. Ngân sách bán hàng.",
+      "19. Ngân sách truyền thông.",
+      "20. Chi phí vận hành.",
+      "21. Chính sách thanh toán.",
+      "22. Kiểm soát công nợ."
+    ],
+    "frameworkRows": [
+      {
+        "product": "Gà (Kiến/Cỏ/Mía – mô hình thảo dược)",
+        "spec": "Nguyên con, làm sạch, hút chân không",
+        "channel": "K1 · Hộ gia đình, cộng đồng (30%)",
+        "unit": "Con",
+        "costPrice": "Chưa đủ dữ liệu",
+        "directCost": "Chưa đủ dữ liệu",
+        "allocatedCost": "Chưa đủ dữ liệu",
+        "sellingPrice": "Chưa đủ dữ liệu",
+        "floorPrice": "Chưa đủ dữ liệu",
+        "discount": "Chưa đủ dữ liệu",
+        "commission": "Chưa đủ dữ liệu",
+        "profit": "Chưa đủ dữ liệu",
+        "effectiveDate": "Chưa cập nhật",
+        "approvalStatus": "Chờ trình duyệt"
+      },
+      {
+        "product": "Gà (Kiến/Cỏ/Mía – mô hình thảo dược)",
+        "spec": "Nguyên con, làm sạch, hút chân không",
+        "channel": "K2 · Cửa hàng, đại lý, chợ (25%)",
+        "unit": "Con",
+        "costPrice": "Chưa đủ dữ liệu",
+        "directCost": "Chưa đủ dữ liệu",
+        "allocatedCost": "Chưa đủ dữ liệu",
+        "sellingPrice": "Chưa đủ dữ liệu",
+        "floorPrice": "Chưa đủ dữ liệu",
+        "discount": "Chưa đủ dữ liệu",
+        "commission": "Chưa đủ dữ liệu",
+        "profit": "Chưa đủ dữ liệu",
+        "effectiveDate": "Chưa cập nhật",
+        "approvalStatus": "Chờ trình duyệt"
+      },
+      {
+        "product": "Gà (Kiến/Cỏ/Mía – mô hình thảo dược)",
+        "spec": "Nguyên con, làm sạch, hút chân không",
+        "channel": "K3–K6 (Trường học, Cơ quan, Hội đoàn, Nội bộ)",
+        "unit": "Con",
+        "costPrice": "Chưa đủ dữ liệu",
+        "directCost": "Chưa đủ dữ liệu",
+        "allocatedCost": "Chưa đủ dữ liệu",
+        "sellingPrice": "Chưa đủ dữ liệu",
+        "floorPrice": "Chưa đủ dữ liệu",
+        "discount": "Chưa đủ dữ liệu",
+        "commission": "Chưa đủ dữ liệu",
+        "profit": "Chưa đủ dữ liệu",
+        "effectiveDate": "Chưa cập nhật",
+        "approvalStatus": "Chờ trình duyệt"
+      },
+      {
+        "product": "Thịt heo (mô hình thảo dược)",
+        "spec": "Nguyên con hoặc thành phẩm theo phương án duyệt",
+        "channel": "Đồng bộ 6 kênh K1–K6",
+        "unit": "Con / Theo quy cách duyệt",
+        "costPrice": "Chưa đủ dữ liệu",
+        "directCost": "Chưa đủ dữ liệu",
+        "allocatedCost": "Chưa đủ dữ liệu",
+        "sellingPrice": "Chưa đủ dữ liệu",
+        "floorPrice": "Chưa đủ dữ liệu",
+        "discount": "Chưa đủ dữ liệu",
+        "commission": "Chưa đủ dữ liệu",
+        "profit": "Chưa đủ dữ liệu",
+        "effectiveDate": "Chưa cập nhật",
+        "approvalStatus": "Chờ trình duyệt"
+      }
+    ]
+  },
+  "legalRequirements": {
+    "owner": "Mr. Sang",
+    "disclaimer": "Đây là danh mục công việc cần rà soát từ tài liệu kế hoạch, KHÔNG phải kết luận pháp lý rằng tất cả giấy tờ đều bắt buộc trong mọi trường hợp. Bộ phận Pháp chế chịu trách nhiệm xác định yêu cầu áp dụng cho từng loại hình sản phẩm và kênh bán.",
+    "items": [
+      "Hồ sơ pháp lý doanh nghiệp.",
+      "Hồ sơ đơn vị chịu trách nhiệm sản phẩm.",
+      "Hồ sơ pháp lý trang trại.",
+      "Hồ sơ cơ sở chăn nuôi.",
+      "Hồ sơ cơ sở xử lý, sơ chế và chế biến liên quan.",
+      "Hồ sơ kiểm dịch và kiểm soát thú y theo yêu cầu áp dụng.",
+      "Hồ sơ an toàn thực phẩm.",
+      "Hồ sơ điều kiện cơ sở.",
+      "Hồ sơ kiểm nghiệm.",
+      "Hồ sơ công bố hoặc tự công bố sản phẩm theo trường hợp áp dụng.",
+      "Hồ sơ nguồn gốc.",
+      "Hồ sơ truy xuất.",
+      "Hồ sơ quy trình sản xuất.",
+      "Hồ sơ nhãn hàng hóa.",
+      "Hồ sơ bao bì.",
+      "Hồ sơ hạn sử dụng.",
+      "Hồ sơ bảo quản.",
+      "Hồ sơ chất lượng riêng của sản phẩm gà.",
+      "Hồ sơ chất lượng riêng của sản phẩm heo.",
+      "Hồ sơ chứng minh mô hình chăn nuôi ứng dụng thảo dược."
+    ]
+  },
+  "commsDeliverables": {
+    "owner": "Mr. Luân",
+    "items": [
+      "Hồ sơ năng lực doanh nghiệp.",
+      "Catalogue sản phẩm gà và heo.",
+      "Bộ hình ảnh thực tế trang trại.",
+      "Hình ảnh quy trình chăn nuôi.",
+      "Bộ video giới thiệu mô hình nuôi ứng dụng thảo dược.",
+      "TVC giới thiệu sản phẩm.",
+      "Bộ nội dung truyền thông chuẩn hóa cho nhân viên.",
+      "Bộ nội dung tư vấn chuẩn hóa cho CTV."
+    ],
+    "alignmentNote": "Các tài liệu phải thống nhất với Chiến lược truyền thông tổng thể 2027 (V2.1) và Kế hoạch truyền thông đợt 1 (CAM-02 / C05)."
+  },
+  "trainingPrograms": [
+    {
+      "id": "TRN-01",
+      "title": "Kiến thức sản phẩm và lợi thế cạnh tranh",
+      "content": "Đặc điểm gà Kiến/Cỏ/Mía và heo nuôi theo mô hình ứng dụng thảo dược; quy cách gà nguyên con hút chân không; quy chuẩn ngôn ngữ đúng (không dùng \"hữu cơ\" hay tuyên bố chữa bệnh).",
+      "audience": "06 nhân viên kinh doanh & Mạng lưới CTV",
+      "owner": "Nguyễn Thị Liên (phối hợp FOOD/QA & Truyền thông)",
+      "materials": "DOC-TRN-CHICKEN-01 · Bộ hỏi đáp (dự án C03) · Hồ sơ mô hình thảo dược",
+      "timing": "Tháng 10 ÂL (trước triển khai bán hàng)",
+      "status": "Chưa cập nhật",
+      "result": "Chưa có dữ liệu"
+    },
+    {
+      "id": "TRN-02",
+      "title": "Kỹ năng tìm kiếm và tiếp cận khách hàng",
+      "content": "Lập danh sách khách hàng mục tiêu, tiếp cận trực tiếp và trực tuyến, nguyên tắc 1 đầu mối phụ trách tránh trùng lặp khách hàng.",
+      "audience": "06 nhân viên kinh doanh & Mạng lưới CTV",
+      "owner": "Nguyễn Thị Liên",
+      "materials": "Hướng dẫn khai thác 6 kênh & Biểu mẫu danh sách khách hàng",
+      "timing": "Tháng 10 ÂL",
+      "status": "Chưa cập nhật",
+      "result": "Chưa có dữ liệu"
+    },
+    {
+      "id": "TRN-03",
+      "title": "Kỹ năng tư vấn, báo giá và chốt đơn",
+      "content": "Tư vấn sản phẩm, áp dụng đúng bảng giá – giá sàn – chiết khấu, thuyết phục đặt hàng trước và xác nhận đặt cọc 30%.",
+      "audience": "06 nhân viên kinh doanh & Mạng lưới CTV",
+      "owner": "Nguyễn Thị Liên",
+      "materials": "Bảng giá được duyệt · Bộ hỏi đáp tư vấn",
+      "timing": "Tháng 10 ÂL",
+      "status": "Chưa cập nhật",
+      "result": "Chưa có dữ liệu"
+    },
+    {
+      "id": "TRN-04",
+      "title": "Kỹ năng khai thác 6 tệp khách hàng",
+      "content": "Kịch bản tiếp cận chuyên biệt theo K1 (hộ gia đình), K2 (đại lý/chợ), K3 (trường học/bếp ăn), K4 (cơ quan/doanh nghiệp), K5 (hội đoàn thể – gom đơn tự nguyện), K6 (nội bộ).",
+      "audience": "06 nhân viên kinh doanh",
+      "owner": "Nguyễn Thị Liên",
+      "materials": "Kế hoạch tiếp cận 6 tệp khách hàng (Mục 03)",
+      "timing": "Tháng 10 ÂL",
+      "status": "Chưa cập nhật",
+      "result": "Chưa có dữ liệu"
+    },
+    {
+      "id": "TRN-05",
+      "title": "Quy trình đặt hàng, đặt cọc, giao nhận và thanh toán",
+      "content": "Thực hành 6 bước bán hàng, kiểm tra điều kiện nguồn hàng trước khi nhận cọc 30%, đối soát thanh toán 70% còn lại và quy trình đổi trả theo lỗi sản xuất.",
+      "audience": "06 nhân viên kinh doanh & Mạng lưới CTV",
+      "owner": "Nguyễn Thị Liên (phối hợp Kế toán & Vận hành)",
+      "materials": "Quy trình 6 bước · Biểu mẫu đơn hàng, thanh toán, nghiệm thu",
+      "timing": "Tháng 10 ÂL",
+      "status": "Chưa cập nhật",
+      "result": "Chưa có dữ liệu"
+    },
+    {
+      "id": "TRN-06",
+      "title": "Sử dụng công cụ Online, catalogue và tài liệu bán hàng",
+      "content": "Vận hành tài liệu trên Website, Fanpage, Zalo OA, YouTube, TVC, catalogue điện tử/bản in và biểu mẫu Online.",
+      "audience": "06 nhân viên kinh doanh & Mạng lưới CTV",
+      "owner": "Nguyễn Thị Liên + Mr. Luân",
+      "materials": "7 công cụ Online & 9 tài liệu Offline",
+      "timing": "Tháng 10 ÂL",
+      "status": "Chưa cập nhật",
+      "result": "Chưa có dữ liệu"
+    },
+    {
+      "id": "TRN-07",
+      "title": "Quy trình báo cáo KPI và quản lý CTV",
+      "content": "Lập báo cáo hằng ngày/hằng tuần, cập nhật tiến độ đơn hàng cho Trang trại & Vận hành, tuyển dụng và theo dõi hoa hồng CTV trên đơn hoàn thành đã thu tiền.",
+      "audience": "06 nhân viên kinh doanh",
+      "owner": "Nguyễn Thị Liên",
+      "materials": "Mẫu báo cáo ngày/tuần · Chính sách KPI & CTV",
+      "timing": "Tháng 10 ÂL",
+      "status": "Chưa cập nhật",
+      "result": "Chưa có dữ liệu"
+    }
+  ],
+  "postTetPlan": {
+    "dailyChickenTarget": 1000,
+    "defaultScenarioDays": 30,
+    "scenarioNote": "Ví dụ 1.000 con/ngày × 30 ngày = 30.000 con là kịch bản tính toán minh họa theo số ngày hoạt động, KHÔNG phải mục tiêu tháng chính thức được duyệt trong tài liệu và không tự áp dụng cho cả 365 ngày năm 2027.",
+    "pigOrientation": "Phát triển song song sản phẩm heo (tài liệu chưa quy định KPI số lượng heo/ngày sau Tết).",
+    "expansionSteps": [
+      { "area": "Kỳ Anh", "desc": "Điểm khởi đầu – Duy trì 6 kênh, giữ nhịp mua lại ngay sau Tết Đinh Mùi 2027." },
+      { "area": "Toàn tỉnh Hà Tĩnh", "desc": "Mở rộng đại lý, cửa hàng thực phẩm, đối tác phân phối, cơ quan theo hợp đồng và bếp ăn tập thể." },
+      { "area": "Các địa bàn tiếp theo", "desc": "Từng bước mở rộng tương ứng năng lực nguồn cung và chuỗi cung ứng." }
+    ],
+    "directions": [
+      "Duy trì 06 nhân viên kinh doanh và mạng lưới CTV.",
+      "Phát triển thêm đại lý, cửa hàng thực phẩm và đối tác phân phối.",
+      "Khai thác khách hàng cơ quan theo hợp đồng, bếp ăn tập thể và doanh nghiệp.",
+      "Xây dựng nhóm khách hàng mua định kỳ.",
+      "Phát triển song song sản phẩm gà và heo.",
+      "Mở rộng thị trường từ Kỳ Anh ra toàn tỉnh Hà Tĩnh và từng bước ra các địa bàn tiếp theo."
+    ],
+    "sustainabilityConditions": [
+      "Nguồn cung được xác nhận.",
+      "Kế hoạch đàn gối lứa phù hợp.",
+      "Năng lực xử lý, đóng gói.",
+      "Năng lực bảo quản.",
+      "Năng lực giao nhận.",
+      "Hệ thống đại lý.",
+      "Hệ thống khách hàng mua thường xuyên.",
+      "Nhân sự kinh doanh.",
+      "CTV.",
+      "Chính sách giá và thương mại.",
+      "Điều kiện pháp lý sản phẩm."
+    ]
+  },
+  "readinessChecklist": [
+    { "id": "RD-01", "label": "Nhân sự 6 kênh", "owner": "Nguyễn Thị Liên", "group": "Tổ chức" },
+    { "id": "RD-02", "label": "Mạng lưới CTV", "owner": "Nguyễn Thị Liên & 06 NVKD", "group": "Tổ chức" },
+    { "id": "RD-03", "label": "Chính sách lương thưởng", "owner": "Nguyễn Thị Liên + Ms. Ngọc", "group": "Nhân sự & Tài chính" },
+    { "id": "RD-04", "label": "Giá vốn", "owner": "Ms. Ngọc", "group": "Tài chính" },
+    { "id": "RD-05", "label": "Bảng giá bán", "owner": "Ms. Ngọc", "group": "Tài chính" },
+    { "id": "RD-06", "label": "Giá sàn", "owner": "Ms. Ngọc", "group": "Tài chính" },
+    { "id": "RD-07", "label": "Chiết khấu", "owner": "Ms. Ngọc", "group": "Tài chính" },
+    { "id": "RD-08", "label": "Hoa hồng", "owner": "Nguyễn Thị Liên + Ms. Ngọc", "group": "Tài chính" },
+    { "id": "RD-09", "label": "Hồ sơ pháp lý", "owner": "Mr. Sang", "group": "Pháp chế" },
+    { "id": "RD-10", "label": "Hồ sơ chất lượng sản phẩm", "owner": "Mr. Sang + FOOD/QA", "group": "Pháp chế & Chất lượng" },
+    { "id": "RD-11", "label": "Quy cách sản phẩm", "owner": "Sản xuất / FOOD / Kinh doanh", "group": "Sản phẩm" },
+    { "id": "RD-12", "label": "Bao bì và nhãn hàng hóa", "owner": "Mr. Luân + Mr. Sang + FOOD", "group": "Sản phẩm & Thương hiệu" },
+    { "id": "RD-13", "label": "Công cụ truyền thông", "owner": "Mr. Luân", "group": "Truyền thông" },
+    { "id": "RD-14", "label": "Tài liệu bán hàng", "owner": "Nguyễn Thị Liên + Mr. Luân", "group": "Thương mại" },
+    { "id": "RD-15", "label": "Nguồn cung gà", "owner": "Sản xuất/Trang trại", "group": "Nguồn cung" },
+    { "id": "RD-16", "label": "Nguồn cung heo", "owner": "Sản xuất/Trang trại", "group": "Nguồn cung" },
+    { "id": "RD-17", "label": "Năng lực sơ chế và đóng gói", "owner": "Vận hành + FOOD", "group": "Vận hành" },
+    { "id": "RD-18", "label": "Năng lực bảo quản và giao nhận", "owner": "Vận hành", "group": "Vận hành" },
+    { "id": "RD-19", "label": "Lịch giao hàng đầu tháng Chạp", "owner": "Nguyễn Thị Liên + Sản xuất + Vận hành", "group": "Giao hàng" },
+    { "id": "RD-20", "label": "Kế hoạch đàn gối lứa sau Tết", "owner": "Sản xuất/Trang trại", "group": "Nguồn cung sau Tết" }
+  ],
+  "approvalItems": [
+    { "code": "AP-01", "content": "Mục tiêu tiêu thụ 10.000 con gà và 500 con heo dịp Tết.", "proposer": "Giám đốc Kinh doanh – Nguyễn Thị Liên", "relatedDocs": "Phần 01 & Phần 02 Kế hoạch KD", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-02", "content": "Cơ cấu 06 kênh và chỉ tiêu sản lượng từng kênh.", "proposer": "Giám đốc Kinh doanh – Nguyễn Thị Liên", "relatedDocs": "Phần 02 & Phần 03 Kế hoạch KD", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-03", "content": "Tuyển dụng 06 nhân viên kinh doanh chính thức.", "proposer": "Giám đốc Kinh doanh – Nguyễn Thị Liên", "relatedDocs": "Phần 02 & Phần 04 Kế hoạch KD", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-04", "content": "Chính sách lương, thưởng KPI cho nhân viên và hoa hồng cho CTV.", "proposer": "Kinh doanh + Kế toán – Tài chính", "relatedDocs": "Phần 04 & Phần 10 (Tab A)", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-05", "content": "Phân công trách nhiệm cụ thể cho các bộ phận phối hợp.", "proposer": "Giám đốc Kinh doanh – Nguyễn Thị Liên", "relatedDocs": "Phần 07 & Phần 09 Kế hoạch KD", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-06", "content": "Hoàn thiện hồ sơ pháp lý, hồ sơ sản phẩm trước khi triển khai bán hàng.", "proposer": "Pháp chế – Mr. Sang", "relatedDocs": "Phần 10 (Tab B)", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-07", "content": "Phê duyệt bảng giá, giá sàn, chiết khấu và ngân sách bán hàng.", "proposer": "Kế toán – Tài chính – Ms. Ngọc", "relatedDocs": "Phần 10 (Tab A)", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-08", "content": "Phê duyệt quy trình đặt hàng, đặt cọc, giao nhận, thanh toán và đổi trả.", "proposer": "Kinh doanh + Pháp chế + Kế toán", "relatedDocs": "Phần 05 Kế hoạch KD", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-09", "content": "Phê duyệt công cụ, tài liệu và chương trình đào tạo kinh doanh.", "proposer": "Kinh doanh + Truyền thông (Mr. Luân)", "relatedDocs": "Phần 08 & Phần 10 (Tab C, D)", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-10", "content": "Thống nhất định hướng phát triển thị trường và kế hoạch duy trì KPI 1.000 con gà/ngày sau Tết đầu năm 2027.", "proposer": "Giám đốc Kinh doanh – Nguyễn Thị Liên", "relatedDocs": "Phần 11 Kế hoạch KD", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" },
+    { "code": "AP-11", "content": "Chỉ đạo Sản xuất/Trang trại xác nhận khả năng cung ứng và tiến độ giao hàng từ đầu tháng 12 âm lịch, đồng thời chuẩn bị kế hoạch đàn gối lứa đáp ứng 1.000 con gà/ngày sau Tết.", "proposer": "Giám đốc Kinh doanh – Nguyễn Thị Liên", "relatedDocs": "Phần 07 & Phần 11 Kế hoạch KD", "authority": "Ban Tổng Giám đốc", "defaultStatus": "Chờ trình duyệt" }
+  ],
+  "businessTasks": [
+    {
+      "code": "BIZ-T01",
+      "stage": "Chuẩn bị bộ máy kinh doanh",
+      "title": "Kế hoạch 6 kênh và KPI",
+      "owner": "Nguyễn Thị Liên",
+      "coordinating": "Ban Tổng Giám đốc",
+      "deliverable": "Hoàn thiện phân công và chỉ tiêu",
+      "defaultStatus": "Chưa thực hiện",
+      "dependency": "Phê duyệt mục tiêu 10.000 gà / 500 heo & cơ cấu 6 kênh (AP-01, AP-02)",
+      "relatedDoc": "Phần 02 & 04 · ORG-BIZ-2027-001"
+    },
+    {
+      "code": "BIZ-T02",
+      "stage": "Tuyển dụng và đào tạo",
+      "title": "Tuyển dụng 6 nhân viên",
+      "owner": "Nguyễn Thị Liên",
+      "coordinating": "Hành chính – Nhân sự",
+      "deliverable": "Đủ 6 nhân sự phụ trách kênh",
+      "defaultStatus": "Chưa thực hiện",
+      "dependency": "Phê duyệt tuyển dụng 06 NVKD (AP-03) và chính sách lương KPI",
+      "relatedDoc": "Phần 02, 04 & 06 (Tháng 10 ÂL)"
+    },
+    {
+      "code": "BIZ-T03",
+      "stage": "Hoàn thiện sản phẩm, tài liệu, giá và chính sách",
+      "title": "Chính sách CTV",
+      "owner": "Nguyễn Thị Liên + Ms. Ngọc",
+      "coordinating": "Ban Tổng Giám đốc",
+      "deliverable": "Chính sách hoa hồng",
+      "defaultStatus": "Chờ phê duyệt",
+      "dependency": "Xác định giá bán, giá sàn và lợi nhuận mục tiêu (BIZ-T04)",
+      "relatedDoc": "Phần 04 & Phần 10 (Tab A)"
+    },
+    {
+      "code": "BIZ-T04",
+      "stage": "Hoàn thiện sản phẩm, tài liệu, giá và chính sách",
+      "title": "Bảng giá và lợi nhuận",
+      "owner": "Ms. Ngọc",
+      "coordinating": "Kinh doanh, Sản xuất, Vận hành",
+      "deliverable": "Giá bán, giá sàn, chiết khấu",
+      "defaultStatus": "Chờ thông tin",
+      "dependency": "Cần dữ liệu giá vốn thực tế và chi phí sản xuất/sơ chế/bao bì/vận chuyển trước khi phát hành tài liệu chào bán",
+      "relatedDoc": "Phần 10 (Tab A) · AP-07"
+    },
+    {
+      "code": "BIZ-T05",
+      "stage": "Hoàn thiện sản phẩm, tài liệu, giá và chính sách",
+      "title": "Hồ sơ pháp lý sản phẩm",
+      "owner": "Mr. Sang",
+      "coordinating": "Sản xuất/Trang trại, FOOD/QA, Kinh doanh",
+      "deliverable": "Bộ hồ sơ đủ điều kiện kinh doanh",
+      "defaultStatus": "Chờ thông tin",
+      "dependency": "Hồ sơ pháp lý và chất lượng cần được xác nhận trước khi thương mại hóa sản phẩm",
+      "relatedDoc": "Phần 10 (Tab B) · AP-06"
+    },
+    {
+      "code": "BIZ-T06",
+      "stage": "Hoàn thiện sản phẩm, tài liệu, giá và chính sách",
+      "title": "Công cụ truyền thông",
+      "owner": "Mr. Luân",
+      "coordinating": "Kinh doanh, Công nghệ",
+      "deliverable": "Website, Fanpage, Zalo, TVC, catalogue",
+      "defaultStatus": "Đang thực hiện",
+      "dependency": "Thống nhất bộ nhận diện, thông số sản phẩm & giá bán đã duyệt (liên kết C01–C06, D01, D03, D05)",
+      "relatedDoc": "Phần 08 & 10 (Tab C) · CAM-02"
+    },
+    {
+      "code": "BIZ-T07",
+      "stage": "Tuyển dụng và đào tạo",
+      "title": "Đào tạo bán hàng",
+      "owner": "Nguyễn Thị Liên",
+      "coordinating": "Mr. Luân, Ms. Ngọc, Mr. Sang",
+      "deliverable": "Quy trình và tài liệu đào tạo",
+      "defaultStatus": "Chưa thực hiện",
+      "dependency": "Tài liệu đào tạo cần thống nhất với thông tin sản phẩm và chính sách được duyệt",
+      "relatedDoc": "Phần 10 (Tab D) · AP-09"
+    },
+    {
+      "code": "BIZ-T08",
+      "stage": "Xác nhận nguồn hàng",
+      "title": "Xác nhận nguồn cung",
+      "owner": "Sản xuất/Trang trại",
+      "coordinating": "Ban Tổng Giám đốc, Kinh doanh",
+      "deliverable": "Lịch xuất đàn và khả năng giao hàng từng đợt",
+      "defaultStatus": "Chờ xác nhận",
+      "dependency": "Nguồn cung và lịch giao phải được xác nhận trước khi cam kết giao hàng, chốt đơn và thu đặt cọc 30%",
+      "relatedDoc": "Phần 07 · AP-11"
+    },
+    {
+      "code": "BIZ-T09",
+      "stage": "Giao hàng đầu tháng Chạp",
+      "title": "Kế hoạch giao hàng tháng Chạp",
+      "owner": "Nguyễn Thị Liên + Sản xuất + Vận hành",
+      "coordinating": "Kế toán – Tài chính, Pháp chế",
+      "deliverable": "Lịch giao hàng đầu, giữa và cuối tháng 12 âm lịch",
+      "defaultStatus": "Chờ xác nhận",
+      "dependency": "Kế hoạch giao hàng phải căn cứ nguồn hàng (BIZ-T08) và đơn đặt hàng thực tế",
+      "relatedDoc": "Phần 06 & 07 (Đợt 1, 2, 3)"
+    }
+  ],
+  "dependencyRules": [
+    "Bảng giá và chính sách cần được xác nhận trước khi phát hành tài liệu chào bán chính thức.",
+    "Hồ sơ pháp lý và chất lượng cần được xác nhận trước khi thương mại hóa sản phẩm.",
+    "Nguồn cung và lịch giao phải được xác nhận trước khi cam kết giao hàng, chốt đơn và thu đặt cọc.",
+    "Tài liệu đào tạo cần thống nhất với thông tin sản phẩm và chính sách được duyệt.",
+    "Kế hoạch giao hàng phải căn cứ nguồn hàng và đơn đặt hàng thực tế."
+  ],
+  "governancePrinciples": [
+    "Kinh doanh là bộ phận trực tiếp chịu trách nhiệm về sản lượng và doanh thu.",
+    "Các bộ phận còn lại có trách nhiệm cung cấp đầy đủ công cụ, hồ sơ, chính sách, nguồn hàng và nguồn lực để đội ngũ kinh doanh triển khai hiệu quả.",
+    "Đặc biệt, kế hoạch giao hàng đầu tháng 12 âm lịch phải được xác nhận với bộ phận Sản xuất ngay từ giai đoạn chuẩn bị, bảo đảm không xảy ra tình trạng đã nhận đơn, thu tiền đặt cọc nhưng không đáp ứng được tiến độ cung ứng.",
+    "Bảng giá, giá vốn, tỷ lệ chiết khấu, lợi nhuận mục tiêu và hồ sơ pháp lý phải được các bộ phận hoàn thiện, xác nhận trước khi triển khai."
+  ],
+  "signOff": {
+    "title": "TRÌNH KÝ VÀ PHÊ DUYỆT",
+    "leftColumn": {
+      "heading": "NGƯỜI LẬP KẾ HOẠCH",
+      "role": "GIÁM ĐỐC KINH DOANH",
+      "name": "NGUYỄN THỊ LIÊN"
+    },
+    "rightColumn": {
+      "heading": "PHÊ DUYỆT",
+      "role": "TỔNG GIÁM ĐỐC",
+      "note": "Ký, ghi rõ họ tên và đóng dấu nếu có."
+    },
+    "closingSentence": "Kính trình Ban Tổng Giám đốc xem xét, phê duyệt để triển khai thực hiện."
+  },
+  "crossModuleMapping": {
+    "coordinationRows": [
+      { "business": "Ra mắt sản phẩm gà", "comms": "Chiến dịch sản phẩm đầu tiên (CAM-02)", "commsRoute": "#p6/m27" },
+      { "business": "Chiến dịch Tết", "comms": "Chiến dịch truyền thông Tết 2027 (CAM-03)", "commsRoute": "#p6/m27" },
+      { "business": "Catalogue", "comms": "Quản trị tài liệu sản phẩm (C02)", "commsRoute": "#p10/project-C02" },
+      { "business": "TVC", "comms": "Sản xuất nội dung và Multimedia (D05)", "commsRoute": "#p10/project-D05" },
+      { "business": "Website", "comms": "Digital Communications (D01)", "commsRoute": "#p10/project-D01" },
+      { "business": "Fanpage", "comms": "Kế hoạch nội dung & kênh số (D03)", "commsRoute": "#p10/project-D03" },
+      { "business": "Bộ hỏi đáp", "comms": "Truyền thông sản phẩm & cẩm nang Sale/CTV (C03)", "commsRoute": "#p10/project-C03" },
+      { "business": "Công cụ hỗ trợ CTV", "comms": "Tài liệu hỗ trợ thương mại (C03 · C08)", "commsRoute": "#p10/project-C08" },
+      { "business": "Tiếp cận thị trường", "comms": "Kế hoạch truyền thông đợt 1 (C05 · CAM-02)", "commsRoute": "#p10/project-C05" },
+      { "business": "Phản hồi khách hàng", "comms": "Quản trị danh tiếng và cải tiến nội dung (C12 · F01)", "commsRoute": "#p10/project-C12" },
+      { "business": "Truy xuất nguồn gốc", "comms": "Truyền thông ADIGO và chất lượng (C07 · B04)", "commsRoute": "#p10/project-C07" },
+      { "business": "Trải nghiệm sản phẩm", "comms": "Event & Brand Experience (CAM-08 · E04 · E05)", "commsRoute": "#p10/project-E04" }
+    ],
+    "scopeComparisonRows": [
+      { "aspect": "Trọng tâm", "commsPhase1": "Thương hiệu và sản phẩm gà đợt 1", "businessTet": "Kinh doanh gà và heo" },
+      { "aspect": "Nhân sự", "commsPhase1": "3 chuyên trách + 1 kiêm nhiệm đề xuất", "businessTet": "6 nhân viên kinh doanh đề xuất" },
+      { "aspect": "Tiếp cận", "commsPhase1": "300 hộ, 80 điểm bán, 30 đầu mối", "businessTet": "6 kênh khách hàng" },
+      { "aspect": "Quy cách gà", "commsPhase1": "Tài liệu cũ có nguyên con/nửa con", "businessTet": "Giai đoạn đầu chỉ nguyên con" },
+      { "aspect": "Ngân sách", "commsPhase1": "100 triệu/60 ngày đề xuất", "businessTet": "Chưa xác định tổng ngân sách kinh doanh" },
+      { "aspect": "Chỉ tiêu", "commsPhase1": "Nhận biết, nhu cầu và hỗ trợ bán hàng", "businessTet": "Sản lượng và doanh thu" },
+      { "aspect": "Thời gian", "commsPhase1": "60 ngày kể từ khi giao triển khai", "businessTet": "Theo các giai đoạn âm lịch và sau Tết" }
+    ],
+    "chickenSpecWarning": "Cảnh báo khác biệt tài liệu (Quy cách sản phẩm gà): Một số tài liệu truyền thông đợt 1 cũ có đề cập quy cách nguyên con / nửa con, trong khi Kế hoạch kinh doanh Tết Đinh Mùi 2027 quy định giai đoạn đầu CHỈ kinh doanh gà nguyên con (làm sạch, hút chân không) và KHÔNG bán nửa con. Mọi nội dung truyền thông chào bán phải được rà soát lại theo chính sách sản phẩm và kinh doanh được phê duyệt trước khi phát hành. Không cộng trùng ngân sách (100 triệu/60 ngày hay 3 tỷ/năm Truyền thông vs. 48 triệu/tháng lương cố định 6 NVKD), không cộng trùng nhân sự, không gộp chỉ tiêu tiếp cận với chỉ tiêu sản lượng."
+  }
+}

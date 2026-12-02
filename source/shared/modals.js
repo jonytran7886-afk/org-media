@@ -1,7 +1,7 @@
 'use strict';
 
 import { $, $$, esc } from './utils.js';
-import { data, getProject, getProjectProgress, computeCampaignActual } from './data-service.js';
+import { data, portal, getProject, getProjectProgress, computeCampaignActual } from './data-service.js';
 
 let trackerJumpHandler = null;
 export function setTrackerJumpHandler(fn) {
@@ -71,6 +71,15 @@ export function openCampaignModal(track) {
     <ul style="margin:0 0 12px;padding-left:18px;font-size:12px">${segList}</ul>
     <h4 style="margin:12px 0 6px">Dự án liên kết trong Master Project Tracker</h4>
     <div class="proj-chip-list">${projLinks || '<span class="muted">Không có dự án liên kết.</span>'}</div>
+    ${
+      ['CAM-02', 'CAM-03', 'C08-SALES'].includes(track.id) && portal.businessStrategy2027
+        ? `<div class="biz-warning-box" style="margin-top:12px">
+            <strong>Kế hoạch kinh doanh liên quan (${esc(portal.businessStrategy2027.meta.id)}):</strong>
+            <span>Chiến dịch Tết Đinh Mùi 2027 (10.000 gà · 500 heo · 6 kênh) &amp; Sau Tết (1.000 gà/ngày). Lưu ý: Kế hoạch kinh doanh quy định gà làm sạch, <strong>nguyên con, hút chân không</strong> (không ghi nhận quy cách nửa con).</span>
+            <div style="margin-top:8px"><a class="btn small" href="#departments/kinh-doanh/tet-campaign" id="cm-goto-biz">Mở Kế hoạch Kinh doanh Tết 2027 →</a></div>
+          </div>`
+        : ''
+    }
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
       <a class="btn primary small" href="#p6/m27" id="cm-goto-m27">Xem Mục 27 trong tài liệu →</a>
       <a class="btn small" href="#tracker" id="cm-goto-tracker">Mở Master Project Tracker →</a>
@@ -85,6 +94,8 @@ export function openCampaignModal(track) {
   });
   $('#cm-goto-m27', modal).onclick = () => modal.classList.remove('open');
   $('#cm-goto-tracker', modal).onclick = () => modal.classList.remove('open');
+  const gotoBiz = $('#cm-goto-biz', modal);
+  if (gotoBiz) gotoBiz.onclick = () => modal.classList.remove('open');
   modal.classList.add('open');
 }
 

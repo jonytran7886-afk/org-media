@@ -1,0 +1,1982 @@
+# PROJECT UPDATE – ORGANIC VIỆT NAM
+
+# BUSINESS STRATEGY & EXECUTION MANAGEMENT 2027
+
+## 1. MỤC TIÊU CẬP NHẬT
+
+Hãy đóng vai trò là Senior Business Analyst, Senior UI/UX Designer, Product Manager, Software Architect và chuyên gia xây dựng hệ thống quản trị doanh nghiệp.
+
+Thực hiện cập nhật hệ thống website quản trị nội bộ Organic Việt Nam hiện tại.
+
+Tại trang chủ, trong section "Chiến lược các phòng ban", hiện có 8 phòng ban:
+
+- Truyền thông.
+- Marketing.
+- Kinh doanh.
+- Sản phẩm & Công nghệ.
+- Sản xuất & Vận hành.
+- Chuỗi cung ứng.
+- Hành chính – Nhân sự.
+- Tài chính – Kế toán.
+
+Yêu cầu bổ sung nội dung chiến lược và kế hoạch kinh doanh vào ô "Kinh doanh".
+
+Khi người dùng bấm vào toàn bộ card Kinh doanh, hệ thống phải điều hướng đến một trang chi tiết độc lập có tên:
+
+**CHIẾN LƯỢC & KẾ HOẠCH KINH DOANH 2027**
+
+Business Strategy & Execution Management.
+
+Trang này được tổ chức theo cấu trúc Dashboard quản trị, kết hợp nội dung chiến lược, kế hoạch triển khai, chỉ tiêu, lộ trình, phân công trách nhiệm và tài liệu nghiệp vụ.
+
+Không mở modal chứa bài viết dài.
+
+Không chỉ hiển thị tài liệu PDF.
+
+Không xây dựng thêm một website độc lập ngoài hệ thống hiện tại.
+
+Không thay đổi giao diện trang chủ, banner chiến lược truyền thông nổi bật, thư viện tài liệu nội bộ và các phòng ban khác nếu không cần thiết.
+
+Tái sử dụng layout, component, router, design system, navigation và kiến trúc mã nguồn hiện có.
+
+---
+
+## 2. NGUỒN DỮ LIỆU VÀ PHẠM VI
+
+Nội dung cập nhật được chuyển thể từ tài liệu:
+
+**KẾ HOẠCH KINH DOANH – CHIẾN DỊCH KINH DOANH TẾT ĐINH MÙI 2027 & KẾ HOẠCH SAU TẾT ĐẦU NĂM 2027.**
+
+Doanh nghiệp: CÔNG TY CỔ PHẦN TẬP ĐOÀN ORGANIC VIỆT NAM.
+
+Người lập kế hoạch: Giám đốc Kinh doanh – Nguyễn Thị Liên.
+
+Cấp trình phê duyệt: Ban Tổng Giám đốc.
+
+Tài liệu gốc gồm 11 trang, bao gồm đầy đủ nội dung về:
+
+1. Mục tiêu và danh mục sản phẩm.
+2. Phân bổ chỉ tiêu 6 kênh kinh doanh.
+3. Kế hoạch tiếp cận và khai thác 6 tệp khách hàng.
+4. KPI cho 6 nhân viên kinh doanh.
+5. Quy trình bán hàng và thanh toán.
+6. Lộ trình kinh doanh Tết theo âm lịch.
+7. Kế hoạch bảo đảm nguồn hàng và giao hàng đầu tháng Chạp.
+8. Công cụ và tài liệu hỗ trợ kinh doanh.
+9. Phân công trách nhiệm các bộ phận.
+10. Chính sách giá, hồ sơ sản phẩm và đào tạo.
+11. Kế hoạch sau Tết và kiến nghị triển khai.
+
+Toàn bộ nội dung cần thiết của PDF được cung cấp trực tiếp trong Prompt này.
+
+Bạn không có quyền truy cập file PDF gốc, vì vậy:
+
+- Không yêu cầu người dùng upload lại PDF để bắt đầu.
+- Không tạo nội dung placeholder.
+- Không chỉ hiển thị các tiêu đề rồi để trống nội dung.
+- Sử dụng đầy đủ dữ liệu được cung cấp bên dưới.
+- Không tự sáng tạo thêm số liệu kinh doanh chưa được xác nhận.
+- Không mặc định kế hoạch này là chiến lược kinh doanh đầy đủ cho cả năm 2027.
+
+Phân biệt hai cấp độ:
+
+- Trang quản trị: Chiến lược & Kế hoạch kinh doanh 2027.
+- Tài liệu đang có: Kế hoạch kinh doanh Tết Đinh Mùi 2027 và sau Tết đầu năm 2027.
+
+Các kế hoạch kinh doanh quý II, quý III, quý IV và các chiến lược dài hạn khác sẽ được bổ sung sau.
+
+Trạng thái tài liệu mặc định: "Trình phê duyệt – Chưa xác nhận ban hành".
+
+Mã kế hoạch đề xuất cho hệ thống: ORG-BIZ-2027-001.
+
+Đây là mã định danh kỹ thuật đề xuất, không phải mã văn bản chính thức đã được doanh nghiệp ban hành.
+
+---
+
+## 3. KIẾN TRÚC HỆ SINH THÁI ORGANIC VIỆT NAM
+
+Toàn bộ nội dung kinh doanh phải thống nhất với kiến trúc hệ sinh thái hiện tại.
+
+### ORGANIC VIỆT NAM
+
+Định hướng chiến lược, đầu tư, quản trị và phát triển hệ sinh thái.
+
+### ORGANIC FARM
+
+Tạo nền tảng sản xuất nông nghiệp và nguồn nguyên liệu.
+
+### ORGANIC FOOD
+
+Phát triển sản phẩm và tạo giá trị gia tăng từ thực phẩm.
+
+### ORGANIC DISTRIBUTION
+
+Tổ chức chuỗi cung ứng, lưu kho, bảo quản, vận chuyển và phân phối.
+
+### ADIGO
+
+Nền tảng công nghệ hỗ trợ quản trị, kết nối dữ liệu, tổ chức thương mại và phát triển thị trường.
+
+### ADIGO MART
+
+Phát triển hệ thống bán lẻ trực tiếp và trải nghiệm khách hàng.
+
+### ADIGO MARKETPLACE
+
+Định hướng phát triển nền tảng thương mại số, kết nối nhà cung cấp, đối tác kinh doanh và người tiêu dùng.
+
+Công thức chiến lược:
+
+**FARM → FOOD → DISTRIBUTION → ADIGO → CUSTOMER**
+
+Bộ phận Kinh doanh là đầu mối tổ chức hoạt động thương mại, phát triển khách hàng, quản lý các kênh bán hàng, sản lượng và doanh thu.
+
+Kinh doanh phối hợp với các cấu phần trong hệ sinh thái nhưng không thay thế chức năng sản xuất, chất lượng, chuỗi cung ứng, tài chính hoặc công nghệ.
+
+Không mặc định ADIGO đã hoàn thành toàn bộ chức năng quản trị đơn hàng, CRM, truy xuất nguồn gốc hoặc thanh toán.
+
+Không mặc định tất cả các cấu phần là pháp nhân độc lập.
+
+---
+
+## 4. THIẾT KẾ TRANG DASHBOARD KINH DOANH
+
+### 4.1. Header
+
+Thiết kế Header gồm:
+
+- Breadcrumb: Trang chủ / Chiến lược các phòng ban / Kinh doanh.
+- Tên trang: Chiến lược & Kế hoạch kinh doanh 2027.
+- Subtitle: Chiến dịch Tết Đinh Mùi và phát triển thị trường sau Tết.
+- Giám đốc Kinh doanh: Nguyễn Thị Liên.
+- Trạng thái: Trình phê duyệt.
+- Nút "Đọc toàn bộ kế hoạch".
+- Nút "Danh mục kế hoạch".
+- Nút "Quay lại trang chủ".
+
+Sử dụng phong cách thiết kế hiện tại của Organic Việt Nam.
+
+### 4.2. KPI Overview
+
+Hiển thị 6 KPI Cards:
+
+Card 1:
+
+- Giá trị: 10.000 con.
+- Tiêu đề: Mục tiêu sản lượng gà dịp Tết.
+
+Card 2:
+
+- Giá trị: 500 con.
+- Tiêu đề: Mục tiêu sản lượng heo dịp Tết.
+
+Card 3:
+
+- Giá trị: 06.
+- Tiêu đề: Kênh kinh doanh.
+
+Card 4:
+
+- Giá trị: 06.
+- Tiêu đề: Nhân viên kinh doanh chính thức.
+
+Card 5:
+
+- Giá trị: 30%.
+- Tiêu đề: Tỷ lệ đặt cọc theo kế hoạch.
+
+Card 6:
+
+- Giá trị: 1.000 con/ngày.
+- Tiêu đề: KPI gà sau Tết.
+
+Tất cả KPI phải có nhãn "Mục tiêu" hoặc "Đề xuất".
+
+Không hiển thị như kết quả thực tế.
+
+Các card phải liên kết trực tiếp đến section hoặc module tương ứng.
+
+### 4.3. Kế hoạch kinh doanh trọng điểm
+
+Thiết kế 2 card lớn có hình ảnh hoặc banner phù hợp.
+
+**Card A – Chiến dịch kinh doanh Tết Đinh Mùi 2027**
+
+Nội dung:
+
+- Mục tiêu 10.000 con gà.
+- Mục tiêu 500 con heo.
+- 6 kênh khách hàng.
+- 6 nhân viên kinh doanh.
+- Mạng lưới CTV.
+- Bán theo đơn đặt trước.
+- Đặt cọc 30%, thanh toán 70% còn lại.
+- Giao hàng từ đầu tháng 12 âm lịch.
+
+CTA: Xem kế hoạch Tết.
+
+**Card B – Kế hoạch kinh doanh sau Tết đầu năm 2027**
+
+Nội dung:
+
+- KPI 1.000 con gà/ngày.
+- Duy trì 6 kênh kinh doanh.
+- Duy trì 6 nhân viên và mạng lưới CTV.
+- Phát triển đại lý và khách hàng mua định kỳ.
+- Phát triển song song sản phẩm heo.
+- Mở rộng thị trường từ Kỳ Anh ra Hà Tĩnh và các địa bàn tiếp theo.
+
+CTA: Xem kế hoạch sau Tết.
+
+### 4.4. Sales Channel Overview
+
+Hiển thị biểu đồ phân bổ sản lượng theo 6 kênh.
+
+Có segmented control lựa chọn:
+
+- Gà dịp Tết.
+- Heo dịp Tết.
+- KPI gà/ngày sau Tết.
+
+Bên cạnh biểu đồ hiển thị bảng dữ liệu chi tiết.
+
+Click vào từng kênh sẽ mở trang hoặc drawer chi tiết của kênh đó.
+
+### 4.5. Upcoming Business Plan
+
+Tạo khu vực "Kế hoạch kinh doanh sắp tới".
+
+Hiển thị các giai đoạn:
+
+- Chuẩn bị bộ máy kinh doanh.
+- Tuyển dụng và đào tạo.
+- Hoàn thiện sản phẩm, tài liệu, giá và chính sách.
+- Tiếp cận khách hàng.
+- Chốt đơn và thu đặt cọc.
+- Xác nhận nguồn hàng.
+- Giao hàng đầu tháng Chạp.
+- Giao hàng giữa tháng Chạp.
+- Giao hàng cuối tháng Chạp.
+- Tiếp nối kinh doanh sau Tết.
+
+Hiển thị công việc, người phụ trách, sản phẩm bàn giao, trạng thái và điều kiện thực hiện.
+
+Do tài liệu gốc sử dụng lịch âm và chưa xác định ngày cụ thể, không tự tạo deadline hoặc ngày giao hàng giả.
+
+### 4.6. Business Readiness
+
+Tạo khu vực kiểm tra điều kiện sẵn sàng kinh doanh:
+
+- Nhân sự 6 kênh.
+- Mạng lưới CTV.
+- Chính sách lương thưởng.
+- Giá vốn.
+- Bảng giá bán.
+- Giá sàn.
+- Chiết khấu.
+- Hoa hồng.
+- Hồ sơ pháp lý.
+- Hồ sơ chất lượng sản phẩm.
+- Quy cách sản phẩm.
+- Bao bì và nhãn hàng hóa.
+- Công cụ truyền thông.
+- Tài liệu bán hàng.
+- Nguồn cung gà.
+- Nguồn cung heo.
+- Năng lực sơ chế và đóng gói.
+- Năng lực bảo quản và giao nhận.
+- Lịch giao hàng đầu tháng Chạp.
+- Kế hoạch đàn gối lứa sau Tết.
+
+Không tự đánh dấu hoàn thành.
+
+Nếu chưa có dữ liệu, hiển thị "Chưa cập nhật" hoặc "Chờ xác nhận".
+
+### 4.7. Phối hợp phòng ban
+
+Hiển thị các đầu mối chính:
+
+- Kinh doanh – Nguyễn Thị Liên.
+- Truyền thông – Marketing – Mr. Luân.
+- Pháp chế – Mr. Sang.
+- Kế toán – Tài chính – Ms. Ngọc.
+- Sản xuất/Trang trại.
+- Vận hành.
+
+Mỗi đầu mối có thể click để xem nhiệm vụ và kết quả cần bàn giao.
+
+### 4.8. Quản lý nội dung trình phê duyệt
+
+Hiển thị các nội dung cần Ban Tổng Giám đốc quyết định.
+
+Có chỉ báo:
+
+- Chờ trình duyệt.
+- Đang xem xét.
+- Cần bổ sung.
+- Đã phê duyệt.
+- Không phê duyệt.
+
+Chỉ hiển thị trạng thái đã phê duyệt khi có dữ liệu xác nhận hợp lệ.
+
+---
+
+## 5. NỘI DUNG CHI TIẾT – PHẦN 01
+
+## MỤC TIÊU VÀ DANH MỤC SẢN PHẨM
+
+### 5.1. Sản phẩm kinh doanh
+
+Organic Việt Nam triển khai kinh doanh sản phẩm gà và heo được nuôi theo mô hình thảo dược.
+
+**Nhóm sản phẩm gà:**
+
+- Gà Kiến.
+- Gà Cỏ.
+- Gà Mía.
+- Sản phẩm từ mô hình chăn nuôi ứng dụng thảo dược.
+
+Quy cách giai đoạn đầu:
+
+- Gà nguyên con.
+- Làm sạch.
+- Đóng gói hút chân không.
+- Thực hiện theo tiêu chuẩn được phê duyệt.
+- Không bán nửa con trong phạm vi kế hoạch kinh doanh này.
+
+**Nhóm sản phẩm heo:**
+
+- Sản phẩm thịt heo được nuôi theo mô hình thảo dược của hệ thống trang trại Organic Việt Nam.
+- Quy cách nguyên con hoặc quy cách thành phẩm theo phương án sản xuất được duyệt.
+
+Không tự tạo thêm:
+
+- Giá bán.
+- Trọng lượng sản phẩm.
+- Giá trị dinh dưỡng.
+- Hạn sử dụng.
+- Quy cách bao bì cụ thể.
+- Tiêu chuẩn hoặc chứng nhận.
+- Công dụng sức khỏe.
+
+Các nội dung này phải được bộ phận chuyên môn xác nhận.
+
+### 5.2. Mục tiêu kinh doanh Tết
+
+| Sản phẩm | Sản lượng mục tiêu |
+|---|---:|
+| Gà nuôi theo mô hình thảo dược | 10.000 con |
+| Heo nuôi theo mô hình thảo dược | 500 con |
+
+### 5.3. Mục tiêu tiếp nối sau Tết
+
+Ngay sau khi kết thúc chiến dịch Tết Đinh Mùi 2027, hệ thống kinh doanh tiếp tục vận hành liên tục với KPI 1.000 con gà/ngày và duy trì phân phối song song sản phẩm heo.
+
+Không tự đặt KPI số lượng heo/ngày sau Tết vì tài liệu chưa quy định.
+
+### 5.4. Nguyên tắc kinh doanh
+
+- Bán hàng theo đơn đặt trước, có xác nhận và đặt cọc.
+- Phân bổ sản lượng theo 6 kênh khách hàng.
+- Mỗi kênh có một nhân viên kinh doanh chịu trách nhiệm trực tiếp.
+- Mỗi nhân viên xây dựng mạng lưới CTV riêng.
+- Gà và heo được triển khai đồng bộ trên cùng 6 kênh bán hàng.
+
+---
+
+## 6. NỘI DUNG CHI TIẾT – PHẦN 02
+
+## PHÂN BỔ CHỈ TIÊU 6 KÊNH KINH DOANH
+
+Sử dụng dữ liệu chính xác sau:
+
+| Mã | Tệp khách hàng | Tỷ trọng | Gà dịp Tết | Heo dịp Tết |
+|---|---|---:|---:|---:|
+| K1 | Hộ gia đình, cộng đồng | 30% | 3.000 | 150 |
+| K2 | Cửa hàng, đại lý, chợ | 25% | 2.500 | 125 |
+| K3 | Trường học, bếp ăn | 10% | 1.000 | 50 |
+| K4 | Cơ quan, doanh nghiệp | 20% | 2.000 | 100 |
+| K5 | Hội, đoàn thể | 10% | 1.000 | 50 |
+| K6 | Mạng lưới nội bộ | 5% | 500 | 25 |
+| Tổng | 6 kênh | 100% | 10.000 | 500 |
+
+Thiết kế Channel Management gồm 6 card hoặc 6 trang chi tiết.
+
+Mỗi kênh hiển thị:
+
+- Mã kênh.
+- Tên kênh.
+- Tỷ trọng.
+- Mục tiêu gà.
+- Mục tiêu heo.
+- KPI gà/ngày sau Tết.
+- Nhân viên phụ trách.
+- Mạng lưới CTV.
+- Phương thức tiếp cận.
+- Kết quả cần đạt.
+- Tiến độ thực hiện.
+- Vấn đề cần xử lý.
+- Tài liệu hỗ trợ.
+
+Không tự gán tên nhân viên cho từng kênh nếu chưa được phân công.
+
+### Tổ chức nhân sự
+
+- 06 nhân viên kinh doanh chính thức, hưởng lương và KPI.
+- Mỗi nhân viên phụ trách một kênh.
+- Mỗi nhân viên chủ động tuyển dụng và phát triển CTV.
+- CTV không hưởng lương cố định.
+- CTV được trả hoa hồng theo kết quả bán hàng thực tế.
+- Trưởng bộ phận Kinh doanh chịu trách nhiệm tổng hợp, điều phối và hoàn thành mục tiêu chung.
+
+Không tự tạo số lượng CTV bắt buộc cho mỗi nhân viên.
+
+---
+
+## 7. NỘI DUNG CHI TIẾT – PHẦN 03
+
+## KẾ HOẠCH TIẾP CẬN VÀ KHAI THÁC 6 TỆP KHÁCH HÀNG
+
+### K1 – HỘ GIA ĐÌNH, CỘNG ĐỒNG
+
+Mục tiêu:
+
+- 3.000 con gà.
+- 150 con heo.
+- Tỷ trọng 30%.
+
+Cách triển khai:
+
+- Tiếp cận theo cụm dân cư.
+- Khai thác hội nhóm.
+- Sử dụng Zalo và Facebook.
+- Bán theo nhóm gia đình.
+- Kết nối người quen.
+- Giới thiệu trực tiếp.
+
+### K2 – CỬA HÀNG, ĐẠI LÝ, CHỢ
+
+Mục tiêu:
+
+- 2.500 con gà.
+- 125 con heo.
+- Tỷ trọng 25%.
+
+Cách triển khai:
+
+- Gặp trực tiếp chủ cửa hàng.
+- Tiếp cận tiểu thương tại chợ.
+- Tiếp cận cửa hàng thực phẩm.
+- Chào hàng.
+- Gửi catalogue.
+- Giới thiệu giá sỉ.
+- Giới thiệu chính sách nhập hàng được phê duyệt.
+
+### K3 – TRƯỜNG HỌC, BẾP ĂN
+
+Mục tiêu:
+
+- 1.000 con gà.
+- 50 con heo.
+- Tỷ trọng 10%.
+
+Cách triển khai:
+
+- Làm việc với người phụ trách mua hàng.
+- Làm việc với bếp ăn tập thể.
+- Gửi hồ sơ sản phẩm.
+- Gửi báo giá.
+- Xây dựng phương án cung ứng.
+
+### K4 – CƠ QUAN, DOANH NGHIỆP
+
+Mục tiêu:
+
+- 2.000 con gà.
+- 100 con heo.
+- Tỷ trọng 20%.
+
+Cách triển khai:
+
+- Tiếp cận lãnh đạo.
+- Phòng hành chính.
+- Công đoàn.
+- Bộ phận mua hàng.
+- Khai thác đơn hàng thực phẩm.
+- Khai thác nhu cầu quà Tết.
+- Khai thác nhu cầu tiệc tất niên và sự kiện cuối năm.
+
+### K5 – HỘI, ĐOÀN THỂ
+
+Mục tiêu:
+
+- 1.000 con gà.
+- 50 con heo.
+- Tỷ trọng 10%.
+
+Cách triển khai:
+
+- Kết nối Hội Phụ nữ.
+- Hội Nông dân.
+- Các tổ chức.
+- Các đầu mối cộng đồng.
+- Tổ chức chương trình giới thiệu.
+- Gom đơn trên cơ sở tự nguyện.
+
+Không mặc định các hội, đoàn thể là đơn vị mua hàng hoặc bảo chứng chất lượng sản phẩm.
+
+### K6 – MẠNG LƯỚI NỘI BỘ
+
+Mục tiêu:
+
+- 500 con gà.
+- 25 con heo.
+- Tỷ trọng 5%.
+
+Cách triển khai:
+
+- Cán bộ nhân viên.
+- Cổ đông.
+- Đối tác.
+- Người thân.
+- Các mối quan hệ cá nhân.
+- Khuyến khích giới thiệu khách hàng.
+
+### Nguyên tắc triển khai chung
+
+Mỗi nhân viên kinh doanh phải:
+
+1. Xây dựng danh sách khách hàng mục tiêu.
+2. Tổ chức gặp gỡ.
+3. Giới thiệu sản phẩm.
+4. Gửi báo giá.
+5. Theo dõi nhu cầu.
+6. Chốt đơn.
+
+Mỗi khách hàng được ghi nhận một đầu mối phụ trách để tránh trùng lặp và tranh chấp hoa hồng.
+
+---
+
+## 8. NỘI DUNG CHI TIẾT – PHẦN 04
+
+## KPI CHO 6 NHÂN VIÊN KINH DOANH
+
+### 8.1. Bảng KPI tham chiếu trong chiến dịch Tết
+
+Tài liệu gốc đưa ra KPI bình quân tham chiếu với giả định có 30 ngày bán hàng.
+
+| Kênh | Gà/ngày tham chiếu | Heo/ngày tham chiếu |
+|---|---:|---:|
+| K1 | 100 | 5 |
+| K2 | 84 | 4–5 |
+| K3 | 34 | 2 |
+| K4 | 67 | 3–4 |
+| K5 | 34 | 2 |
+| K6 | 17 | 1 |
+| Tổng theo tài liệu | 336 con/ngày | 17 con/ngày |
+
+Lưu ý quan trọng:
+
+Bảng nguồn PDF có tiêu đề cột heo là "Heo/30 ngày", nhưng hàng tổng ghi 17 con/ngày. Đây là điểm chưa thống nhất về đơn vị.
+
+Trong hệ thống:
+
+- Giữ nguyên số liệu tham chiếu gốc.
+- Ghi chú rõ đơn vị đang được hiểu theo ngữ cảnh bình quân ngày.
+- Không dùng số liệu làm tròn làm mục tiêu tổng chính thức.
+- Tổng mục tiêu chiến dịch vẫn là 10.000 con gà và 500 con heo.
+- Quản lý theo tiến độ thực tế và lịch giao hàng được xác nhận.
+
+Bình quân tính toán chính xác:
+
+- 10.000/30 = khoảng 333,33 con gà/ngày.
+- 500/30 = khoảng 16,67 con heo/ngày.
+
+Nếu xây dựng bảng KPI động, cho phép thay đổi số ngày bán hàng dự kiến và tự tính lại bình quân theo mục tiêu từng kênh.
+
+Không ghi đè dữ liệu tham chiếu của tài liệu gốc.
+
+### 8.2. KPI quản trị đối với mỗi nhân viên
+
+- Hoàn thành sản lượng gà và heo được giao.
+- Xây dựng mạng lưới CTV hoạt động thực tế.
+- Phát triển khách hàng mới.
+- Phát triển khách hàng mua lại.
+- Đạt tỷ lệ chuyển đổi từ khách hàng tiềm năng sang đơn hàng.
+- Hoàn thành doanh số.
+- Hoàn thành mục tiêu tiền đặt cọc và thanh toán.
+- Báo cáo kết quả kinh doanh hằng ngày.
+- Báo cáo kết quả kinh doanh hằng tuần.
+
+Không tự thiết lập tỷ lệ chuyển đổi mục tiêu hoặc doanh số bằng tiền khi chưa được duyệt.
+
+### 8.3. Chính sách nhân sự
+
+Nhân viên kinh doanh:
+
+- Lương cố định dự kiến: 8.000.000 đồng/người/tháng.
+- Thưởng KPI.
+- Thưởng vượt doanh số.
+
+CTV:
+
+- Không hưởng lương cố định.
+- Hưởng hoa hồng theo đơn hàng hoàn thành và đã thu được tiền.
+
+Chính sách cụ thể do Kinh doanh phối hợp Kế toán – Tài chính xây dựng và trình Ban điều hành phê duyệt.
+
+### 8.4. Chi phí lương tham chiếu
+
+Cho phép tính toán:
+
+6 nhân viên × 8.000.000 đồng = 48.000.000 đồng/tháng.
+
+Đây chỉ là chi phí lương cố định dự kiến của 6 nhân viên kinh doanh.
+
+Không bao gồm:
+
+- Lương Giám đốc Kinh doanh.
+- Thưởng KPI.
+- Thưởng vượt doanh số.
+- Hoa hồng CTV.
+- Bảo hiểm và các khoản chi phí nhân sự khác.
+- Chi phí đi thị trường.
+- Chi phí truyền thông.
+- Chi phí vận hành.
+
+Không hiển thị 48 triệu đồng như tổng ngân sách kinh doanh.
+
+### 8.5. Giao diện KPI
+
+Tạo bảng gồm:
+
+- Kênh.
+- Nhân viên phụ trách.
+- Chỉ tiêu gà.
+- Chỉ tiêu heo.
+- Khách hàng tiềm năng.
+- Đơn xác nhận.
+- Đơn đã đặt cọc.
+- Sản lượng giao thành công.
+- Doanh số thực tế.
+- Tỷ lệ hoàn thành.
+- Số CTV hoạt động.
+- Ghi chú.
+
+Các cột kết quả thực tế mặc định là null hoặc chưa cập nhật.
+
+Không sinh số liệu demo giống dữ liệu thật.
+
+---
+
+## 9. NỘI DUNG CHI TIẾT – PHẦN 05
+
+## QUY TRÌNH BÁN HÀNG VÀ THANH TOÁN
+
+Thiết kế quy trình dạng Timeline hoặc Stepper gồm 6 bước.
+
+### Bước 1. Tiếp cận khách hàng
+
+Giới thiệu:
+
+- Doanh nghiệp.
+- Sản phẩm.
+- Mô hình nuôi.
+- Chính sách bán hàng.
+
+### Bước 2. Tư vấn và báo giá
+
+Thống nhất:
+
+- Sản phẩm.
+- Số lượng.
+- Giá bán.
+- Địa điểm giao hàng.
+- Ngày giao hàng.
+
+### Bước 3. Xác nhận đơn và đặt cọc 30%
+
+Khách hàng xác nhận đơn hàng và thanh toán trước 30% giá trị đơn.
+
+Điều kiện:
+
+- Giá và chính sách được xác nhận.
+- Nguồn hàng và lịch giao được xác nhận.
+- Không nhận đơn vượt quá năng lực cung ứng.
+
+### Bước 4. Chuẩn bị hàng và giao hàng
+
+Bộ phận Vận hành căn cứ đơn hàng để:
+
+- Chuẩn bị sản phẩm.
+- Đóng gói.
+- Bảo quản.
+- Giao hàng theo lịch.
+
+### Bước 5. Thanh toán 70% còn lại
+
+Khách hàng thanh toán khi nhận và nghiệm thu hàng hóa theo thỏa thuận.
+
+### Bước 6. Đối soát và chăm sóc sau bán
+
+- Kế toán đối soát tiền.
+- Kinh doanh xác nhận hoàn thành đơn.
+- Tiếp tục chăm sóc khách hàng.
+- Theo dõi nhu cầu mua lại.
+
+### 9.1. Công cụ minh họa thanh toán
+
+Tạo Payment Calculator đơn giản:
+
+Đầu vào: Giá trị đơn hàng.
+
+Công thức:
+
+- Tiền đặt cọc = Giá trị đơn hàng × 30%.
+- Tiền thanh toán còn lại = Giá trị đơn hàng × 70%.
+
+Không tự nhập giá trị đơn hàng nếu chưa có dữ liệu.
+
+Đây là công cụ tính toán minh họa, không thực hiện thanh toán thực tế.
+
+### 9.2. Quy định đổi trả
+
+Theo nội dung tài liệu kế hoạch:
+
+- Không áp dụng đổi hàng theo nhu cầu chủ quan sau khi khách đã nhận đúng hàng và kiểm tra.
+- Trường hợp hàng hóa có lỗi do nhà sản xuất: tiếp nhận thông tin, xác minh, lập biên bản.
+- Thực hiện đổi trả hoặc thu hồi theo chính sách được phê duyệt.
+- Có quy trình truy xuất lô hàng.
+- Xác định trách nhiệm giữa các bộ phận.
+
+Đây là nội dung chính sách trình duyệt, chưa phải điều khoản bán hàng chính thức.
+
+Cần có xác nhận của bộ phận Pháp chế và không được làm hạn chế các quyền bắt buộc của người tiêu dùng.
+
+---
+
+## 10. NỘI DUNG CHI TIẾT – PHẦN 06
+
+## LỘ TRÌNH TRIỂN KHAI KINH DOANH TẾT THEO ÂM LỊCH
+
+Thiết kế Timeline trực quan gồm 5 giai đoạn.
+
+### GIAI ĐOẠN 01 – THÁNG 10 ÂM LỊCH
+
+Mục tiêu: Chuẩn bị bộ máy kinh doanh.
+
+Công việc:
+
+- Tuyển dụng 06 nhân viên.
+- Xây dựng mạng lưới CTV.
+- Hoàn thiện hồ sơ sản phẩm.
+- Hoàn thiện tài liệu kinh doanh.
+- Hoàn thiện bảng giá.
+- Hoàn thiện công cụ bán hàng.
+- Đào tạo đội ngũ.
+- Tiếp cận khách hàng.
+- Giới thiệu sản phẩm.
+
+### GIAI ĐOẠN 02 – THÁNG 11 ÂM LỊCH
+
+Mục tiêu: Khai thác khách hàng và chốt đơn.
+
+Công việc:
+
+- Tập trung khai thác 6 kênh khách hàng.
+- Chốt đơn đặt hàng.
+- Xác nhận số lượng gà và heo.
+- Thu đặt cọc 30% theo điều kiện được duyệt.
+- Tổng hợp đơn hàng.
+- Phân bổ sản lượng theo từng kênh.
+- Phân bổ theo từng khách hàng.
+- Phân bổ theo từng đợt giao.
+
+### GIAI ĐOẠN 03 – ĐẦU THÁNG 12 ÂM LỊCH
+
+Mục tiêu: Bắt đầu giao hàng.
+
+Đối tượng ưu tiên:
+
+- Cơ quan.
+- Doanh nghiệp.
+- Đơn vị tổ chức tiệc tất niên.
+- Hội nghị.
+- Sự kiện.
+- Party.
+- Đơn hàng cần sử dụng sớm.
+
+### GIAI ĐOẠN 04 – GIỮA VÀ CUỐI THÁNG 12 ÂM LỊCH
+
+Mục tiêu: Hoàn thành giao hàng cao điểm Tết.
+
+Công việc:
+
+- Giao hàng cho hộ gia đình.
+- Giao hàng đại lý.
+- Giao hàng cửa hàng.
+- Phục vụ các nhóm khách hàng mua sắm Tết.
+- Hoàn tất đơn hàng theo lịch đã cam kết.
+
+### GIAI ĐOẠN 05 – SAU TẾT
+
+Mục tiêu: Chuyển đổi từ chiến dịch thời vụ sang hệ thống kinh doanh thường xuyên.
+
+Công việc:
+
+- Duy trì 6 kênh.
+- Duy trì nhân sự.
+- Duy trì mạng lưới CTV.
+- Mở rộng thị trường.
+- Phát triển đại lý phân phối.
+- Phát triển khách hàng mua thường xuyên.
+- Triển khai mục tiêu 1.000 con gà/ngày.
+
+### Nguyên tắc điều phối sản lượng
+
+- Không nhận đơn vượt khả năng cung ứng.
+- Không xuất bán đồng loạt toàn bộ đàn.
+- Tổ chức bán và giao so le theo từng lứa, từng đợt đặt hàng.
+- Kinh doanh cập nhật đơn hàng hằng ngày để trang trại và Vận hành chủ động chuẩn bị nguồn cung.
+
+### Yêu cầu hiển thị lịch
+
+Ưu tiên giữ lịch âm theo tài liệu.
+
+Nếu bổ sung lịch dương, phải sử dụng dữ liệu lịch âm Việt Nam chính xác, đúng năm âm lịch và múi giờ Việt Nam.
+
+Tháng 10, 11, 12 âm lịch chuẩn bị Tết Đinh Mùi thuộc giai đoạn cuối năm âm lịch trước Tết.
+
+Không hiểu nhầm thành tháng 10, 11, 12 âm lịch của năm Đinh Mùi sau Tết.
+
+Không mặc định "đầu tháng" là một ngày giao hàng đã cam kết.
+
+---
+
+## 11. NỘI DUNG CHI TIẾT – PHẦN 07
+
+## KẾ HOẠCH BẢO ĐẢM NGUỒN HÀNG VÀ GIAO HÀNG ĐẦU THÁNG CHẠP
+
+Đây là một nội dung trọng điểm, cần bố trí thành module riêng trên Dashboard.
+
+### 11.1. Lý do cần giao hàng từ đầu tháng Chạp
+
+Tháng Chạp là giai đoạn cao điểm tổ chức:
+
+- Tổng kết cuối năm.
+- Tiệc tất niên.
+- Hội nghị.
+- Sự kiện.
+- Party.
+
+Đối tượng khách hàng:
+
+- Cơ quan nhà nước.
+- Các ban ngành, đoàn thể.
+- Doanh nghiệp.
+- Nhà máy.
+- Khu công nghiệp.
+- Các tổ chức, hội nhóm.
+- Đơn vị kinh doanh.
+- Nhà hàng.
+- Bếp ăn.
+- Đơn vị tổ chức sự kiện.
+- Khách hàng có nhu cầu đặt thực phẩm phục vụ chương trình cuối năm.
+
+Sản phẩm gà và heo cần sẵn sàng cung ứng từ đầu tháng 12 âm lịch, không chờ đến sát Tết mới bắt đầu giao hàng.
+
+Đây là nhóm khách hàng có khả năng tạo ra đơn hàng số lượng lớn và cần ưu tiên tiếp cận ngay từ tháng 10 và tháng 11 âm lịch.
+
+### 11.2. Phối hợp với Sản xuất/Trang trại
+
+Các nội dung phải xác nhận:
+
+1. Tổng đàn gà đủ điều kiện xuất bán theo mục tiêu 10.000 con.
+2. Tổng đàn heo đủ điều kiện xuất bán theo mục tiêu 500 con.
+3. Thời điểm từng lứa gà và heo đạt tiêu chuẩn xuất bán.
+4. Năng lực xử lý nguyên liệu, sơ chế, làm sạch và đóng gói hút chân không.
+5. Năng lực bảo quản, lưu kho và vận chuyển.
+6. Khả năng giao đúng tiến độ và đúng số lượng cam kết.
+7. Phương án dự phòng khi thiếu hụt hoặc chậm tiến độ.
+
+Đây là các yêu cầu xác nhận năng lực, không phải số lượng nguồn hàng đã được xác nhận thực tế.
+
+### 11.3. Kế hoạch giao hàng theo 3 đợt
+
+| Đợt | Thời gian | Đối tượng ưu tiên |
+|---|---|---|
+| Đợt 1 | Đầu tháng 12 âm lịch | Cơ quan, doanh nghiệp, tiệc tất niên, sự kiện |
+| Đợt 2 | Giữa tháng 12 âm lịch | Đại lý, cửa hàng, nhà hàng, bếp ăn, đơn hàng số lượng lớn |
+| Đợt 3 | Cuối tháng 12 âm lịch | Hộ gia đình và nhu cầu tiêu dùng Tết |
+
+Số lượng cụ thể từng đợt căn cứ:
+
+- Đơn đặt hàng thực tế.
+- Khả năng cung ứng.
+- Lịch xuất đàn được xác nhận.
+
+Không tự chia 10.000 con gà và 500 con heo thành ba đợt bằng nhau.
+
+Không tự sinh ngày xuất đàn, số lượng từng lứa hoặc công suất giao hàng.
+
+### 11.4. Trách nhiệm phối hợp
+
+**Kinh doanh – Nguyễn Thị Liên**
+
+- Tổng hợp đơn hàng.
+- Dự báo sản lượng.
+- Lập lịch giao hàng.
+- Tổng hợp nhu cầu từng kênh.
+
+**Sản xuất/Trang trại**
+
+- Xác nhận số lượng.
+- Xác nhận thời điểm xuất đàn.
+- Xác nhận tiến độ chuẩn bị.
+- Xác nhận khả năng đáp ứng.
+
+**Vận hành**
+
+- Lập kế hoạch sơ chế.
+- Đóng gói.
+- Bảo quản.
+- Vận chuyển.
+
+**Kế toán – Tài chính**
+
+- Kiểm soát tiền đặt cọc.
+- Kiểm soát thanh toán.
+- Quản lý dòng tiền theo từng đợt.
+
+**Pháp chế**
+
+- Bảo đảm hồ sơ.
+- Điều kiện kinh doanh.
+- Quy trình đưa sản phẩm ra thị trường.
+
+### 11.5. Yêu cầu cần Ban Tổng Giám đốc chỉ đạo
+
+Bộ phận Sản xuất/Trang trại cần có văn bản xác nhận:
+
+- Khả năng cung ứng 10.000 con gà.
+- Khả năng cung ứng 500 con heo.
+- Sản lượng có thể xuất bán từ đầu tháng 12 âm lịch.
+- Tiến độ giao hàng theo từng đợt.
+
+Đây là điều kiện quan trọng để Kinh doanh chốt đơn, nhận đặt cọc và cam kết lịch giao hàng với khách hàng.
+
+### 11.6. Supply Readiness Dashboard
+
+Thiết kế bảng:
+
+- Mã lứa.
+- Loại sản phẩm.
+- Số lượng mục tiêu.
+- Số lượng đủ điều kiện được xác nhận.
+- Ngày xuất dự kiến.
+- Ngày xuất được xác nhận.
+- Năng lực xử lý và đóng gói.
+- Năng lực bảo quản.
+- Năng lực giao hàng.
+- Số lượng đã phân bổ.
+- Số lượng có thể tiếp nhận đơn.
+- Người xác nhận.
+- Trạng thái.
+
+Dữ liệu chưa có phải để trống hoặc "Chờ xác nhận".
+
+Không giả lập năng lực nguồn cung thực tế.
+
+---
+
+## 12. NỘI DUNG CHI TIẾT – PHẦN 08
+
+## CÔNG CỤ VÀ TÀI LIỆU HỖ TRỢ KINH DOANH
+
+Mục tiêu là xây dựng đầy đủ hệ thống tài liệu Online và Offline để 06 nhân viên kinh doanh và mạng lưới CTV có thể chủ động tiếp cận, giới thiệu và chốt khách hàng.
+
+### 12.1. Công cụ Online
+
+| Công cụ | Nội dung |
+|---|---|
+| Website | Giới thiệu Organic Việt Nam, vùng nuôi, sản phẩm, liên hệ và đặt hàng |
+| Fanpage Facebook | Truyền thông thương hiệu, sản phẩm, video và chương trình bán hàng |
+| Zalo OA | Giới thiệu sản phẩm, gửi báo giá, chăm sóc và tiếp nhận khách hàng |
+| YouTube | Lưu trữ video giới thiệu trang trại, quy trình nuôi và sản phẩm |
+| TVC quảng cáo | Video giới thiệu doanh nghiệp và sản phẩm gà, heo |
+| Catalogue điện tử | Hình ảnh, đặc điểm, quy cách và thông tin sản phẩm |
+| Biểu mẫu Online | Ghi nhận khách hàng, đơn đặt hàng, đặt cọc, lịch giao và kết quả bán hàng |
+
+### 12.2. Tài liệu Offline
+
+1. Hồ sơ năng lực Organic Việt Nam.
+2. Catalogue giới thiệu sản phẩm gà và heo.
+3. Hồ sơ giới thiệu mô hình chăn nuôi ứng dụng thảo dược.
+4. Bộ hồ sơ pháp lý và hồ sơ đủ điều kiện kinh doanh thực phẩm.
+5. Bảng giá và chính sách chiết khấu theo 6 kênh.
+6. Bảng quy cách sản phẩm, bao bì, trọng lượng.
+7. Phiếu đăng ký đặt hàng, phiếu xác nhận đơn và hợp đồng.
+8. Biểu mẫu thanh toán, giao nhận và nghiệm thu.
+9. Bộ hỏi đáp và tài liệu hướng dẫn tư vấn khách hàng.
+
+### 12.3. Nguyên tắc quản lý tài liệu
+
+Tất cả tài liệu phải thống nhất:
+
+- Bộ nhận diện.
+- Thông tin sản phẩm.
+- Giá bán.
+- Chính sách.
+- Nội dung truyền thông được phê duyệt.
+
+Tạo Sales Enablement Library gồm:
+
+- Tên tài liệu.
+- Phân loại Online/Offline.
+- Mục đích sử dụng.
+- Phòng ban phụ trách.
+- Người phụ trách.
+- Phiên bản.
+- Trạng thái.
+- Ngày cập nhật.
+- File đính kèm nếu có.
+- Liên kết xem và tải xuống nếu có tài nguyên thực tế.
+
+Liên kết các tài liệu đã tồn tại trong module Truyền thông thay vì tạo bản sao trùng lặp.
+
+Nếu tài liệu chưa được cung cấp, hiển thị "Chưa có tài liệu", không tạo link tải giả.
+
+---
+
+## 13. NỘI DUNG CHI TIẾT – PHẦN 09
+
+## PHÂN CÔNG TRÁCH NHIỆM CÁC BỘ PHẬN PHỐI HỢP
+
+Thiết kế Collaboration Matrix.
+
+| Bộ phận | Người phụ trách | Nhiệm vụ và sản phẩm bàn giao |
+|---|---|---|
+| Kinh doanh | Nguyễn Thị Liên | Lập kế hoạch, phân bổ 6 kênh, tuyển 6 nhân viên, xây dựng CTV, chính sách kinh doanh, KPI, đào tạo và quản lý doanh số |
+| Truyền thông – Marketing | Mr. Luân | Website, Fanpage, Zalo OA, YouTube, TVC, catalogue, hình ảnh, video, nội dung, thiết kế ấn phẩm Online và Offline |
+| Pháp chế | Mr. Sang | Hồ sơ pháp lý doanh nghiệp, cơ sở sản xuất, điều kiện kinh doanh thực phẩm, hồ sơ sản phẩm gà và heo, nhãn mác, giấy tờ nguồn gốc và chất lượng |
+| Kế toán – Tài chính | Ms. Ngọc | Giá vốn, giá bán, giá sàn, lợi nhuận, chi phí, ngân sách, chiết khấu, hoa hồng, thanh toán, công nợ và dòng tiền |
+
+Bổ sung hai đầu mối chức năng theo phần 07:
+
+- Sản xuất/Trang trại.
+- Vận hành.
+
+Không tự bổ nhiệm người phụ trách hai đầu mối này.
+
+### Trách nhiệm cụ thể của Giám đốc Kinh doanh – Nguyễn Thị Liên
+
+- Xây dựng kế hoạch kinh doanh tổng thể.
+- Xây dựng kế hoạch chi tiết từng kênh.
+- Tuyển dụng 06 nhân viên kinh doanh có lương cố định.
+- Tuyển dụng và phát triển mạng lưới CTV không lương cố định.
+- Xây dựng chính sách lương.
+- Xây dựng chính sách thưởng.
+- Xây dựng KPI.
+- Xây dựng chính sách hoa hồng.
+- Phối hợp Kế toán xây dựng chính sách thương mại đồng bộ.
+- Xây dựng chương trình đào tạo.
+- Xây dựng quy trình bán hàng.
+- Quản trị đội ngũ.
+- Kiểm soát tiến độ đơn hàng.
+- Kiểm soát đặt cọc.
+- Theo dõi giao hàng.
+- Quản lý doanh số.
+
+Mỗi nhiệm vụ phối hợp cần có:
+
+- Người chủ trì.
+- Đơn vị phối hợp.
+- Sản phẩm bàn giao.
+- Thời hạn nếu được xác nhận.
+- Trạng thái.
+- Điều kiện hoàn thành.
+- Ghi chú.
+
+---
+
+## 14. NỘI DUNG CHI TIẾT – PHẦN 10
+
+## HOÀN THIỆN CHÍNH SÁCH GIÁ, HỒ SƠ SẢN PHẨM VÀ ĐÀO TẠO
+
+Tổ chức thành 4 tab nội dung.
+
+### TAB A – KẾ TOÁN, TÀI CHÍNH
+
+Người phụ trách: Ms. Ngọc.
+
+Cần hoàn thiện bảng tính kinh doanh cho từng sản phẩm và từng kênh, bao gồm:
+
+1. Giá vốn thực tế một con gà.
+2. Giá vốn thực tế một con heo.
+3. Chi phí sản xuất.
+4. Chi phí chăn nuôi.
+5. Chi phí xử lý nguyên liệu và sơ chế.
+6. Chi phí bao bì.
+7. Chi phí vận chuyển.
+8. Giá bán lẻ.
+9. Giá bán sỉ.
+10. Giá bán theo từng nhóm khách hàng.
+11. Giá sàn không được phép bán thấp hơn.
+12. Chiết khấu đại lý.
+13. Hoa hồng nhân viên.
+14. Hoa hồng CTV.
+15. Lợi nhuận gộp.
+16. Lợi nhuận sau chi phí.
+17. Lợi nhuận mục tiêu của công ty.
+18. Ngân sách bán hàng.
+19. Ngân sách truyền thông.
+20. Chi phí vận hành.
+21. Chính sách thanh toán.
+22. Kiểm soát công nợ.
+
+Tạo Price & Profit Framework gồm các trường:
+
+- Sản phẩm.
+- Quy cách.
+- Kênh khách hàng.
+- Đơn vị tính.
+- Giá vốn.
+- Chi phí trực tiếp.
+- Chi phí phân bổ.
+- Giá bán.
+- Giá sàn.
+- Chiết khấu.
+- Hoa hồng.
+- Lợi nhuận.
+- Ngày hiệu lực.
+- Trạng thái phê duyệt.
+
+Không tự tạo giá bán, giá vốn, tỷ lệ chiết khấu, lợi nhuận hoặc ngân sách kinh doanh.
+
+Nếu dữ liệu chưa đủ, công cụ tính toán phải hiển thị "Chưa đủ dữ liệu".
+
+### TAB B – PHÁP CHẾ VÀ HỒ SƠ SẢN PHẨM
+
+Người phụ trách: Mr. Sang.
+
+Cần hoàn thiện:
+
+1. Hồ sơ pháp lý doanh nghiệp.
+2. Hồ sơ đơn vị chịu trách nhiệm sản phẩm.
+3. Hồ sơ pháp lý trang trại.
+4. Hồ sơ cơ sở chăn nuôi.
+5. Hồ sơ cơ sở xử lý, sơ chế và chế biến liên quan.
+6. Hồ sơ kiểm dịch và kiểm soát thú y theo yêu cầu áp dụng.
+7. Hồ sơ an toàn thực phẩm.
+8. Hồ sơ điều kiện cơ sở.
+9. Hồ sơ kiểm nghiệm.
+10. Hồ sơ công bố hoặc tự công bố sản phẩm theo trường hợp áp dụng.
+11. Hồ sơ nguồn gốc.
+12. Hồ sơ truy xuất.
+13. Hồ sơ quy trình sản xuất.
+14. Hồ sơ nhãn hàng hóa.
+15. Hồ sơ bao bì.
+16. Hồ sơ hạn sử dụng.
+17. Hồ sơ bảo quản.
+18. Hồ sơ chất lượng riêng của sản phẩm gà.
+19. Hồ sơ chất lượng riêng của sản phẩm heo.
+20. Hồ sơ chứng minh mô hình chăn nuôi ứng dụng thảo dược.
+
+Đây là danh mục công việc cần rà soát từ tài liệu kế hoạch, không phải kết luận pháp lý rằng tất cả giấy tờ đều bắt buộc trong mọi trường hợp.
+
+Bộ phận Pháp chế chịu trách nhiệm xác định yêu cầu áp dụng.
+
+Không tự tạo hoặc xác nhận chứng nhận, giấy phép hay hồ sơ pháp lý đã hoàn thành.
+
+### TAB C – TRUYỀN THÔNG & MARKETING
+
+Người phụ trách: Mr. Luân.
+
+Cần hoàn thiện:
+
+1. Hồ sơ năng lực doanh nghiệp.
+2. Catalogue sản phẩm gà và heo.
+3. Bộ hình ảnh thực tế trang trại.
+4. Hình ảnh quy trình chăn nuôi.
+5. Bộ video giới thiệu mô hình nuôi ứng dụng thảo dược.
+6. TVC giới thiệu sản phẩm.
+7. Bộ nội dung truyền thông chuẩn hóa cho nhân viên.
+8. Bộ nội dung tư vấn chuẩn hóa cho CTV.
+
+Các tài liệu phải thống nhất với Chiến lược truyền thông tổng thể 2027 và kế hoạch truyền thông đợt 1.
+
+Tạo liên kết hai chiều với module Truyền thông đang có.
+
+### TAB D – ĐÀO TẠO KINH DOANH
+
+Người phụ trách: Nguyễn Thị Liên.
+
+Chương trình đào tạo gồm 7 nhóm:
+
+1. Kiến thức sản phẩm và lợi thế cạnh tranh.
+2. Kỹ năng tìm kiếm và tiếp cận khách hàng.
+3. Kỹ năng tư vấn, báo giá và chốt đơn.
+4. Kỹ năng khai thác 6 tệp khách hàng.
+5. Quy trình đặt hàng, đặt cọc, giao nhận và thanh toán.
+6. Sử dụng công cụ Online, catalogue và tài liệu bán hàng.
+7. Quy trình báo cáo KPI và quản lý CTV.
+
+Tạo Training Checklist.
+
+Mỗi nội dung có:
+
+- Tên chương trình.
+- Nội dung đào tạo.
+- Đối tượng tham gia.
+- Người phụ trách.
+- Tài liệu.
+- Thời gian nếu có.
+- Trạng thái.
+- Kết quả đào tạo nếu có dữ liệu.
+
+---
+
+## 15. NỘI DUNG CHI TIẾT – PHẦN 11
+
+## KẾ HOẠCH KINH DOANH SAU TẾT VÀ KIẾN NGHỊ TRIỂN KHAI
+
+### 15.1. Mục tiêu kinh doanh sau Tết đầu năm 2027
+
+Chuyển đổi chiến dịch bán hàng Tết thành hệ thống kinh doanh thường xuyên ngay sau Tết Đinh Mùi 2027.
+
+Duy trì 6 kênh khách hàng.
+
+Phát triển mạng lưới phân phối.
+
+Thực hiện KPI liên tục hằng ngày.
+
+**Mục tiêu trọng tâm: 1.000 con gà/ngày.**
+
+Phát triển đồng bộ nguồn cung, đại lý và đơn hàng thường xuyên.
+
+### 15.2. Phân bổ KPI sau Tết
+
+| Kênh | Tệp khách hàng | Tỷ trọng | KPI gà/ngày |
+|---|---|---:|---:|
+| K1 | Hộ gia đình, cộng đồng | 30% | 300 |
+| K2 | Cửa hàng, đại lý, chợ | 25% | 250 |
+| K3 | Trường học, bếp ăn | 10% | 100 |
+| K4 | Cơ quan, doanh nghiệp | 20% | 200 |
+| K5 | Hội, đoàn thể | 10% | 100 |
+| K6 | Mạng lưới nội bộ | 5% | 50 |
+| Tổng | 6 kênh | 100% | 1.000 |
+
+Tạo biểu đồ KPI theo kênh.
+
+Cho phép tính mục tiêu theo số ngày hoạt động.
+
+Ví dụ minh họa:
+
+- 1.000 con/ngày × 30 ngày = 30.000 con.
+- Đây là kịch bản tính toán nếu hoạt động đủ 30 ngày, không phải mục tiêu tháng chính thức được duyệt trong tài liệu.
+
+Không tự áp dụng KPI này cho toàn bộ 365 ngày năm 2027.
+
+### 15.3. Định hướng phát triển sau Tết
+
+- Duy trì 06 nhân viên kinh doanh.
+- Duy trì mạng lưới CTV.
+- Phát triển thêm đại lý.
+- Phát triển cửa hàng thực phẩm.
+- Phát triển đối tác phân phối.
+- Khai thác khách hàng cơ quan theo hợp đồng.
+- Khai thác bếp ăn tập thể.
+- Khai thác doanh nghiệp.
+- Xây dựng khách hàng mua định kỳ.
+- Phát triển song song sản phẩm gà và heo.
+- Mở rộng thị trường từ Kỳ Anh ra toàn tỉnh Hà Tĩnh.
+- Từng bước mở rộng các địa bàn tiếp theo.
+
+### 15.4. Điều kiện duy trì KPI 1.000 con/ngày
+
+- Nguồn cung được xác nhận.
+- Kế hoạch đàn gối lứa phù hợp.
+- Năng lực xử lý, đóng gói.
+- Năng lực bảo quản.
+- Năng lực giao nhận.
+- Hệ thống đại lý.
+- Hệ thống khách hàng mua thường xuyên.
+- Nhân sự kinh doanh.
+- CTV.
+- Chính sách giá và thương mại.
+- Điều kiện pháp lý sản phẩm.
+
+Các điều kiện trên cần được chuyển thành checklist theo dõi, không mặc định đã hoàn thành.
+
+---
+
+## 16. APPROVAL CENTER – NỘI DUNG TRÌNH BAN ĐIỀU HÀNH PHÊ DUYỆT
+
+Tạo danh mục 11 nội dung trình phê duyệt theo tài liệu.
+
+AP-01. Mục tiêu tiêu thụ 10.000 con gà và 500 con heo dịp Tết.
+
+AP-02. Cơ cấu 06 kênh và chỉ tiêu sản lượng từng kênh.
+
+AP-03. Tuyển dụng 06 nhân viên kinh doanh chính thức.
+
+AP-04. Chính sách lương, thưởng KPI cho nhân viên và hoa hồng cho CTV.
+
+AP-05. Phân công trách nhiệm cụ thể cho các bộ phận phối hợp.
+
+AP-06. Hoàn thiện hồ sơ pháp lý, hồ sơ sản phẩm trước khi triển khai bán hàng.
+
+AP-07. Phê duyệt bảng giá, giá sàn, chiết khấu và ngân sách bán hàng.
+
+AP-08. Phê duyệt quy trình đặt hàng, đặt cọc, giao nhận, thanh toán và đổi trả.
+
+AP-09. Phê duyệt công cụ, tài liệu và chương trình đào tạo kinh doanh.
+
+AP-10. Thống nhất định hướng phát triển thị trường và kế hoạch duy trì KPI 1.000 con gà/ngày sau Tết đầu năm 2027.
+
+AP-11. Chỉ đạo Sản xuất/Trang trại xác nhận khả năng cung ứng và tiến độ giao hàng từ đầu tháng 12 âm lịch, đồng thời chuẩn bị kế hoạch đàn gối lứa đáp ứng 1.000 con gà/ngày sau Tết.
+
+Mỗi nội dung hiển thị:
+
+- Mã.
+- Nội dung.
+- Đơn vị đề xuất.
+- Hồ sơ liên quan.
+- Trạng thái.
+- Cấp có thẩm quyền.
+- Ngày phê duyệt nếu có.
+- Ghi chú hoặc yêu cầu bổ sung.
+
+Không tự tạo quyết định phê duyệt.
+
+Không tạo chữ ký điện tử giả.
+
+Nếu hệ thống hiện tại chỉ là website tra cứu tài liệu, Approval Center là danh mục theo dõi, không được mô tả như chức năng ký duyệt pháp lý chính thức.
+
+---
+
+## 17. ACTION PLAN – CÁC ĐẦU VIỆC CẦN TRIỂN KHAI NGAY
+
+Tạo bảng 9 đầu việc chính xác theo nội dung tài liệu.
+
+| Mã | Đầu việc | Chủ trì | Kết quả cần có |
+|---|---|---|---|
+| BIZ-T01 | Kế hoạch 6 kênh và KPI | Nguyễn Thị Liên | Hoàn thiện phân công và chỉ tiêu |
+| BIZ-T02 | Tuyển dụng 6 nhân viên | Nguyễn Thị Liên | Đủ 6 nhân sự phụ trách kênh |
+| BIZ-T03 | Chính sách CTV | Nguyễn Thị Liên + Ms. Ngọc | Chính sách hoa hồng |
+| BIZ-T04 | Bảng giá và lợi nhuận | Ms. Ngọc | Giá bán, giá sàn, chiết khấu |
+| BIZ-T05 | Hồ sơ pháp lý sản phẩm | Mr. Sang | Bộ hồ sơ đủ điều kiện kinh doanh |
+| BIZ-T06 | Công cụ truyền thông | Mr. Luân | Website, Fanpage, Zalo, TVC, catalogue |
+| BIZ-T07 | Đào tạo bán hàng | Nguyễn Thị Liên | Quy trình và tài liệu đào tạo |
+| BIZ-T08 | Xác nhận nguồn cung | Sản xuất/Trang trại | Lịch xuất đàn và khả năng giao hàng từng đợt |
+| BIZ-T09 | Kế hoạch giao hàng tháng Chạp | Nguyễn Thị Liên + Sản xuất + Vận hành | Lịch giao hàng đầu, giữa và cuối tháng 12 âm lịch |
+
+Mỗi công việc có:
+
+- Mã công việc.
+- Nội dung.
+- Người chủ trì.
+- Đơn vị phối hợp.
+- Kết quả bàn giao.
+- Trạng thái.
+- Deadline nếu được xác nhận.
+- Điều kiện phụ thuộc.
+- Ghi chú.
+- Tài liệu liên quan.
+
+Các công việc xuất hiện ngay trên Dashboard tại khu vực "Kế hoạch sắp tới".
+
+Cho phép lọc:
+
+- Chưa thực hiện.
+- Đang thực hiện.
+- Chờ thông tin.
+- Chờ xác nhận.
+- Chờ phê duyệt.
+- Bị chặn.
+- Hoàn thành.
+
+Không tự tạo ngày hoàn thành.
+
+Không hiển thị công việc quá hạn nếu chưa có deadline xác nhận.
+
+### Điều kiện phụ thuộc đề xuất cho giao diện
+
+- Bảng giá và chính sách cần được xác nhận trước khi phát hành tài liệu chào bán chính thức.
+- Hồ sơ pháp lý và chất lượng cần được xác nhận trước khi thương mại hóa sản phẩm.
+- Nguồn cung và lịch giao phải được xác nhận trước khi cam kết giao hàng, chốt đơn và thu đặt cọc.
+- Tài liệu đào tạo cần thống nhất với thông tin sản phẩm và chính sách được duyệt.
+- Kế hoạch giao hàng phải căn cứ nguồn hàng và đơn đặt hàng thực tế.
+
+Đây là logic tổ chức dữ liệu phục vụ điều hành, không thay thế quy chế phân quyền được doanh nghiệp phê duyệt.
+
+---
+
+## 18. QUAN ĐIỂM ĐIỀU HÀNH
+
+Phải trình bày đầy đủ nội dung sau trong trang kế hoạch.
+
+Kinh doanh là bộ phận trực tiếp chịu trách nhiệm về sản lượng và doanh thu.
+
+Các bộ phận còn lại có trách nhiệm cung cấp đầy đủ công cụ, hồ sơ, chính sách, nguồn hàng và nguồn lực để đội ngũ kinh doanh triển khai hiệu quả.
+
+Đặc biệt, kế hoạch giao hàng đầu tháng 12 âm lịch phải được xác nhận với bộ phận Sản xuất ngay từ giai đoạn chuẩn bị, bảo đảm không xảy ra tình trạng đã nhận đơn, thu tiền đặt cọc nhưng không đáp ứng được tiến độ cung ứng.
+
+Bảng giá, giá vốn, tỷ lệ chiết khấu, lợi nhuận mục tiêu và hồ sơ pháp lý phải được các bộ phận hoàn thiện, xác nhận trước khi triển khai.
+
+---
+
+## 19. TRÌNH KÝ VÀ PHÊ DUYỆT
+
+Tạo section cuối trang toàn văn kế hoạch.
+
+Tiêu đề: TRÌNH KÝ VÀ PHÊ DUYỆT.
+
+Bố cục hai cột.
+
+Cột trái:
+
+NGƯỜI LẬP KẾ HOẠCH
+
+GIÁM ĐỐC KINH DOANH
+
+NGUYỄN THỊ LIÊN
+
+Cột phải:
+
+PHÊ DUYỆT
+
+TỔNG GIÁM ĐỐC
+
+Ký, ghi rõ họ tên và đóng dấu nếu có.
+
+Nội dung kết thúc:
+
+"Kính trình Ban Tổng Giám đốc xem xét, phê duyệt để triển khai thực hiện."
+
+Giữ trống khu vực ký tên.
+
+Có chế độ in tài liệu để phục vụ trình ký.
+
+Không tự tạo chữ ký hoặc con dấu.
+
+---
+
+## 20. KIẾN TRÚC GIAO DIỆN VÀ ĐIỀU HƯỚNG
+
+Sử dụng kiến trúc menu sau trong trang Kinh doanh:
+
+### TỔNG QUAN
+
+- Dashboard kinh doanh.
+- Mục tiêu và sản phẩm.
+- Kế hoạch trọng điểm.
+
+### KẾ HOẠCH KINH DOANH
+
+- Chiến dịch Tết Đinh Mùi 2027.
+- 6 kênh kinh doanh.
+- KPI và sản lượng.
+- Kế hoạch tiếp cận thị trường.
+- Kế hoạch sau Tết.
+
+### TỔ CHỨC TRIỂN KHAI
+
+- Nhân sự và CTV.
+- Quy trình bán hàng.
+- Lộ trình kinh doanh.
+- Nguồn cung và giao hàng.
+- Giá và chính sách.
+- Hồ sơ sản phẩm.
+- Đào tạo.
+- Công việc ưu tiên.
+
+### PHỐI HỢP VÀ QUẢN TRỊ
+
+- Phân công phòng ban.
+- Công cụ hỗ trợ bán hàng.
+- Điều kiện sẵn sàng.
+- Trình phê duyệt.
+
+### TÀI LIỆU
+
+- Đọc toàn bộ kế hoạch.
+- Tài liệu kinh doanh.
+- In kế hoạch.
+- Tài liệu PDF gốc khi được bổ sung.
+
+Không cần tạo sidebar độc lập nếu hệ thống hiện tại đã có sidebar chung.
+
+Có thể sử dụng thanh tab điều hướng ngang và mục lục dọc trong trang chi tiết.
+
+Ưu tiên tối đa khả năng đọc, tránh quá nhiều cấp menu.
+
+Mỗi trang chi tiết phải có nút quay lại Dashboard Kinh doanh.
+
+---
+
+## 21. LIÊN KẾT VỚI CHIẾN LƯỢC TRUYỀN THÔNG HIỆN TẠI
+
+Đây là yêu cầu bắt buộc.
+
+Hệ thống đã có Chiến lược truyền thông tổng thể 2027 và kế hoạch truyền thông xây dựng thương hiệu, phát triển thị trường sản phẩm đợt 1.
+
+Không tạo hai hệ thống tài liệu độc lập không có liên kết.
+
+### 21.1. Mapping các nội dung phối hợp
+
+| Kinh doanh | Truyền thông liên quan |
+|---|---|
+| Ra mắt sản phẩm gà | Chiến dịch sản phẩm đầu tiên |
+| Chiến dịch Tết | Chiến dịch truyền thông Tết 2027 |
+| Catalogue | Quản trị tài liệu sản phẩm |
+| TVC | Sản xuất nội dung và Multimedia |
+| Website | Digital Communications |
+| Fanpage | Kế hoạch nội dung |
+| Bộ hỏi đáp | Truyền thông sản phẩm |
+| Công cụ hỗ trợ CTV | Tài liệu hỗ trợ thương mại |
+| Tiếp cận thị trường | Kế hoạch truyền thông đợt 1 |
+| Phản hồi khách hàng | Quản trị danh tiếng và cải tiến nội dung |
+| Truy xuất nguồn gốc | Truyền thông ADIGO và chất lượng |
+| Trải nghiệm sản phẩm | Event & Brand Experience |
+
+### 21.2. Liên kết từ Kinh doanh
+
+Tại trang công cụ truyền thông, cho phép truy cập đến:
+
+- Chiến lược truyền thông tổng thể 2027.
+- Kế hoạch truyền thông đợt 1.
+- Danh mục công việc truyền thông hỗ trợ kinh doanh.
+- Tài liệu sản phẩm đã có.
+- Catalogue, TVC và các ấn phẩm liên quan.
+
+### 21.3. Liên kết từ Truyền thông
+
+Tại kế hoạch truyền thông đợt 1, bổ sung khu vực:
+
+"Kế hoạch kinh doanh liên quan".
+
+Cho phép truy cập đến:
+
+- Chiến dịch kinh doanh Tết Đinh Mùi 2027.
+- Mục tiêu 10.000 con gà và 500 con heo.
+- Phân bổ 6 kênh kinh doanh.
+- Lịch giao hàng.
+- Danh mục công cụ cần bàn giao.
+- KPI sau Tết.
+
+Không sao chép toàn bộ nội dung kinh doanh vào trang Truyền thông.
+
+Sử dụng ID tham chiếu để truy cập dữ liệu gốc.
+
+### 21.4. Phân biệt phạm vi hai tài liệu
+
+| Nội dung | Kế hoạch truyền thông đợt 1 | Kế hoạch kinh doanh Tết |
+|---|---|---|
+| Trọng tâm | Thương hiệu và sản phẩm gà đợt 1 | Kinh doanh gà và heo |
+| Nhân sự | 3 chuyên trách + 1 kiêm nhiệm đề xuất | 6 nhân viên kinh doanh đề xuất |
+| Tiếp cận | 300 hộ, 80 điểm bán, 30 đầu mối | 6 kênh khách hàng |
+| Quy cách gà | Tài liệu cũ có nguyên con/nửa con | Giai đoạn đầu chỉ nguyên con |
+| Ngân sách | 100 triệu/60 ngày đề xuất | Chưa xác định tổng ngân sách kinh doanh |
+| Chỉ tiêu | Nhận biết, nhu cầu và hỗ trợ bán hàng | Sản lượng và doanh thu |
+| Thời gian | 60 ngày kể từ khi giao triển khai | Theo các giai đoạn âm lịch và sau Tết |
+
+Không cộng trùng ngân sách hoặc nhân sự.
+
+Không cộng chỉ tiêu tiếp cận khách hàng với chỉ tiêu sản lượng.
+
+Không ghi đè nội dung tài liệu truyền thông gốc.
+
+Đối với quy cách gà nguyên con/nửa con, cần hiển thị cảnh báo khác biệt tài liệu. Kế hoạch kinh doanh Tết quy định không bán nửa con trong giai đoạn đầu. Nội dung truyền thông chào bán phải được rà soát theo chính sách sản phẩm và kinh doanh được phê duyệt trước khi phát hành.
+
+---
+
+## 22. YÊU CẦU VỀ UI/UX
+
+Phong cách thiết kế:
+
+- Corporate Enterprise Dashboard.
+- Light Mode.
+- Modern.
+- Professional.
+- Tối giản.
+- Dễ đọc.
+- Nhất quán với website Organic Việt Nam hiện tại.
+
+### Màu sắc
+
+Tái sử dụng design tokens của hệ thống.
+
+Ưu tiên:
+
+- Xanh Organic Việt Nam.
+- Xanh lá đậm cho tiêu đề.
+- Nền trắng.
+- Nền xám sáng.
+- Xanh nhạt cho các vùng dữ liệu phụ trợ.
+- Màu trạng thái phù hợp.
+
+Không dùng màu tím.
+
+Không dùng gradient mạnh.
+
+Không thay đổi nhận diện tổng thể.
+
+Không lạm dụng hiệu ứng glassmorphism trên các bảng dữ liệu quản trị.
+
+### Bố cục thông minh
+
+- KPI card cho chỉ tiêu trọng tâm.
+- Biểu đồ cho tỷ trọng 6 kênh.
+- Timeline cho các giai đoạn kinh doanh.
+- Stepper cho quy trình bán hàng.
+- Table cho phân công và dữ liệu chi tiết.
+- Tabs cho các nhóm nội dung.
+- Checklist cho điều kiện sẵn sàng.
+- Accordion cho các nội dung dài.
+- Drawer hoặc trang chi tiết cho từng kênh.
+- Mục lục có thể điều hướng trực tiếp.
+- Có chế độ đọc toàn văn.
+
+Không trình bày toàn bộ trang dưới dạng hàng loạt card có quá nhiều chữ.
+
+Mỗi section cần có cấu trúc rõ ràng:
+
+Mục tiêu → Nội dung → Chỉ tiêu → Công việc → Kết quả cần đạt.
+
+### Hình ảnh
+
+Có thể bổ sung banner cho kế hoạch kinh doanh Tết và sau Tết.
+
+Ưu tiên sử dụng hình ảnh thực tế đã có trong hệ thống.
+
+Không tự vẽ lại logo Organic Việt Nam và ADIGO.
+
+Không dùng hình ảnh tạo bằng AI để thể hiện như ảnh thực tế của trang trại hoặc sản phẩm doanh nghiệp.
+
+Nếu chưa có banner phù hợp, sử dụng thiết kế typography và icon chuyên nghiệp, không tạo ảnh hoặc tài nguyên giả.
+
+### Responsive
+
+Tối ưu:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Bảng rộng phải có scroll ngang riêng hoặc chuyển sang layout phù hợp trên mobile.
+
+Không để toàn bộ trang web tràn ngang.
+
+---
+
+## 23. KIẾN TRÚC DỮ LIỆU ĐỀ XUẤT
+
+Tổ chức nội dung thành dữ liệu có cấu trúc thay vì hard-code toàn bộ trong component giao diện.
+
+Có thể sử dụng:
+
+- businessStrategy2027.
+- businessPlans.
+- businessProducts.
+- salesChannels.
+- salesKpis.
+- salesPolicies.
+- salesProcess.
+- businessTimeline.
+- supplyReadiness.
+- salesEnablement.
+- departmentResponsibilities.
+- financeRequirements.
+- legalRequirements.
+- trainingPrograms.
+- approvalItems.
+- businessTasks.
+- businessDocuments.
+
+Mỗi kế hoạch có:
+
+- ID.
+- Tên.
+- Phiên bản.
+- Người lập.
+- Phạm vi.
+- Trạng thái.
+- Nguồn tài liệu.
+- Các chỉ tiêu.
+- Các nhóm nội dung.
+- Các công việc liên quan.
+- Các phòng ban liên quan.
+
+Tách riêng dữ liệu kế hoạch gốc và dữ liệu thực hiện.
+
+Dữ liệu kế hoạch gốc phải được bảo toàn.
+
+Khi cập nhật kết quả thực tế, không ghi đè mục tiêu nguồn.
+
+Có thể tái sử dụng dữ liệu của hệ thống hiện tại nếu đã có cơ chế quản trị dự án, công việc hoặc tài liệu.
+
+Không xây dựng CRM, ERP hoặc hệ thống thanh toán mới trong lần cập nhật này.
+
+Nếu hệ thống hiện tại chưa có backend, ưu tiên hiển thị và quản trị cục bộ theo kiến trúc đang sử dụng.
+
+Không tự bổ sung yêu cầu tích hợp AI, API bên ngoài hoặc dịch vụ trả phí.
+
+---
+
+## 24. TRANG ĐỌC TOÀN VĂN KẾ HOẠCH
+
+Bắt buộc xây dựng trang "Đọc toàn bộ kế hoạch kinh doanh".
+
+Trang phải chứa đầy đủ nội dung 11 phần của tài liệu, bao gồm:
+
+- Mục tiêu.
+- Danh mục sản phẩm.
+- Các bảng chỉ tiêu.
+- Chiến lược 6 kênh.
+- KPI nhân viên.
+- Chính sách nhân sự.
+- Quy trình bán hàng.
+- Quy trình thanh toán.
+- Chính sách đổi trả đề xuất.
+- Lộ trình âm lịch.
+- Kế hoạch giao hàng.
+- Công cụ bán hàng.
+- Phân công trách nhiệm.
+- Chính sách giá.
+- Hồ sơ pháp lý.
+- Đào tạo.
+- Kế hoạch sau Tết.
+- 11 nội dung trình phê duyệt.
+- 9 đầu việc triển khai ngay.
+- Quan điểm điều hành.
+- Trang trình ký.
+
+Không sử dụng Dashboard tóm tắt để thay thế trang toàn văn.
+
+Mục đích:
+
+- Người quản lý xem Dashboard để hiểu tổng thể.
+- Người thực hiện xem module công việc để biết nhiệm vụ.
+- Người cần nghiên cứu tài liệu có thể đọc toàn văn.
+- Ban Tổng Giám đốc có thể in tài liệu để xem xét và phê duyệt.
+
+Tạo Print CSS chuyên nghiệp.
+
+Khi in:
+
+- Ẩn sidebar.
+- Ẩn topbar.
+- Ẩn nút điều hướng.
+- Giữ bảng biểu.
+- Giữ tiêu đề.
+- Hiển thị đầy đủ nội dung.
+- Giữ khu vực trình ký.
+- Hỗ trợ khổ giấy A4.
+
+---
+
+## 25. TÀI LIỆU PDF VÀ DOWNLOAD
+
+Do bạn chưa có file PDF gốc, không được giả lập rằng PDF đã tồn tại.
+
+Tạo cấu trúc dữ liệu tài liệu:
+
+- Tên tài liệu: Kế hoạch kinh doanh Tết Đinh Mùi 2027 – Organic Việt Nam.
+- Số trang nguồn: 11.
+- Người lập: Nguyễn Thị Liên.
+- Loại: Kế hoạch kinh doanh.
+- Trạng thái: Trình phê duyệt.
+- File nguồn: Chưa đính kèm.
+
+Cung cấp ngay các chức năng:
+
+- Đọc toàn văn HTML.
+- In tài liệu.
+- Lưu bản HTML thành PDF thông qua chức năng in của trình duyệt.
+
+Chuẩn bị sẵn đường dẫn dự kiến cho file PDF gốc:
+
+`/documents/ORG_Ke_hoach_Kinh_doanh_Tet_2027.pdf`
+
+Khi file PDF thật được bổ sung vào hệ thống, cho phép:
+
+- Xem PDF gốc.
+- Tải PDF gốc.
+
+Trong thời gian chưa có file:
+
+- Không hiển thị link lỗi 404.
+- Không sử dụng URL giả.
+- Có thể ẩn nút tải PDF hoặc hiển thị trạng thái chưa đính kèm.
+- Không gọi bản HTML được in thành PDF là PDF gốc.
+
+---
+
+## 26. QUY CHUẨN NGÔN NGỮ ORGANIC VIỆT NAM
+
+Sử dụng thống nhất:
+
+- Organic Việt Nam.
+- ORGANIC FARM.
+- ORGANIC FOOD.
+- ORGANIC DISTRIBUTION.
+- ADIGO.
+- ADIGO MART.
+- ADIGO MARKETPLACE.
+
+Tên viết tắt doanh nghiệp: ORG.
+
+Các thuật ngữ sử dụng trong nội dung giới thiệu:
+
+- Sản phẩm từ mô hình thảo dược.
+- Gà được nuôi theo mô hình ứng dụng thảo dược.
+- Heo được nuôi theo mô hình ứng dụng thảo dược.
+- Nguồn sản xuất.
+- Kiểm soát chất lượng.
+- Hoàn thiện sản phẩm.
+- Chuỗi cung ứng.
+- Bảo quản và phân phối.
+- Phát triển thị trường.
+
+Không sử dụng:
+
+- Gà hữu cơ.
+- Heo hữu cơ.
+- Gà thảo dược như tên định danh sản phẩm.
+- Heo thảo dược như tên định danh sản phẩm.
+- Các tuyên bố chữa bệnh hoặc công dụng sức khỏe chưa có căn cứ.
+- Các tuyên bố chất lượng tuyệt đối.
+- Các thuật ngữ nhạy cảm về xử lý vật nuôi trong nội dung truyền thông công khai.
+
+Đối với hồ sơ pháp lý, nghiệp vụ nội bộ và hồ sơ chi phí, không làm mất nội dung chuyên môn hoặc yêu cầu pháp lý của tài liệu nguồn khi chuẩn hóa câu chữ.
+
+---
+
+## 27. YÊU CẦU KIỂM THỬ
+
+Trước khi hoàn thành, kiểm tra toàn bộ:
+
+### Kiểm thử điều hướng
+
+- Card Kinh doanh trên trang chủ hoạt động.
+- Mở đúng trang Business Strategy & Execution.
+- Không ảnh hưởng card Truyền thông.
+- Không ảnh hưởng các phòng ban khác.
+- Có thể quay lại trang chủ.
+- Có thể truy cập từng kế hoạch từ Dashboard.
+- Có thể truy cập chi tiết từng kênh kinh doanh.
+- Có thể đọc toàn văn tài liệu.
+
+### Kiểm thử nội dung
+
+- Đủ 11 nhóm nội dung tài liệu gốc.
+- Đủ 6 kênh kinh doanh.
+- Đủ 6 nhóm KPI nhân viên.
+- Đủ 6 bước quy trình bán hàng.
+- Đủ 5 giai đoạn lộ trình kinh doanh.
+- Đủ 3 đợt giao hàng.
+- Đủ 7 nhóm công cụ Online.
+- Đủ 9 nhóm tài liệu Offline.
+- Đủ 11 nội dung trình phê duyệt.
+- Đủ 9 đầu việc cần triển khai ngay.
+- Đủ nội dung trình ký.
+
+### Kiểm thử dữ liệu
+
+- Tổng tỷ trọng 6 kênh = 100%.
+- Tổng gà dịp Tết = 10.000 con.
+- Tổng heo dịp Tết = 500 con.
+- Tổng KPI gà/ngày sau Tết = 1.000 con.
+- Tỷ lệ đặt cọc + thanh toán còn lại = 100%.
+- Lương cố định dự kiến 6 nhân viên = 48 triệu đồng/tháng.
+- Không nhầm chi phí lương với tổng ngân sách.
+- Có ghi chú về sai khác đơn vị KPI heo trong bảng tài liệu gốc.
+- Không dùng KPI bình quân làm tròn để thay thế tổng sản lượng mục tiêu.
+- Không sinh dữ liệu giá bán, nguồn cung hoặc doanh thu giả.
+- Không tự chuyển trạng thái phê duyệt.
+
+### Kiểm thử liên kết
+
+- Liên kết Kinh doanh với Truyền thông.
+- Liên kết các kế hoạch với công việc.
+- Liên kết KPI với từng kênh.
+- Liên kết hồ sơ với bộ phận phụ trách.
+- Liên kết kế hoạch giao hàng với điều kiện nguồn cung.
+- Không có đường dẫn PDF lỗi khi chưa có file.
+
+### Kiểm thử giao diện
+
+- Không tràn chữ.
+- Không lỗi font tiếng Việt.
+- Không mất nội dung trên mobile.
+- Không có nút placeholder không hoạt động.
+- Không có lỗi JavaScript.
+- Không tạo thêm giao diện thiếu nhất quán với hệ thống hiện tại.
+
+---
+
+## 28. TRÌNH TỰ THỰC HIỆN
+
+Bước 1. Phân tích source code và layout website nội bộ hiện tại.
+
+Bước 2. Xác định component Card Kinh doanh tại section Chiến lược các phòng ban.
+
+Bước 3. Tạo route chi tiết Kinh doanh theo quy ước router hiện có.
+
+Bước 4. Tổ chức toàn bộ nội dung kế hoạch từ Prompt thành dữ liệu có cấu trúc.
+
+Bước 5. Xây dựng Dashboard Kinh doanh.
+
+Bước 6. Xây dựng 2 kế hoạch trọng điểm: Tết và sau Tết.
+
+Bước 7. Xây dựng chi tiết 6 kênh và KPI.
+
+Bước 8. Xây dựng Timeline, quy trình bán hàng, nguồn cung và giao hàng.
+
+Bước 9. Bổ sung nhân sự, tài chính, pháp chế, đào tạo, tài liệu và phối hợp.
+
+Bước 10. Bổ sung Action Plan và Approval Center.
+
+Bước 11. Xây dựng trang đọc toàn văn.
+
+Bước 12. Liên kết với module Truyền thông hiện tại.
+
+Bước 13. Kiểm thử dữ liệu, giao diện và điều hướng.
+
+Bước 14. Hoàn thiện source code.
+
+Không dừng lại ở bước phân tích hoặc đề xuất.
+
+Phải trực tiếp cập nhật mã nguồn hiện tại.
+
+---
+
+## 29. TIÊU CHÍ NGHIỆM THU CUỐI CÙNG
+
+Khi người dùng bấm vào ô Kinh doanh trên trang chủ, có thể:
+
+1. Xem ngay toàn bộ mục tiêu kinh doanh.
+2. Hiểu kế hoạch Tết Đinh Mùi 2027.
+3. Hiểu kế hoạch phát triển sau Tết.
+4. Xem chỉ tiêu từng kênh.
+5. Xem phương thức tiếp cận khách hàng.
+6. Xem KPI nhân viên.
+7. Xem chính sách lương và CTV.
+8. Xem quy trình bán hàng và đặt cọc.
+9. Xem lộ trình giao hàng.
+10. Biết các công việc sắp tới.
+11. Biết người chịu trách nhiệm.
+12. Biết tài liệu và hồ sơ cần hoàn thiện.
+13. Biết các nội dung cần Ban Tổng Giám đốc phê duyệt.
+14. Truy cập kế hoạch truyền thông liên quan.
+15. Đọc và in toàn bộ kế hoạch kinh doanh.
+
+Mục tiêu cuối cùng là:
+
+**Xây dựng module Chiến lược & Kế hoạch kinh doanh 2027 trở thành trung tâm thông tin và điều hành của bộ phận Kinh doanh, đồng bộ với chiến lược truyền thông và toàn bộ hệ sinh thái Organic Việt Nam.**
+
+Giữ nguyên tất cả các chức năng đang có của website. Chỉ mở rộng nội dung và chức năng liên quan đến Kinh doanh theo yêu cầu này.
+
+Hãy bắt đầu cập nhật mã nguồn ngay dựa trên toàn bộ dữ liệu trong Prompt.

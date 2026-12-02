@@ -40,6 +40,7 @@ import {
   registerRemoteSyncHooks,
 } from '../../shared/data-service.js';
 import { ensureRoadmapOverlay, openCampaignModal, setTrackerJumpHandler } from '../../shared/modals.js';
+import { renderRelatedBusinessPlanPanel } from '../business/cross-link.js';
 
 let upcomingWindowDays = 7;
 let trackerFocusId = '';
@@ -756,7 +757,7 @@ export function renderTrackerPage(hostEl) {
 }
 
 export function renderCommDashboard(hostEl) {
-  hostEl.innerHTML = dashboard;
+  hostEl.innerHTML = dashboard + renderRelatedBusinessPlanPanel({ compact: true });
   updateDash();
   renderCloudBar();
 }
@@ -797,7 +798,9 @@ export function renderChapterView(hostEl, n) {
           .map((h) => `<a class="${h.level === 3 ? 'sub' : ''}" href="#p${n}/${h.id}" data-toc="${h.id}">${esc(h.title)}</a>`)
           .join('')
       : '<a href="#p13">Hệ thống tài liệu và phê duyệt</a>'
-  }</div></aside></div><div class="page-nav">${
+  }</div></aside></div>${
+    n === 6 ? renderRelatedBusinessPlanPanel() : ''
+  }<div class="page-nav">${
     n > 1 ? `<a class="btn" href="#p${n - 1}">← ${esc(short[n - 2])}</a>` : '<a class="btn" href="#departments/truyen-thong">← Phòng Truyền thông</a>'
   }${n < 13 ? `<a class="btn" href="#p${n + 1}">${esc(short[n])} →</a>` : '<a class="btn" href="#departments/truyen-thong">Phòng Truyền thông →</a>'}</div>`;
   bindWidgets();

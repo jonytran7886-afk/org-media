@@ -33,7 +33,7 @@ function buildSearchCorpus() {
       title: `${d.documentCode} · ${d.title}`,
       meta: `${categories[d.categoryId] || ''} · ${deptMap[d.departmentId] || ''} · ${d.status}`,
       body: `${d.description} ${d.fileType} ${d.version} ${d.status}`,
-      route: d.readerKind === 'company-profile' ? '#about-company' : `#documents/view/${d.id}`,
+      route: d.readerKind === 'company-profile' ? '#about-company' : d.readerKind === 'business-plan' ? '#departments/kinh-doanh/full-plan' : `#documents/view/${d.id}`,
     });
   });
 
@@ -121,6 +121,62 @@ function buildSearchCorpus() {
     });
   });
 
+  const biz = portal.businessStrategy2027;
+  if (biz) {
+    items.push({
+      kind: 'Kế hoạch kinh doanh 2027',
+      title: `${biz.meta.id} · ${biz.meta.documentTitle}`,
+      meta: `${biz.meta.author} · ${biz.meta.statusShort}`,
+      body: `${biz.meta.scopeLevelNote} 10.000 con gà 500 con heo 1.000 gà/ngày sau Tết`,
+      route: '#departments/kinh-doanh/full-plan',
+    });
+    (biz.kpiOverviewCards || []).forEach((k) => {
+      items.push({
+        kind: 'Kế hoạch kinh doanh 2027',
+        title: `${k.title}: ${k.value}`,
+        meta: `${k.badge} · Phòng Kinh doanh`,
+        body: k.note,
+        route: k.route || '#departments/kinh-doanh',
+      });
+    });
+    (biz.salesChannels || []).forEach((c) => {
+      items.push({
+        kind: 'Kênh kinh doanh (K1–K6)',
+        title: `${c.id} · ${c.name} (${c.sharePct}%)`,
+        meta: `Gà Tết: ${c.tetChicken} · Heo Tết: ${c.tetPig} · Sau Tết: ${c.postTetChickenPerDay} gà/ngày`,
+        body: `${(c.approachMethods || []).join(' ')} ${c.targetDeliverable || ''}`,
+        route: '#departments/kinh-doanh/channels',
+      });
+    });
+    (biz.businessTasks || []).forEach((t) => {
+      items.push({
+        kind: 'Đầu việc kinh doanh',
+        title: `${t.code} · ${t.title}`,
+        meta: `${t.owner} · ${t.stage}`,
+        body: `${t.deliverable} ${t.dependency} ${t.coordinating}`,
+        route: '#departments/kinh-doanh/tasks',
+      });
+    });
+    (biz.approvalItems || []).forEach((ap) => {
+      items.push({
+        kind: 'Phê duyệt kinh doanh',
+        title: `${ap.code} · ${ap.content}`,
+        meta: `${ap.proposer} → ${ap.authority}`,
+        body: `${ap.relatedDocs} ${ap.defaultStatus}`,
+        route: '#departments/kinh-doanh/approvals',
+      });
+    });
+    (biz.businessTimeline?.phases || []).forEach((ph) => {
+      items.push({
+        kind: 'Kế hoạch kinh doanh 2027',
+        title: `${ph.code} · ${ph.lunarPeriod}: ${ph.title}`,
+        meta: 'Lộ trình Âm lịch Tết Đinh Mùi 2027',
+        body: (ph.tasks || []).join(' '),
+        route: '#departments/kinh-doanh/timeline',
+      });
+    });
+  }
+
   return items;
 }
 
@@ -172,6 +228,10 @@ export function searchNow() {
     'Chiến lược Truyền thông V2.1',
     'Chiến dịch',
     'Dự án',
+    'Kế hoạch kinh doanh 2027',
+    'Kênh kinh doanh (K1–K6)',
+    'Đầu việc kinh doanh',
+    'Phê duyệt kinh doanh',
     'Công việc ưu tiên',
   ];
   const grouped = new Map();

@@ -26,6 +26,32 @@
     "isCurrentVersion": true
   },
   {
+    "id": "DOC-STR-BIZ-2027",
+    "documentCode": "ORG-BIZ-2027-001",
+    "title": "Kế hoạch kinh doanh Tết Đinh Mùi 2027 – Organic Việt Nam",
+    "description": "Kế hoạch kinh doanh chiến dịch Tết Đinh Mùi 2027 (10.000 gà, 500 heo, 6 kênh) và kế hoạch phát triển thị trường sau Tết đầu năm 2027 (1.000 con gà/ngày). Người lập: Nguyễn Thị Liên (11 trang nguồn; file PDF gốc chưa đính kèm).",
+    "categoryId": "tai-lieu-doanh-nghiep",
+    "departmentId": "kinh-doanh",
+    "version": "Đề xuất (11 trang nguồn)",
+    "status": "Trình phê duyệt",
+    "issuedDate": "",
+    "effectiveDate": "",
+    "updatedAt": "02/12/2026",
+    "fileType": "HTML / PDF (chưa đính kèm)",
+    "filePath": "",
+    "contentPath": "",
+    "internalRoute": "#departments/kinh-doanh/full-plan",
+    "readerKind": "business-plan",
+    "requiredReading": false,
+    "relatedDocumentIds": [
+      "DOC-STR-COM-2027-V21",
+      "DOC-TRN-CHICKEN-01",
+      "DOC-CORP-PROFILE"
+    ],
+    "aiEnabled": false,
+    "isCurrentVersion": true
+  },
+  {
     "id": "DOC-STR-COM-2027-V20",
     "documentCode": "OVN-COM-STR-2027-V20",
     "title": "Chiến lược truyền thông tổng thể 2027 (Bản lưu trữ gốc V2.0 Final)",

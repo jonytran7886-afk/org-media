@@ -115,8 +115,10 @@ export function getDepartmentById(deptId) {
 }
 
 export function getDepartmentProjectCount(dept) {
-  if (!dept || dept.projectCountSource !== 'communications') return null;
-  return (data.projects || []).length;
+  if (!dept) return null;
+  if (dept.projectCountSource === 'communications') return (data.projects || []).length;
+  if (dept.projectCountSource === 'business') return (portal.businessStrategy2027?.businessTasks || []).length;
+  return null;
 }
 
 export function getProjectProgress(status) {

@@ -3,6 +3,7 @@
 import { $, $$, esc, norm, statusToneClass } from '../../shared/utils.js';
 import { data, portal } from '../../shared/data-service.js';
 import { bindWidgets } from '../communications/widgets.js';
+import { renderBusinessFullPlanView } from '../business/full-plan.js';
 
 export { renderDocumentLibrary as renderDocumentsPage } from './library.js';
 
@@ -33,6 +34,11 @@ export function renderDocumentDetailPage(hostEl, docId) {
 
   const hasFile = Boolean(doc.filePath);
   let readerBody = '';
+
+  if (doc.readerKind === 'business-plan') {
+    renderBusinessFullPlanView(hostEl);
+    return;
+  }
 
   if (doc.readerKind === 'strategy-v21') {
     const tocHtml = (data.sections || [])

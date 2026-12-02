@@ -13,6 +13,7 @@ import { renderDepartmentsDirectoryPage, renderDepartmentWorkspace } from '../mo
 import { renderProjectsEnterprisePage } from '../modules/projects/index.js';
 import { renderOrganizationPage } from '../modules/organization/index.js';
 import { renderTrackerPage, renderAllStrategyDoc, renderChapterView } from '../modules/communications/widgets.js';
+import { getBusinessTabLabel } from '../modules/business/index.js';
 
 const COLLAPSE_STORAGE_KEY = 'ovn-workplace-sidebar-collapsed';
 const GROUPS_STORAGE_KEY = 'ovn-workplace-nav-groups';
@@ -253,7 +254,7 @@ function resolveRoute(rawHash) {
         routeKey: `docs:view:${segs[2]}`,
         navHref: '#documents',
         crumb: ['Tài liệu nội bộ', doc ? doc.title : segs[2]],
-        printable: doc?.readerKind === 'strategy-v21',
+        printable: doc?.readerKind === 'strategy-v21' || doc?.readerKind === 'business-plan',
       };
     }
     return { mode: 'global', handler: 'documents', routeKey: 'docs:all', navHref: '#documents', crumb: ['Tài liệu nội bộ', 'Thư viện tài liệu'], printable: false };
@@ -275,6 +276,7 @@ function resolveRoute(rawHash) {
     const tab = segs[2] || 'overview';
     const dept = getDepartmentById(deptId);
     const isComms = deptId === 'truyen-thong';
+    const isBiz = deptId === 'kinh-doanh' || dept?.workspaceMode === 'business';
     const tabLabels = {
       overview: 'Tổng quan',
       strategy: 'Chiến lược',
@@ -283,7 +285,8 @@ function resolveRoute(rawHash) {
       documents: 'Tài liệu',
       'budget-kpi': 'Ngân sách & KPI',
     };
-    const tabLabel = tabLabels[tab] || 'Tổng quan';
+    const tabLabel = isBiz ? getBusinessTabLabel(tab) : (tabLabels[tab] || 'Tổng quan');
+    const bizIsFullDoc = isBiz && (tab === 'full-plan' || tab === 'print-plan');
     return {
       mode: isComms ? 'comms' : 'global',
       handler: 'dept-workspace',
@@ -291,8 +294,10 @@ function resolveRoute(rawHash) {
       tab,
       routeKey: `dept:${deptId}:${tab}`,
       navHref: isComms ? (tab === 'plans' ? '#departments/truyen-thong/plans' : '#departments/truyen-thong') : '#departments',
-      crumb: ['Chiến lược & Kế hoạch', dept ? dept.name : deptId, ...(tab !== 'overview' ? [tabLabel] : [])],
-      printable: false,
+      crumb: isBiz
+        ? ['Chiến lược các phòng ban', 'Kinh doanh', ...(tab !== 'overview' && tab !== 'dashboard' ? [tabLabel] : [])]
+        : ['Chiến lược & Kế hoạch', dept ? dept.name : deptId, ...(tab !== 'overview' ? [tabLabel] : [])],
+      printable: bizIsFullDoc,
     };
   }
   if (root === 'projects') {
@@ -338,7 +343,12 @@ export function render() {
   const same = currentRouteKey === r.routeKey;
   currentRouteKey = r.routeKey;
 
-  document.body.classList.toggle('allmode', r.handler === 'all' || (r.handler === 'document-view' && r.printable));
+  document.body.classList.toggle(
+    'allmode',
+    r.handler === 'all' ||
+      (r.handler === 'document-view' && r.printable) ||
+      (r.handler === 'dept-workspace' && r.deptId === 'kinh-doanh' && r.printable)
+  );
 
   if (!same) {
     if (r.handler === 'home') renderHomePage(m);
