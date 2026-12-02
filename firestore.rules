@@ -93,6 +93,168 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    // ---- Organic Content Workspace Helpers ----
+    function isNullableString(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function isStringList(val, maxLen) {
+      return val is list && val.size() <= maxLen && (val.size() == 0 || (val[0] is string && val[0].size() <= 240));
+    }
+
+    function isValidContentStatus(status) {
+      return status in [
+        'Ý tưởng',
+        'Bản nháp',
+        'Đang soạn',
+        'Sẵn sàng quay',
+        'Đã quay',
+        'Đang dựng',
+        'Sẵn sàng đăng',
+        'Đã đăng',
+        'Tạm dừng',
+        'Lưu trữ'
+      ];
+    }
+
+    function isValidContentAnalysisStatus(status) {
+      return status in ['none', 'pending', 'completed', 'failed'];
+    }
+
+    function isValidContentItem(data, itemId) {
+      return data.keys().hasAll([
+          'id', 'code', 'ownerId', 'title', 'summary', 'originalContent', 'content',
+          'voiceOver', 'caption', 'hook', 'cta', 'contentType', 'category',
+          'seriesId', 'seriesName', 'episodeNumber', 'brands', 'channels', 'tags',
+          'status', 'scenes', 'estimatedDuration', 'notes', 'complianceNotes',
+          'contentDate', 'plannedShootDate', 'plannedPublishDate', 'actualPublishDate',
+          'videoUrl', 'editedVideoUrl', 'publishedLinks', 'sourceId', 'parentContentId',
+          'isPinned', 'isArchived', 'isDeleted', 'aiAnalyzed', 'aiAnalysisStatus',
+          'aiAnalyzedAt', 'createdAt', 'updatedAt', 'deletedAt', 'createdBy',
+          'updatedBy', 'schemaVersion'
+        ])
+        && data.keys().hasOnly([
+          'id', 'code', 'ownerId', 'title', 'summary', 'originalContent', 'content',
+          'voiceOver', 'caption', 'hook', 'cta', 'contentType', 'category',
+          'seriesId', 'seriesName', 'episodeNumber', 'brands', 'channels', 'tags',
+          'status', 'scenes', 'estimatedDuration', 'notes', 'complianceNotes',
+          'contentDate', 'plannedShootDate', 'plannedPublishDate', 'actualPublishDate',
+          'videoUrl', 'editedVideoUrl', 'publishedLinks', 'sourceId', 'parentContentId',
+          'isPinned', 'isArchived', 'isDeleted', 'aiAnalyzed', 'aiAnalysisStatus',
+          'aiAnalyzedAt', 'createdAt', 'updatedAt', 'deletedAt', 'createdBy',
+          'updatedBy', 'schemaVersion'
+        ])
+        && isValidId(data.id)
+        && data.id == itemId
+        && data.code is string && data.code.size() >= 4 && data.code.size() <= 40 && data.code.matches('^ORG-CT-[0-9]{8}-[A-Z0-9]{4,8}$')
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() <= 240
+        && data.summary is string && data.summary.size() <= 1000
+        && data.originalContent is string && data.originalContent.size() <= 100000
+        && data.content is string && data.content.size() <= 100000
+        && data.voiceOver is string && data.voiceOver.size() <= 60000
+        && data.caption is string && data.caption.size() <= 10000
+        && data.hook is string && data.hook.size() <= 2000
+        && data.cta is string && data.cta.size() <= 1000
+        && data.contentType is string && data.contentType.size() <= 80
+        && data.category is string && data.category.size() <= 100
+        && isNullableString(data.seriesId, 128)
+        && isNullableString(data.seriesName, 160)
+        && (data.episodeNumber == null || ((data.episodeNumber is int || data.episodeNumber is float) && data.episodeNumber >= 0 && data.episodeNumber <= 99999))
+        && isStringList(data.brands, 10)
+        && isStringList(data.channels, 15)
+        && isStringList(data.tags, 25)
+        && isValidContentStatus(data.status)
+        && data.scenes is list && data.scenes.size() <= 100
+        && (data.scenes.size() == 0 || data.scenes[0] is map)
+        && (data.estimatedDuration == null || ((data.estimatedDuration is int || data.estimatedDuration is float) && data.estimatedDuration >= 0 && data.estimatedDuration <= 86400))
+        && data.notes is string && data.notes.size() <= 20000
+        && isStringList(data.complianceNotes, 20)
+        && isNullableString(data.contentDate, 20)
+        && isNullableString(data.plannedShootDate, 20)
+        && isNullableString(data.plannedPublishDate, 20)
+        && isNullableString(data.actualPublishDate, 20)
+        && isNullableString(data.videoUrl, 1000)
+        && isNullableString(data.editedVideoUrl, 1000)
+        && isStringList(data.publishedLinks, 20)
+        && isNullableString(data.sourceId, 128)
+        && isNullableString(data.parentContentId, 128)
+        && data.isPinned is bool
+        && data.isArchived is bool
+        && data.isDeleted is bool
+        && data.aiAnalyzed is bool
+        && isValidContentAnalysisStatus(data.aiAnalysisStatus)
+        && (data.aiAnalyzedAt == null || data.aiAnalyzedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (data.deletedAt == null || data.deletedAt is timestamp)
+        && isNullableString(data.createdBy, 160)
+        && isNullableString(data.updatedBy, 160)
+        && data.schemaVersion is int && data.schemaVersion == 1;
+    }
+
+    function isValidContentVersion(data, itemId, versionId) {
+      return data.keys().hasAll(['id', 'ownerId', 'itemId', 'label', 'title', 'content', 'voiceOver', 'caption', 'scenes', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'itemId', 'label', 'title', 'content', 'voiceOver', 'caption', 'scenes', 'createdBy', 'createdAt'])
+        && isValidId(data.id) && data.id == versionId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && isValidId(data.itemId) && data.itemId == itemId
+        && data.label is string && data.label.size() <= 120
+        && data.title is string && data.title.size() <= 240
+        && data.content is string && data.content.size() <= 100000
+        && data.voiceOver is string && data.voiceOver.size() <= 60000
+        && data.caption is string && data.caption.size() <= 10000
+        && data.scenes is list && data.scenes.size() <= 100
+        && (data.scenes.size() == 0 || data.scenes[0] is map)
+        && isNullableString(data.createdBy, 160)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContentSource(data, sourceId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'rawText', 'itemCount', 'linkedItemIds', 'createdBy', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && data.keys().hasOnly(['id', 'ownerId', 'title', 'rawText', 'itemCount', 'linkedItemIds', 'createdBy', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && isValidId(data.id) && data.id == sourceId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() <= 240
+        && data.rawText is string && data.rawText.size() <= 250000
+        && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100
+        && isStringList(data.linkedItemIds, 100)
+        && isNullableString(data.createdBy, 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.schemaVersion is int && data.schemaVersion == 1;
+    }
+
+    function isValidContentSeries(data, seriesId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'description', 'isArchived', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && data.keys().hasOnly(['id', 'ownerId', 'name', 'description', 'isArchived', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && isValidId(data.id) && data.id == seriesId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.description is string && data.description.size() <= 1000
+        && data.isArchived is bool
+        && isNullableString(data.createdBy, 160)
+        && isNullableString(data.updatedBy, 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.schemaVersion is int && data.schemaVersion == 1;
+    }
+
+    function isValidContentSettings(data, settingsId) {
+      return data.keys().hasAll(['id', 'ownerId', 'customTypes', 'customCategories', 'customBrands', 'customChannels', 'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && data.keys().hasOnly(['id', 'ownerId', 'customTypes', 'customCategories', 'customBrands', 'customChannels', 'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && isValidId(data.id) && data.id == settingsId && data.id == request.auth.uid
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && isStringList(data.customTypes, 30)
+        && isStringList(data.customCategories, 50)
+        && isStringList(data.customBrands, 20)
+        && isStringList(data.customChannels, 20)
+        && isNullableString(data.updatedBy, 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.schemaVersion is int && data.schemaVersion == 1;
+    }
+
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if false;
@@ -189,6 +351,172 @@ service cloud.firestore {
 
         allow delete: if false;
       }
+    }
+
+    // ---- Organic Content Workspace Collections ----
+    match /org_content_items/{itemId} {
+      allow get: if isVerifiedUser()
+        && isValidId(itemId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(itemId)
+        && isValidContentItem(incoming(), itemId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isVerifiedUser()
+        && isValidId(itemId)
+        && existing().ownerId == request.auth.uid
+        && isValidContentItem(incoming(), itemId)
+        && incoming().id == existing().id
+        && incoming().code == existing().code
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().schemaVersion == existing().schemaVersion
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'summary', 'originalContent', 'content', 'voiceOver', 'caption', 'hook', 'cta',
+          'contentType', 'category', 'seriesId', 'seriesName', 'episodeNumber',
+          'brands', 'channels', 'tags', 'status', 'scenes', 'estimatedDuration',
+          'notes', 'complianceNotes', 'contentDate', 'plannedShootDate',
+          'plannedPublishDate', 'actualPublishDate', 'videoUrl', 'editedVideoUrl',
+          'publishedLinks', 'sourceId', 'parentContentId', 'isPinned', 'isArchived',
+          'isDeleted', 'aiAnalyzed', 'aiAnalysisStatus', 'aiAnalyzedAt',
+          'updatedAt', 'deletedAt', 'updatedBy'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(itemId)
+        && existing().ownerId == request.auth.uid;
+
+      match /versions/{versionId} {
+        allow get: if isVerifiedUser()
+          && isValidId(itemId)
+          && isValidId(versionId)
+          && (existing().ownerId == request.auth.uid || isAdmin());
+
+        allow list: if isVerifiedUser()
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(itemId)
+          && isValidId(versionId)
+          && isValidContentVersion(incoming(), itemId, versionId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/org_content_items/$(itemId))
+          && get(/databases/$(database)/documents/org_content_items/$(itemId)).data.ownerId == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser()
+          && isValidId(itemId)
+          && isValidId(versionId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+
+    match /org_content_sources/{sourceId} {
+      allow get: if isVerifiedUser()
+        && isValidId(sourceId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(sourceId)
+        && isValidContentSource(incoming(), sourceId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isVerifiedUser()
+        && isValidId(sourceId)
+        && existing().ownerId == request.auth.uid
+        && isValidContentSource(incoming(), sourceId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().schemaVersion == existing().schemaVersion
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'itemCount', 'linkedItemIds', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(sourceId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /org_content_series/{seriesId} {
+      allow get: if isVerifiedUser()
+        && isValidId(seriesId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(seriesId)
+        && isValidContentSeries(incoming(), seriesId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isVerifiedUser()
+        && isValidId(seriesId)
+        && existing().ownerId == request.auth.uid
+        && isValidContentSeries(incoming(), seriesId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().schemaVersion == existing().schemaVersion
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'isArchived', 'updatedBy', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(seriesId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /org_content_settings/{settingsId} {
+      allow get: if isVerifiedUser()
+        && isValidId(settingsId)
+        && (settingsId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(settingsId)
+        && settingsId == request.auth.uid
+        && isValidContentSettings(incoming(), settingsId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isVerifiedUser()
+        && isValidId(settingsId)
+        && settingsId == request.auth.uid
+        && existing().ownerId == request.auth.uid
+        && isValidContentSettings(incoming(), settingsId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().schemaVersion == existing().schemaVersion
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'customTypes', 'customCategories', 'customBrands', 'customChannels', 'updatedBy', 'updatedAt'
+        ]);
+
+      allow delete: if false;
     }
   }
 }

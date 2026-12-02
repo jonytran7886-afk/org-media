@@ -200,7 +200,7 @@ export function renderProjectsEnterprisePage(hostEl, mode = 'portfolio') {
       </div>
 
       <div class="table-scroll">
-        <table class="tracker-table">
+        <table class="tracker-table is-card-table is-portfolio-cards">
           <thead>
             <tr>
               <th>Mã</th>

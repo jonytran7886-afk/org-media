@@ -22,3 +22,22 @@
 10. **Immutable Field Mutation**: Updating `createdAt` or `ownerId` on an existing `trackerProjects/A01`.
 11. **Blanket Users List Scrape**: Signed-in user attempting `list` on `/users`.
 12. **Unbounded Array Injection**: Writing `completedTasks` with 25 items (> 20) or `weights` with wrong length (!= 8).
+
+---
+
+# Security Specification — Organic Content Workspace Firestore Rules
+
+## 1. Additional Data Invariants
+1. **Owner & Verified User Isolation**: `org_content_items`, `org_content_sources`, `org_content_series`, `org_content_settings`, and subcollection `versions` are readable and writable only by the verified owner (`request.auth.uid == resource.data.ownerId`) or bootstrapped admin.
+2. **Master Gate on Subcollection**: `/org_content_items/{itemId}/versions/{versionId}` verifies via `get()` that parent `/org_content_items/{itemId}` belongs to `request.auth.uid`.
+3. **Immutable Ownership & Provenance**: `id`, `code`, `ownerId`, `createdAt`, `createdBy`, and `schemaVersion` cannot change after creation.
+4. **No Blanket List**: `allow list` on `org_content_*` collections requires `isVerifiedUser() && existing().ownerId == request.auth.uid` (no `get()`/`exists()` inside `allow list`).
+5. **Bounded Payloads**: All strings and arrays have explicit `.size()` limits and first-element type validation.
+
+## 2. Content Workspace Attack Payloads Rejected
+- Cross-user `get` / `list` / `update` / `delete` on `org_content_items`, `org_content_sources`, `org_content_series`, `org_content_settings`.
+- Unverified email or unauthenticated writes.
+- Creating `org_content_items` with invalid `code` or `status` outside the 10 allowed statuses.
+- Mutating `originalContent`? (No, `originalContent` must remain preserved by client logic, and immutable metadata `id`/`code`/`ownerId`/`createdAt`/`createdBy`/`schemaVersion` is enforced by rules).
+- Injecting shadow/ghost keys or oversized > 100KB fields.
+

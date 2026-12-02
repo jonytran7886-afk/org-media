@@ -23,6 +23,7 @@ import {
   type Unsubscribe
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
+import { ContentWorkspaceFirestoreService } from './content-workspace-db';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -181,12 +182,14 @@ class FirebaseTrackerBridge {
   private hasPreferencesDoc = false;
   private initialProjectsLoaded = false;
   private callbacks: BridgeCallbacks | null = null;
+  readonly contentWorkspace = new ContentWorkspaceFirestoreService();
 
   init(callbacks: BridgeCallbacks) {
     this.callbacks = callbacks;
 
     onAuthStateChanged(auth, async (user) => {
       this.cleanupListeners();
+      this.contentWorkspace.unsubscribeAll();
       this.existingProjectIds.clear();
       this.hasPreferencesDoc = false;
       this.initialProjectsLoaded = false;

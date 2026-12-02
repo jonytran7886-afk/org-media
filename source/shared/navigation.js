@@ -14,12 +14,15 @@ import { renderProjectsEnterprisePage } from '../modules/projects/index.js';
 import { renderOrganizationPage } from '../modules/organization/index.js';
 import { renderTrackerPage, renderAllStrategyDoc, renderChapterView } from '../modules/communications/widgets.js';
 import { getBusinessTabLabel } from '../modules/business/index.js';
+import { CW_ICONS } from '../modules/content-workspace/constants.js';
+import { cleanupContentWorkspaceView, renderContentWorkspacePage } from '../modules/content-workspace/index.js';
 
 const COLLAPSE_STORAGE_KEY = 'ovn-workplace-sidebar-collapsed';
 const GROUPS_STORAGE_KEY = 'ovn-workplace-nav-groups';
 
 let currentRouteKey = null;
 let currentMenuMode = null;
+let currentRouteHandler = null;
 
 const GLOBAL_NAV_GROUPS = [
   {
@@ -57,6 +60,13 @@ const GLOBAL_NAV_GROUPS = [
       { icon: '◎', label: 'Chiến lược Tập đoàn', href: '#strategies/group', match: ['#strategies/group'] },
       { icon: '⊞', label: 'Kế hoạch các phòng ban', href: '#departments', match: ['#departments'] },
       { icon: '◷', label: 'Lộ trình trọng tâm', href: '#strategies', match: ['#strategies'] },
+      {
+        iconSvg: CW_ICONS.notebookPen,
+        lockBadge: true,
+        label: 'Kịch bản & Nhật ký',
+        href: '#content-workspace',
+        match: ['#content-workspace'],
+      },
     ],
   },
   {
@@ -177,9 +187,13 @@ function buildGlobalSidebarHtml(activeHref) {
           ${g.items
             .map(
               (it) =>
-                `<a href="${esc(it.href)}" data-nav="${esc(it.href)}"><span class="iconnav" aria-hidden="true">${esc(
-                  it.icon
-                )}</span><span>${esc(it.label)}</span></a>`
+                `<a href="${esc(it.href)}" data-nav="${esc(it.href)}"><span class="iconnav" aria-hidden="true">${
+                  it.iconSvg ? it.iconSvg : esc(it.icon)
+                }</span><span class="nav-text">${esc(it.label)}</span>${
+                  it.lockBadge
+                    ? `<span class="nav-lock-badge" title="Được bảo vệ bằng mã PIN" aria-label="Được bảo vệ bằng mã PIN">${CW_ICONS.lock}</span>`
+                    : ''
+                }</a>`
             )
             .join('')}
         </div>
@@ -203,9 +217,22 @@ function buildGlobalSidebarHtml(activeHref) {
 
 function resolveRoute(rawHash) {
   const raw = (rawHash || '').replace(/^#/, '').trim();
-  const clean = raw || 'home';
+  const pathClean = (location.pathname || '').replace(/^\/+|\/+$/g, '');
+  const clean = raw || (pathClean.startsWith('content-workspace') ? pathClean : 'home');
   const segs = clean.split('/').filter(Boolean);
   const root = segs[0] || 'home';
+  if (root === 'content-workspace') {
+    const subRoute = segs.slice(1).join('/');
+    return {
+      mode: 'global',
+      handler: 'content-workspace',
+      subRoute,
+      routeKey: `content-workspace:${subRoute}`,
+      navHref: '#content-workspace',
+      crumb: ['Chiến lược & Kế hoạch', 'Kịch bản & Nhật ký'],
+      printable: false,
+    };
+  }
   if (root === 'about-company' || (root === 'documents' && segs[1] === 'view' && segs[2] === 'DOC-CORP-PROFILE')) {
     return { mode: 'global', handler: 'about-company', routeKey: 'about-company', target: root === 'about-company' ? segs[1] : null, navHref: '#about-company', crumb: ['Giới thiệu doanh nghiệp'], printable: false };
   }
@@ -341,7 +368,11 @@ export function render() {
   }
 
   const same = currentRouteKey === r.routeKey;
+  if (currentRouteHandler === 'content-workspace' && r.handler !== 'content-workspace') {
+    cleanupContentWorkspaceView();
+  }
   currentRouteKey = r.routeKey;
+  currentRouteHandler = r.handler;
 
   document.body.classList.toggle(
     'allmode',
@@ -352,6 +383,7 @@ export function render() {
 
   if (!same) {
     if (r.handler === 'home') renderHomePage(m);
+    else if (r.handler === 'content-workspace') renderContentWorkspacePage(m, r.subRoute);
     else if (r.handler === 'about-company') renderAboutCompany(m);
     else if (r.handler === 'announcements') renderAnnouncementsPage(m);
     else if (r.handler === 'documents') renderDocumentsPage(m);

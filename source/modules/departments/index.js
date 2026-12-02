@@ -100,7 +100,7 @@ function renderDeptDocumentsList(dept) {
         <a href="#documents" class="textlink">Mở Thư viện trung tâm →</a>
       </div>
       <div class="table-scroll">
-        <table class="tracker-table">
+        <table class="tracker-table is-card-table is-dept-doc-cards">
           <thead>
             <tr>
               <th>Mã</th>
@@ -116,12 +116,12 @@ function renderDeptDocumentsList(dept) {
               .map(
                 (d) => `
               <tr>
-                <td><code>${esc(d.documentCode)}</code></td>
-                <td><strong>${esc(d.title)}</strong><div class="tracker-deliverable">${esc(d.description)}</div></td>
-                <td>${esc(categories[d.categoryId] || d.categoryId)}</td>
-                <td>${esc(d.version || 'Chưa cập nhật')}</td>
-                <td><span class="wp-status-tag ${statusToneClass(d.status)}">${esc(d.status)}</span></td>
-                <td><a class="btn small" href="#documents/view/${esc(d.id)}">${d.status === 'Chưa cập nhật' ? 'Chi tiết' : 'Đọc tài liệu'}</a></td>
+                <td data-label="Mã"><code>${esc(d.documentCode)}</code></td>
+                <td data-label="Tên tài liệu"><strong>${esc(d.title)}</strong><div class="tracker-deliverable">${esc(d.description)}</div></td>
+                <td data-label="Danh mục">${esc(categories[d.categoryId] || d.categoryId)}</td>
+                <td data-label="Phiên bản">${esc(d.version || 'Chưa cập nhật')}</td>
+                <td data-label="Trạng thái"><span class="wp-status-tag ${statusToneClass(d.status)}">${esc(d.status)}</span></td>
+                <td data-label="Thao tác"><a class="btn small" href="#documents/view/${esc(d.id)}">${d.status === 'Chưa cập nhật' ? 'Chi tiết' : 'Đọc tài liệu'}</a></td>
               </tr>`
               )
               .join('')}
@@ -382,7 +382,7 @@ export function renderDepartmentWorkspace(hostEl, deptId, tab = 'overview') {
   // Standard unified layout for the other 7 departments (consistent Workspace component)
   if (activeTab === 'overview') {
     body.innerHTML = `
-      <div class="statusbar">
+      <div class="statusbar wp-dept-statusbar">
         <div class="tile"><strong>${esc(dept.strategyStatus)}</strong><small>Tình trạng chiến lược</small></div>
         <div class="tile"><strong>${projectCount !== null ? projectCount : 'Chưa cập nhật'}</strong><small>Dự án đang quản lý</small></div>
         <div class="tile"><strong>${esc(dept.budgetSummary)}</strong><small>Ngân sách</small></div>

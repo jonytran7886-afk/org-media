@@ -1,6 +1,7 @@
 import { data,portal } from '../../shared/data-service.js';
 export function getAIContext(){
  const route=location.hash.slice(1).split('/'),main=document.getElementById('main');let id=null,sectionId=null;
+ if(route[0]==='content-workspace')return {documentId:null,sectionId:null,title:'Toàn bộ tài liệu nội bộ',kind:'general',available:false};
  if(route[0]==='about-company'||(route[0]==='documents'&&route[2]==='DOC-CORP-PROFILE'))id='DOC-CORP-PROFILE';
  else if(/^p\d+$/.test(route[0])||route[0]==='all'||route[0]==='dashboard'||(route[0]==='departments'&&route[1]==='truyen-thong'))id='DOC-STR-COM-2027-V21';
  else if(route[0]==='documents'&&route[1]==='view')id=route[2];

@@ -10,6 +10,7 @@ import {
 } from '../../shared/data-service.js';
 import { openAnnouncementModal, openCampaignModal } from '../../shared/modals.js';
 import { collectUpcomingItems, openTrackerForProject } from '../communications/widgets.js';
+import { CW_ICONS } from '../content-workspace/constants.js';
 
 const HOME_ICONS = {
   documents:
@@ -188,6 +189,19 @@ export function renderHomePage(hostEl) {
             )
             .join('')}
         </div>
+        <a class="wp-home-protected-card" href="#content-workspace">
+          <div class="wp-home-protected-left">
+            <span class="wp-home-icon-box" aria-hidden="true">${CW_ICONS.notebookPen}</span>
+            <div class="wp-home-protected-copy">
+              <h3>Kịch bản &amp; Nhật ký nội dung</h3>
+              <p>Quản lý ý tưởng, nhật ký công việc và kịch bản truyền thông.</p>
+            </div>
+          </div>
+          <span class="wp-home-protected-lock" title="Được bảo vệ bằng mã PIN" aria-label="Được bảo vệ bằng mã PIN">
+            ${CW_ICONS.lock}
+            <span>Yêu cầu mã PIN</span>
+          </span>
+        </a>
       </section>
 
       ${renderHomeStrategyDirectory()}
