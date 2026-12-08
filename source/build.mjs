@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -725,6 +726,19 @@ const dashboardHtml =
 
 fs.writeFileSync(path.join(root, 'dashboard.html'), dashboardHtml, 'utf8');
 
+// Optional build-time PBKDF2 verifier for static hosting (when STRATEGY_PIN is set during build)
+const envStrategyPin = String(process.env.STRATEGY_PIN || '').trim();
+const buildStrategyVerifier = /^\d{6}$/.test(envStrategyPin)
+  ? (() => {
+      const salt = crypto.randomBytes(16).toString('hex');
+      const iterations = 120000;
+      const hash = crypto
+        .pbkdf2Sync(envStrategyPin, Buffer.from(salt, 'hex'), iterations, 32, 'sha256')
+        .toString('hex');
+      return { salt, iterations, hash };
+    })()
+  : null;
+
 // Bundle modular source/app.js -> IIFE for standalone index.html
 const appResult = await esbuild.build({
   entryPoints: [path.join(root, 'app.js')],
@@ -732,6 +746,9 @@ const appResult = await esbuild.build({
   format: 'iife',
   minify: true,
   write: false,
+  define: {
+    __OVN_STRATEGY_VERIFIER__: JSON.stringify(buildStrategyVerifier),
+  },
 });
 const appBundleCode = appResult.outputFiles[0].text.replace(/<\/script/gi, '<\\/script').trim();
 
