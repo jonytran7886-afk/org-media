@@ -172,6 +172,7 @@ const portalData = {
   onboarding: readJson(path.join(dataDir, 'onboarding.json')),
   strategyCatalog: readJson(path.join(dataDir, 'strategy-catalog.json')),
   businessStrategy2027: readJson(path.join(dataDir, 'business-strategy-2027.json')),
+  adigoLegalChecklist: readJson(path.join(dataDir, 'adigo-legal-checklist.json')),
 };
 
 const cards = (items, cls = 'cards', caption = '') =>

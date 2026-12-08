@@ -5,8 +5,12 @@ import { initFirebaseSync } from './shared/data-service.js';
 import { initSearch, openSearch, closeSearch } from './shared/search.js';
 import { initNavigation, closeNav, render } from './shared/navigation.js';
 import { initAIAssistant } from './modules/ai-assistant/ai-chat.js';
+import { initAdigoCloudSync } from './modules/adigo-legal/store.js';
+import { initStrategyGateStatus } from './shared/strategy-gate.js';
 
 initFirebaseSync();
+initAdigoCloudSync();
+initStrategyGateStatus();
 initSearch();
 initNavigation();
 

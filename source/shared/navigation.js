@@ -16,6 +16,13 @@ import { renderTrackerPage, renderAllStrategyDoc, renderChapterView } from '../m
 import { getBusinessTabLabel } from '../modules/business/index.js';
 import { CW_ICONS } from '../modules/content-workspace/constants.js';
 import { cleanupContentWorkspaceView, renderContentWorkspacePage } from '../modules/content-workspace/index.js';
+import {
+  clearStrategyPinCountdown,
+  ensureStrategyAccessAndRender,
+  isStrategyRoute,
+  isStrategyUnlocked,
+  lockStrategyAccess,
+} from './strategy-gate.js';
 
 const COLLAPSE_STORAGE_KEY = 'ovn-workplace-sidebar-collapsed';
 const GROUPS_STORAGE_KEY = 'ovn-workplace-nav-groups';
@@ -23,6 +30,8 @@ const GROUPS_STORAGE_KEY = 'ovn-workplace-nav-groups';
 let currentRouteKey = null;
 let currentMenuMode = null;
 let currentRouteHandler = null;
+let currentStrategyUnlockedState = null;
+let strategyRenderSeq = 0;
 
 const GLOBAL_NAV_GROUPS = [
   {
@@ -42,6 +51,7 @@ const GLOBAL_NAV_GROUPS = [
       { icon: '⚑', label: 'Chính sách nhân sự', href: '#documents/category/chinh-sach-nhan-su', match: ['#documents/category/chinh-sach-nhan-su'] },
       { icon: '⇄', label: 'Quy trình & Hướng dẫn', href: '#documents/category/quy-trinh-huong-dan', match: ['#documents/category/quy-trinh-huong-dan'] },
       { icon: '❐', label: 'Biểu mẫu nội bộ', href: '#documents/category/bieu-mau-noi-bo', match: ['#documents/category/bieu-mau-noi-bo'] },
+      { icon: '§', label: 'Hồ sơ pháp lý & Tuân thủ', href: '#documents/category/ho-so-phap-ly-tuan-thu', match: ['#documents/category/ho-so-phap-ly-tuan-thu'] },
     ],
   },
   {
@@ -57,9 +67,9 @@ const GLOBAL_NAV_GROUPS = [
     id: 'strategies',
     label: 'CHIẾN LƯỢC & KẾ HOẠCH',
     items: [
-      { icon: '◎', label: 'Chiến lược Tập đoàn', href: '#strategies/group', match: ['#strategies/group'] },
-      { icon: '⊞', label: 'Kế hoạch các phòng ban', href: '#departments', match: ['#departments'] },
-      { icon: '◷', label: 'Lộ trình trọng tâm', href: '#strategies', match: ['#strategies'] },
+      { icon: '◎', label: 'Chiến lược Tập đoàn', href: '#strategies/group', match: ['#strategies/group'], strategyLockBadge: true },
+      { icon: '⊞', label: 'Kế hoạch các phòng ban', href: '#departments', match: ['#departments'], strategyLockBadge: true },
+      { icon: '◷', label: 'Lộ trình trọng tâm', href: '#strategies', match: ['#strategies'], strategyLockBadge: true },
       {
         iconSvg: CW_ICONS.notebookPen,
         lockBadge: true,
@@ -185,16 +195,19 @@ function buildGlobalSidebarHtml(activeHref) {
         </button>
         <div class="nav-group-items">
           ${g.items
-            .map(
-              (it) =>
-                `<a href="${esc(it.href)}" data-nav="${esc(it.href)}"><span class="iconnav" aria-hidden="true">${
-                  it.iconSvg ? it.iconSvg : esc(it.icon)
-                }</span><span class="nav-text">${esc(it.label)}</span>${
-                  it.lockBadge
-                    ? `<span class="nav-lock-badge" title="Được bảo vệ bằng mã PIN" aria-label="Được bảo vệ bằng mã PIN">${CW_ICONS.lock}</span>`
-                    : ''
-                }</a>`
-            )
+            .map((it) => {
+              let badgeHtml = '';
+              if (it.lockBadge) {
+                badgeHtml = `<span class="nav-lock-badge" title="Được bảo vệ bằng mã PIN" aria-label="Được bảo vệ bằng mã PIN">${CW_ICONS.lock}</span>`;
+              } else if (it.strategyLockBadge) {
+                badgeHtml = `<span class="nav-lock-badge" data-strategy-lock-badge title="Yêu cầu mã PIN" aria-label="Yêu cầu mã PIN"${
+                  isStrategyUnlocked() ? ' hidden' : ''
+                }>${CW_ICONS.lock}</span>`;
+              }
+              return `<a href="${esc(it.href)}" data-nav="${esc(it.href)}"><span class="iconnav" aria-hidden="true">${
+                it.iconSvg ? it.iconSvg : esc(it.icon)
+              }</span><span class="nav-text">${esc(it.label)}</span>${badgeHtml}</a>`;
+            })
             .join('')}
         </div>
       </div>`;
@@ -264,7 +277,7 @@ function resolveRoute(rawHash) {
   if (root === 'documents') {
     if (segs[1] === 'category' && segs[2]) {
       const cat = (portal.documentCategories || []).find((c) => c.id === segs[2]);
-      const navMatch = ['#documents/category/noi-quy-quy-che', '#documents/category/chinh-sach-nhan-su', '#documents/category/quy-trinh-huong-dan', '#documents/category/bieu-mau-noi-bo'].includes(`#documents/category/${segs[2]}`)
+      const navMatch = ['#documents/category/noi-quy-quy-che', '#documents/category/chinh-sach-nhan-su', '#documents/category/quy-trinh-huong-dan', '#documents/category/bieu-mau-noi-bo', '#documents/category/ho-so-phap-ly-tuan-thu'].includes(`#documents/category/${segs[2]}`)
         ? `#documents/category/${segs[2]}`
         : '#documents';
       return { mode: 'global', handler: 'documents-cat', categoryId: segs[2], routeKey: `docs:cat:${segs[2]}`, navHref: navMatch, crumb: ['Tài liệu nội bộ', cat ? cat.name : segs[2]], printable: false };
@@ -343,17 +356,69 @@ function resolveRoute(rawHash) {
   return { mode: 'global', handler: 'home', routeKey: 'home', navHref: '#home', crumb: ['Trang chủ'], printable: false };
 }
 
-export function render() {
-  const r = resolveRoute(location.hash);
-  const m = $('#main');
-  if (!m) return;
+function renderResolvedRoute(m, r) {
+  if (r.handler === 'home') renderHomePage(m);
+  else if (r.handler === 'content-workspace') renderContentWorkspacePage(m, r.subRoute);
+  else if (r.handler === 'about-company') renderAboutCompany(m);
+  else if (r.handler === 'announcements') renderAnnouncementsPage(m);
+  else if (r.handler === 'documents') renderDocumentsPage(m);
+  else if (r.handler === 'documents-cat') renderDocumentsPage(m, { categoryId: r.categoryId });
+  else if (r.handler === 'documents-req') renderDocumentsPage(m, { requiredOnly: true });
+  else if (r.handler === 'document-view') renderDocumentDetailPage(m, r.docId);
+  else if (r.handler === 'onboarding') renderOnboardingPage(m);
+  else if (r.handler === 'strategies') renderStrategiesOverviewPage(m);
+  else if (r.handler === 'strategies-group') renderGroupStrategyPage(m);
+  else if (r.handler === 'departments-dir') renderDepartmentsDirectoryPage(m);
+  else if (r.handler === 'dept-workspace') renderDepartmentWorkspace(m, r.deptId, r.tab);
+  else if (r.handler === 'projects') renderProjectsEnterprisePage(m, 'portfolio');
+  else if (r.handler === 'projects-tasks') renderProjectsEnterprisePage(m, 'tasks');
+  else if (r.handler === 'org') renderOrganizationPage(m, 'overview');
+  else if (r.handler === 'org-depts') renderOrganizationPage(m, 'departments');
+  else if (r.handler === 'tracker') renderTrackerPage(m);
+  else if (r.handler === 'all') renderAllStrategyDoc(m);
+  else if (r.handler === 'chapter') renderChapterView(m, r.chapter);
+}
 
-  if (currentMenuMode !== r.mode) {
-    currentMenuMode = r.mode;
-    if (r.mode === 'comms') buildCommsSidebarHtml();
+function ensureStrategyLockButton() {
+  let btn = $('#strategy-lock-btn');
+  if (btn) return btn;
+  const actions = $('.topbar .actions');
+  if (!actions) return null;
+  btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'strategy-lock-btn';
+  btn.className = 'btn small';
+  btn.style.display = 'none';
+  btn.title = 'Khóa khu vực Chiến lược';
+  btn.innerHTML = `${CW_ICONS.lock}<span>Khóa Chiến lược</span>`;
+  btn.onclick = () => lockStrategyAccess();
+  const authEl = $('#topbar-auth', actions);
+  if (authEl) actions.insertBefore(btn, authEl);
+  else actions.appendChild(btn);
+  return btn;
+}
+
+function syncStrategyLockIndicators() {
+  const unlocked = isStrategyUnlocked();
+  $$('[data-strategy-lock-badge]').forEach((el) => {
+    el.hidden = unlocked;
+  });
+  $$('[data-strategy-lock-pill]').forEach((el) => {
+    el.hidden = unlocked;
+  });
+  const lockBtn = ensureStrategyLockButton();
+  if (lockBtn) {
+    lockBtn.style.display = unlocked ? '' : 'none';
+  }
+}
+
+function syncShellChrome(r, same, { allowCommsSidebar = true } = {}) {
+  const effectiveMode = allowCommsSidebar ? r.mode : 'global';
+  if (currentMenuMode !== effectiveMode) {
+    currentMenuMode = effectiveMode;
+    if (effectiveMode === 'comms') buildCommsSidebarHtml();
     else buildGlobalSidebarHtml(r.navHref);
-  } else if (r.mode === 'global') {
-    // Auto-expand nav group matching active route if it was collapsed
+  } else if (effectiveMode === 'global') {
     const activeLink = $(`#nav a[data-nav="${r.navHref}"]`);
     const grp = activeLink?.closest('.nav-group');
     if (grp && grp.classList.contains('collapsed')) {
@@ -367,59 +432,30 @@ export function render() {
     }
   }
 
-  const same = currentRouteKey === r.routeKey;
-  if (currentRouteHandler === 'content-workspace' && r.handler !== 'content-workspace') {
-    cleanupContentWorkspaceView();
-  }
-  currentRouteKey = r.routeKey;
-  currentRouteHandler = r.handler;
-
+  const lockedStrategy = isStrategyRoute(r) && !isStrategyUnlocked();
   document.body.classList.toggle(
     'allmode',
-    r.handler === 'all' ||
-      (r.handler === 'document-view' && r.printable) ||
-      (r.handler === 'dept-workspace' && r.deptId === 'kinh-doanh' && r.printable)
+    !lockedStrategy &&
+      (r.handler === 'all' ||
+        (r.handler === 'document-view' && r.printable) ||
+        (r.handler === 'dept-workspace' && r.deptId === 'kinh-doanh' && r.printable))
   );
-
-  if (!same) {
-    if (r.handler === 'home') renderHomePage(m);
-    else if (r.handler === 'content-workspace') renderContentWorkspacePage(m, r.subRoute);
-    else if (r.handler === 'about-company') renderAboutCompany(m);
-    else if (r.handler === 'announcements') renderAnnouncementsPage(m);
-    else if (r.handler === 'documents') renderDocumentsPage(m);
-    else if (r.handler === 'documents-cat') renderDocumentsPage(m, { categoryId: r.categoryId });
-    else if (r.handler === 'documents-req') renderDocumentsPage(m, { requiredOnly: true });
-    else if (r.handler === 'document-view') renderDocumentDetailPage(m, r.docId);
-    else if (r.handler === 'onboarding') renderOnboardingPage(m);
-    else if (r.handler === 'strategies') renderStrategiesOverviewPage(m);
-    else if (r.handler === 'strategies-group') renderGroupStrategyPage(m);
-    else if (r.handler === 'departments-dir') renderDepartmentsDirectoryPage(m);
-    else if (r.handler === 'dept-workspace') renderDepartmentWorkspace(m, r.deptId, r.tab);
-    else if (r.handler === 'projects') renderProjectsEnterprisePage(m, 'portfolio');
-    else if (r.handler === 'projects-tasks') renderProjectsEnterprisePage(m, 'tasks');
-    else if (r.handler === 'org') renderOrganizationPage(m, 'overview');
-    else if (r.handler === 'org-depts') renderOrganizationPage(m, 'departments');
-    else if (r.handler === 'tracker') renderTrackerPage(m);
-    else if (r.handler === 'all') renderAllStrategyDoc(m);
-    else if (r.handler === 'chapter') renderChapterView(m, r.chapter);
-  }
 
   const crumbEl = $('#crumb');
   if (crumbEl) {
     crumbEl.textContent = ['Organic Việt Nam', ...(r.crumb || [])].join(' / ');
   }
 
-  // Contextual header buttons
   const printBtn = $('#printbtn');
-  if (printBtn) printBtn.style.display = r.printable ? '' : 'none';
+  if (printBtn) printBtn.style.display = r.printable && !lockedStrategy ? '' : 'none';
 
   const contextLink = $('#topbar-context-link');
   if (contextLink) {
-    if (r.mode === 'comms' && r.handler !== 'dept-workspace') {
+    if (!lockedStrategy && r.mode === 'comms' && r.handler !== 'dept-workspace') {
       contextLink.href = '#departments/truyen-thong';
       contextLink.textContent = 'Không gian Truyền thông';
       contextLink.style.display = '';
-    } else if (r.mode === 'comms') {
+    } else if (!lockedStrategy && r.mode === 'comms') {
       contextLink.href = '#home';
       contextLink.textContent = 'Trang chủ Workplace';
       contextLink.style.display = '';
@@ -439,11 +475,12 @@ export function render() {
     a.classList.toggle('active', a.dataset.toc === r.target);
   });
 
+  syncStrategyLockIndicators();
   renderCloudBar();
   closeNav();
   closeSearch();
 
-  if (r.target) {
+  if (!lockedStrategy && r.target) {
     requestAnimationFrame(() => {
       const el = document.getElementById(r.target);
       if (el) {
@@ -463,8 +500,56 @@ export function render() {
   }
 }
 
+export function render() {
+  const r = resolveRoute(location.hash);
+  const m = $('#main');
+  if (!m) return;
+
+  const mySeq = ++strategyRenderSeq;
+  const strategyProtected = isStrategyRoute(r);
+  const unlockedNow = isStrategyUnlocked();
+  const same =
+    currentRouteKey === r.routeKey &&
+    (!strategyProtected || currentStrategyUnlockedState === unlockedNow);
+
+  if (currentRouteHandler === 'content-workspace' && r.handler !== 'content-workspace') {
+    cleanupContentWorkspaceView();
+  }
+  currentRouteKey = r.routeKey;
+  currentRouteHandler = r.handler;
+  currentStrategyUnlockedState = strategyProtected ? unlockedNow : null;
+
+  if (same) {
+    syncShellChrome(r, true, { allowCommsSidebar: !strategyProtected || unlockedNow });
+    return;
+  }
+
+  clearStrategyPinCountdown();
+  m._adigoCleanup?.();
+  m._adigoCleanup = null;
+
+  if (strategyProtected) {
+    syncShellChrome(r, false, { allowCommsSidebar: unlockedNow });
+    ensureStrategyAccessAndRender(
+      m,
+      () => {
+        if (mySeq !== strategyRenderSeq) return;
+        currentStrategyUnlockedState = isStrategyUnlocked();
+        renderResolvedRoute(m, r);
+        syncShellChrome(r, false, { allowCommsSidebar: true });
+      },
+      () => mySeq !== strategyRenderSeq
+    );
+    return;
+  }
+
+  renderResolvedRoute(m, r);
+  syncShellChrome(r, false, { allowCommsSidebar: true });
+}
+
 export function initNavigation() {
   window.addEventListener('hashchange', render);
+  window.addEventListener('ovn-strategy-lock-changed', syncStrategyLockIndicators);
 
   // Desktop sidebar collapse toggle
   try {

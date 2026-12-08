@@ -104,9 +104,9 @@ export function exportFile(filename, content, type) {
 
 export function statusToneClass(status) {
   const s = String(status || '');
-  if (s === 'Hoàn thành' || s === 'Đang có hiệu lực' || s === 'Đã ban hành' || s === 'Đang áp dụng') return 'tone-done';
-  if (s === 'Đang thực hiện' || s === 'Đang triển khai') return 'tone-active';
-  if (s === 'Chờ phê duyệt' || s === 'Bản dự thảo') return 'tone-warn';
-  if (s === 'Tạm dừng' || s === 'Hết hiệu lực') return 'tone-pause';
+  if (s === 'Hoàn thành' || s === 'Đã hoàn thành' || s === 'Đang có hiệu lực' || s === 'Đã ban hành' || s === 'Đang áp dụng' || s === 'Đã duyệt') return 'tone-done';
+  if (s === 'Đang thực hiện' || s === 'Đang triển khai' || s === 'Đang soạn thảo' || s === 'Chờ rà soát' || s === 'Chờ kiểm tra') return 'tone-active';
+  if (s === 'Chờ phê duyệt' || s === 'Bản dự thảo' || s === 'Đang chuẩn bị' || s === 'Cần cập nhật') return 'tone-warn';
+  if (s === 'Tạm dừng' || s === 'Hết hiệu lực' || s === 'Đang vướng mắc') return 'tone-pause';
   return 'tone-muted';
 }

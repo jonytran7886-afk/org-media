@@ -14,6 +14,8 @@ import {
 import { openCampaignModal } from '../../shared/modals.js';
 import { renderBusinessWorkspace } from '../business/index.js';
 import { renderRelatedBusinessPlanPanel } from '../business/cross-link.js';
+import { renderAdigoDepartmentSummaryCard } from '../adigo-legal/index.js';
+import { getAdigoMetrics, subscribeAdigoStore } from '../adigo-legal/store.js';
 
 const TABS = [
   { id: 'overview', label: 'Tổng quan' },
@@ -121,7 +123,7 @@ function renderDeptDocumentsList(dept) {
                 <td data-label="Danh mục">${esc(categories[d.categoryId] || d.categoryId)}</td>
                 <td data-label="Phiên bản">${esc(d.version || 'Chưa cập nhật')}</td>
                 <td data-label="Trạng thái"><span class="wp-status-tag ${statusToneClass(d.status)}">${esc(d.status)}</span></td>
-                <td data-label="Thao tác"><a class="btn small" href="#documents/view/${esc(d.id)}">${d.status === 'Chưa cập nhật' ? 'Chi tiết' : 'Đọc tài liệu'}</a></td>
+                <td data-label="Thao tác"><a class="btn small" href="#documents/view/${esc(d.id)}">${d.readerKind === 'adigo-legal-checklist' ? 'Mở checklist' : d.readerKind === 'adigo-policy-doc' ? 'Xem tài liệu' : d.status === 'Chưa cập nhật' ? 'Chi tiết' : 'Đọc tài liệu'}</a></td>
               </tr>`
               )
               .join('')}
@@ -133,6 +135,9 @@ function renderDeptDocumentsList(dept) {
 }
 
 export function renderDepartmentWorkspace(hostEl, deptId, tab = 'overview') {
+  hostEl._adigoCleanup?.();
+  hostEl._adigoCleanup = null;
+
   const dept = getDepartmentById(deptId);
   if (!dept) {
     hostEl.innerHTML = `
@@ -380,63 +385,80 @@ export function renderDepartmentWorkspace(hostEl, deptId, tab = 'overview') {
   }
 
   // Standard unified layout for the other 7 departments (consistent Workspace component)
-  if (activeTab === 'overview') {
-    body.innerHTML = `
-      <div class="statusbar wp-dept-statusbar">
-        <div class="tile"><strong>${esc(dept.strategyStatus)}</strong><small>Tình trạng chiến lược</small></div>
-        <div class="tile"><strong>${projectCount !== null ? projectCount : 'Chưa cập nhật'}</strong><small>Dự án đang quản lý</small></div>
-        <div class="tile"><strong>${esc(dept.budgetSummary)}</strong><small>Ngân sách</small></div>
-        <div class="tile"><strong>${esc(dept.kpiSummary)}</strong><small>Chỉ tiêu KPI</small></div>
-      </div>
+  const renderStandardBody = () => {
+    if (activeTab === 'overview') {
+      const adigoCard = dept.id === 'san-pham-cong-nghe' ? renderAdigoDepartmentSummaryCard() : '';
+      body.innerHTML = `
+        <div class="statusbar wp-dept-statusbar">
+          <div class="tile"><strong>${esc(dept.strategyStatus)}</strong><small>Tình trạng chiến lược</small></div>
+          <div class="tile"><strong>${projectCount !== null ? projectCount : 'Chưa cập nhật'}</strong><small>Dự án đang quản lý</small></div>
+          <div class="tile"><strong>${esc(dept.budgetSummary)}</strong><small>Ngân sách</small></div>
+          <div class="tile"><strong>${esc(dept.kpiSummary)}</strong><small>Chỉ tiêu KPI</small></div>
+        </div>
 
-      <div class="dashboard-grid" style="margin-bottom:0">
-        <section class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="eyebrow">CHỨC NĂNG &amp; NHIỆM VỤ</div>
-              <h2>Phạm vi đảm nhiệm chính</h2>
-            </div>
-          </div>
-          <ul class="wp-clean-list">
-            ${(dept.functions || []).map((f) => `<li>${esc(f)}</li>`).join('')}
-          </ul>
-        </section>
+        ${adigoCard}
 
-        <section class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="eyebrow">PHỐI HỢP LIÊN PHÒNG BAN</div>
-              <h2>Đầu mối phối hợp trọng tâm</h2>
+        <div class="dashboard-grid" style="margin-bottom:0">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">CHỨC NĂNG &amp; NHIỆM VỤ</div>
+                <h2>Phạm vi đảm nhiệm chính</h2>
+              </div>
             </div>
-            <a href="#organization/departments" class="textlink">Hồ sơ đơn vị →</a>
-          </div>
-          <ul class="wp-clean-list">
-            ${(dept.coordination || []).map((c) => `<li>${esc(c)}</li>`).join('')}
-          </ul>
-        </section>
-      </div>
-    `;
-  } else if (activeTab === 'strategy') {
-    body.innerHTML = renderDeptDocumentsList(dept);
-  } else if (activeTab === 'plans') {
-    body.innerHTML = renderStandardPendingNotice(
-      dept,
-      'Kế hoạch năm / quý / tháng',
-      'Kế hoạch hoạt động chi tiết theo năm, quý, tháng và kế hoạch 90 ngày của phòng ban chưa được cập nhật dữ liệu.'
-    );
-  } else if (activeTab === 'projects') {
-    body.innerHTML = renderStandardPendingNotice(
-      dept,
-      'Danh mục dự án & Công việc',
-      'Phòng ban này chưa có danh mục dự án độc lập được đưa lên cổng thông tin. Các đầu việc phối hợp mở bán 01/2027 hiện đang theo dõi tập trung tại Master Project Tracker.'
-    );
-  } else if (activeTab === 'documents') {
-    body.innerHTML = renderDeptDocumentsList(dept);
-  } else if (activeTab === 'budget-kpi') {
-    body.innerHTML = renderStandardPendingNotice(
-      dept,
-      'Ngân sách & KPI phòng ban',
-      'Dự toán ngân sách và bộ chỉ số KPI chính thức của phòng ban chưa được cập nhật dữ liệu (không hiển thị mặc định 0%).'
-    );
+            <ul class="wp-clean-list">
+              ${(dept.functions || []).map((f) => `<li>${esc(f)}</li>`).join('')}
+            </ul>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">PHỐI HỢP LIÊN PHÒNG BAN</div>
+                <h2>Đầu mối phối hợp trọng tâm</h2>
+              </div>
+              <a href="#organization/departments" class="textlink">Hồ sơ đơn vị →</a>
+            </div>
+            <ul class="wp-clean-list">
+              ${(dept.coordination || []).map((c) => `<li>${esc(c)}</li>`).join('')}
+            </ul>
+          </section>
+        </div>
+      `;
+    } else if (activeTab === 'strategy') {
+      body.innerHTML = renderDeptDocumentsList(dept);
+    } else if (activeTab === 'plans') {
+      body.innerHTML = renderStandardPendingNotice(
+        dept,
+        'Kế hoạch năm / quý / tháng',
+        'Kế hoạch hoạt động chi tiết theo năm, quý, tháng và kế hoạch 90 ngày của phòng ban chưa được cập nhật dữ liệu.'
+      );
+    } else if (activeTab === 'projects') {
+      body.innerHTML = renderStandardPendingNotice(
+        dept,
+        'Danh mục dự án & Công việc',
+        'Phòng ban này chưa có danh mục dự án độc lập được đưa lên cổng thông tin. Các đầu việc phối hợp mở bán 01/2027 hiện đang theo dõi tập trung tại Master Project Tracker.'
+      );
+    } else if (activeTab === 'documents') {
+      const adigoBanner =
+        dept.id === 'san-pham-cong-nghe'
+          ? (() => {
+              const m = getAdigoMetrics();
+              return `<div class="notice"><strong>Hồ sơ pháp lý &amp; Tuân thủ ADIGO-LEGAL-001:</strong> Tiến độ tổng thể hiện đạt <strong>${m.overall.progressPct}%</strong> (${m.overall.completed}/${m.overall.applicable} mục áp dụng). <a href="#documents/view/DOC-ADIGO-LEGAL-001" class="textlink">Mở checklist chi tiết →</a></div>`;
+            })()
+          : '';
+      body.innerHTML = adigoBanner + renderDeptDocumentsList(dept);
+    } else if (activeTab === 'budget-kpi') {
+      body.innerHTML = renderStandardPendingNotice(
+        dept,
+        'Ngân sách & KPI phòng ban',
+        'Dự toán ngân sách và bộ chỉ số KPI chính thức của phòng ban chưa được cập nhật dữ liệu (không hiển thị mặc định 0%).'
+      );
+    }
+  };
+
+  renderStandardBody();
+  if (dept.id === 'san-pham-cong-nghe' && (activeTab === 'overview' || activeTab === 'documents')) {
+    hostEl._adigoCleanup = subscribeAdigoStore(renderStandardBody);
   }
 }

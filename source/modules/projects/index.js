@@ -12,8 +12,11 @@ import {
   renderCloudBar,
 } from '../../shared/data-service.js';
 import { bindTasks, openTrackerForProject, renderUpcomingPanel } from '../communications/widgets.js';
+import { getAdigoAssignedDeadlineTasks, subscribeAdigoStore } from '../adigo-legal/store.js';
 
 export function renderProjectsEnterprisePage(hostEl, mode = 'portfolio') {
+  hostEl._adigoCleanup?.();
+  hostEl._adigoCleanup = null;
   const isTasksMode = mode === 'tasks';
   const allProjects = getAllProjectsUnified();
   const departments = portal.departments || [];
@@ -119,7 +122,7 @@ export function renderProjectsEnterprisePage(hostEl, mode = 'portfolio') {
       '<button class="btn" data-copytasks>Sao chép danh sách công việc</button></div></section>';
 
     body.innerHTML = `
-      <div class="dashboard-grid" style="margin-bottom:0">
+      <div class="dashboard-grid">
         <section class="panel">
           <div class="panel-head">
             <div>
@@ -132,6 +135,7 @@ export function renderProjectsEnterprisePage(hostEl, mode = 'portfolio') {
         </section>
         ${checklistHtml}
       </div>
+      <section class="panel" id="ent-adigo-tasks"></section>
     `;
     renderUpcomingPanel('#ent-upcoming', 12);
     bindTasks();
@@ -141,6 +145,60 @@ export function renderProjectsEnterprisePage(hostEl, mode = 'portfolio') {
         if (/^[A-F]\d\d$/.test(firstId)) openTrackerForProject(firstId);
       };
     });
+
+    const renderAdigoTasksPanel = () => {
+      const slot = $('#ent-adigo-tasks', body);
+      if (!slot) return;
+      const adigoTasks = getAdigoAssignedDeadlineTasks();
+      slot.innerHTML = `
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">ĐỒNG BỘ NGUỒN DUY NHẤT · ADIGO-LEGAL-001</div>
+            <h2>Đầu việc Hồ sơ pháp lý &amp; Tuân thủ ADIGO có người phụ trách &amp; thời hạn (${adigoTasks.length})</h2>
+          </div>
+          <a href="#documents/view/DOC-ADIGO-LEGAL-001" class="btn small primary">Mở checklist ADIGO-LEGAL-001 →</a>
+        </div>
+        ${adigoTasks.length ? `
+          <div class="table-scroll" style="margin-top:0">
+            <table class="tracker-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Hạng mục checklist</th>
+                  <th>Phòng ban phối hợp</th>
+                  <th>Người phụ trách</th>
+                  <th>Ưu tiên</th>
+                  <th>Thời hạn</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${adigoTasks.map((t) => `
+                  <tr class="${t.isOverdue ? 'adigo-row-overdue' : ''}">
+                    <td><code>${esc(t.code)}</code></td>
+                    <td><strong>${esc(t.title)}</strong>${t.isOverdue ? ' <span class="wp-status-tag tone-pause">Quá hạn</span>' : ''}</td>
+                    <td>${esc(t.departmentLabel)}</td>
+                    <td>${esc(t.assignee)}</td>
+                    <td>${esc(t.priority)}</td>
+                    <td><strong>${esc(t.deadlineIso)}</strong></td>
+                    <td><span class="wp-status-tag ${statusToneClass(t.status)}">${esc(t.status)}</span></td>
+                    <td><a class="btn small" href="#documents/view/DOC-ADIGO-LEGAL-001">Cập nhật trong ADIGO-LEGAL-001</a></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : `
+          <div class="notice" style="margin-bottom:0">
+            Hiện chưa có hạng mục nào trong <code>ADIGO-LEGAL-001</code> được gán đồng thời <strong>Người phụ trách</strong> và <strong>Thời hạn</strong>. Khi phân công trên trang chi tiết tài liệu, đầu việc sẽ tự động hiển thị tại đây từ cùng một nguồn dữ liệu.
+          </div>
+        `}
+      `;
+    };
+
+    renderAdigoTasksPanel();
+    hostEl._adigoCleanup = subscribeAdigoStore(renderAdigoTasksPanel);
     return;
   }
 

@@ -255,6 +255,114 @@ service cloud.firestore {
         && data.schemaVersion is int && data.schemaVersion == 1;
     }
 
+    // ---- ADIGO Legal Compliance Checklist Helpers ----
+    function isValidAdigoChecklistStatus(status) {
+      return status in [
+        'Chưa thực hiện',
+        'Đang thực hiện',
+        'Chờ kiểm tra',
+        'Đã hoàn thành',
+        'Đang vướng mắc',
+        'Không áp dụng'
+      ];
+    }
+
+    function isValidAdigoApplicability(val) {
+      return val in ['Chờ xác minh', 'Bắt buộc', 'Khuyến nghị', 'Tùy điều kiện', 'Không áp dụng'];
+    }
+
+    function isValidAdigoPriority(val) {
+      return val in ['Chưa xác định', 'Cao', 'Trung bình', 'Thấp'];
+    }
+
+    function isValidAdigoPolicyStatus(status) {
+      return status in ['Chưa soạn thảo', 'Đang soạn thảo', 'Chờ rà soát', 'Đã duyệt', 'Cần cập nhật'];
+    }
+
+    function isValidAdigoLegalItem(data, docId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'itemCode', 'status', 'applicability',
+          'assignee', 'reviewer', 'priority', 'deadlineIso', 'completionDate',
+          'naReason', 'notes', 'needsPolicyReview', 'policyVersionReviewed',
+          'evidences', 'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'itemCode', 'status', 'applicability',
+          'assignee', 'reviewer', 'priority', 'deadlineIso', 'completionDate',
+          'naReason', 'notes', 'needsPolicyReview', 'policyVersionReviewed',
+          'evidences', 'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && isValidId(data.id) && data.id == docId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.itemCode is string && data.itemCode.size() >= 5 && data.itemCode.size() <= 16
+        && data.itemCode.matches('^[AB]0[1-6]\\.[0-9]{2}$')
+        && isValidAdigoChecklistStatus(data.status)
+        && isValidAdigoApplicability(data.applicability)
+        && (data.status != 'Không áp dụng' || (data.naReason is string && data.naReason.size() >= 3))
+        && data.assignee is string && data.assignee.size() <= 120
+        && data.reviewer is string && data.reviewer.size() <= 120
+        && isValidAdigoPriority(data.priority)
+        && data.deadlineIso is string && data.deadlineIso.size() <= 20
+        && data.completionDate is string && data.completionDate.size() <= 20
+        && data.naReason is string && data.naReason.size() <= 500
+        && data.notes is string && data.notes.size() <= 2000
+        && data.needsPolicyReview is bool
+        && data.policyVersionReviewed is string && data.policyVersionReviewed.size() <= 40
+        && data.evidences is list && data.evidences.size() <= 20
+        && (data.evidences.size() == 0 || data.evidences[0] is map)
+        && isNullableString(data.updatedBy, 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.schemaVersion is int && data.schemaVersion == 1;
+    }
+
+    function isValidAdigoLegalPolicy(data, docId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'policyCode', 'status', 'version',
+          'summary', 'content', 'approvedBy', 'approvedAt',
+          'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'policyCode', 'status', 'version',
+          'summary', 'content', 'approvedBy', 'approvedAt',
+          'updatedBy', 'createdAt', 'updatedAt', 'schemaVersion'
+        ])
+        && isValidId(data.id) && data.id == docId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.policyCode is string && data.policyCode.size() >= 10 && data.policyCode.size() <= 20
+        && data.policyCode.matches('^ADIGO-POL-0[1-9]$')
+        && isValidAdigoPolicyStatus(data.status)
+        && data.version is string && data.version.size() <= 40
+        && data.summary is string && data.summary.size() <= 1000
+        && data.content is string && data.content.size() <= 50000
+        && data.approvedBy is string && data.approvedBy.size() <= 160
+        && data.approvedAt is string && data.approvedAt.size() <= 30
+        && isNullableString(data.updatedBy, 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.schemaVersion is int && data.schemaVersion == 1;
+    }
+
+    function isValidAdigoLegalHistory(data, docId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'targetType', 'targetCode', 'action',
+          'summary', 'actor', 'createdAt', 'schemaVersion'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'targetType', 'targetCode', 'action',
+          'summary', 'actor', 'createdAt', 'schemaVersion'
+        ])
+        && isValidId(data.id) && data.id == docId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.targetType in ['item', 'policy']
+        && data.targetCode is string && data.targetCode.size() >= 1 && data.targetCode.size() <= 30
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 600
+        && data.actor is string && data.actor.size() <= 160
+        && data.createdAt is timestamp
+        && data.schemaVersion is int && data.schemaVersion == 1;
+    }
+
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if false;
@@ -516,6 +624,94 @@ service cloud.firestore {
           'customTypes', 'customCategories', 'customBrands', 'customChannels', 'updatedBy', 'updatedAt'
         ]);
 
+      allow delete: if false;
+    }
+
+    // ---- ADIGO Legal Compliance Checklist Collections ----
+    match /adigo_legal_items/{itemId} {
+      allow get: if isVerifiedUser()
+        && isValidId(itemId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(itemId)
+        && isValidAdigoLegalItem(incoming(), itemId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isVerifiedUser()
+        && isValidId(itemId)
+        && existing().ownerId == request.auth.uid
+        && isValidAdigoLegalItem(incoming(), itemId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().itemCode == existing().itemCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().schemaVersion == existing().schemaVersion
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'applicability', 'assignee', 'reviewer', 'priority',
+          'deadlineIso', 'completionDate', 'naReason', 'notes',
+          'needsPolicyReview', 'policyVersionReviewed', 'evidences',
+          'updatedBy', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /adigo_legal_policies/{policyId} {
+      allow get: if isVerifiedUser()
+        && isValidId(policyId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(policyId)
+        && isValidAdigoLegalPolicy(incoming(), policyId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isVerifiedUser()
+        && isValidId(policyId)
+        && existing().ownerId == request.auth.uid
+        && isValidAdigoLegalPolicy(incoming(), policyId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().policyCode == existing().policyCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().schemaVersion == existing().schemaVersion
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'version', 'summary', 'content', 'approvedBy', 'approvedAt', 'updatedBy', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /adigo_legal_history/{logId} {
+      allow get: if isVerifiedUser()
+        && isValidId(logId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(logId)
+        && isValidAdigoLegalHistory(incoming(), logId)
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if false;
       allow delete: if false;
     }
   }

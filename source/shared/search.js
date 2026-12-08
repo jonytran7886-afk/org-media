@@ -177,6 +177,16 @@ function buildSearchCorpus() {
     });
   }
 
+  (portal.adigoLegalChecklist?.items || []).forEach((item) => {
+    items.push({
+      kind: 'Hồ sơ pháp lý & Tuân thủ ADIGO',
+      title: `${item.code} · ${item.title}`,
+      meta: `${item.groupCode} · ${item.groupTitle} · ${item.departmentLabel}`,
+      body: `${item.linkedPolicyCode || ''} ${item.section === 'A' ? 'Cập nhật website adigo.com.vn' : 'Chuẩn bị hồ sơ tài liệu'}`,
+      route: '#documents/view/DOC-ADIGO-LEGAL-001',
+    });
+  });
+
   return items;
 }
 
@@ -221,6 +231,7 @@ export function searchNow() {
   // Group results by content type while keeping clear order
   const groupOrder = [
     'Tài liệu',
+    'Hồ sơ pháp lý & Tuân thủ ADIGO',
     'Phòng ban',
     'Thông báo',
     'Hội nhập nhân viên',

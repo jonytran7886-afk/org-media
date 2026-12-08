@@ -41,3 +41,21 @@
 - Mutating `originalContent`? (No, `originalContent` must remain preserved by client logic, and immutable metadata `id`/`code`/`ownerId`/`createdAt`/`createdBy`/`schemaVersion` is enforced by rules).
 - Injecting shadow/ghost keys or oversized > 100KB fields.
 
+---
+
+# Security Specification — ADIGO Legal Compliance Checklist Firestore Rules
+
+## 1. Additional Data Invariants
+1. **Owner & Verified User Isolation**: `adigo_legal_items`, `adigo_legal_policies`, and `adigo_legal_history` are readable and writable only by the verified owner (`request.auth.uid == existing().ownerId`) or bootstrapped admin on single-document `get`.
+2. **Sensitive Legal & Personal ID Isolation**: Checklist items marked `sensitive: true` (`B01.*`, `B04.*`, `B05.*`) never expose client evidence links/notes to unauthenticated users; server-side Firestore queries require `isVerifiedUser() && existing().ownerId == request.auth.uid`.
+3. **Immutable Audit Trail**: `adigo_legal_history` records are strictly append-only (`allow update: if false; allow delete: if false;`) and require `createdAt == request.time`.
+4. **Strict Enum & Applicability Rules**: `status` must belong to the 6 valid compliance statuses, `applicability` to the 5 allowed values, and `Không áp dụng` requires a non-empty `naReason` enforced both client-side and in Firestore rules (`data.status != 'Không áp dụng' || data.naReason.size() >= 3`).
+5. **No Blanket List & Bounded Payloads**: `allow list` enforces `isVerifiedUser() && existing().ownerId == request.auth.uid`; all strings and `evidences` arrays (max 20 items) have explicit `.size()` bounds.
+
+## 2. ADIGO Legal Attack Payloads Rejected (PERMISSION_DENIED)
+- Unauthenticated or unverified-email `get`, `list`, `create`, `update`, or `delete` on `adigo_legal_items`, `adigo_legal_policies`, or `adigo_legal_history`.
+- Cross-user `ownerId` spoofing on `create` or mutating `ownerId`/`itemCode`/`createdAt` on `update`.
+- Setting `status: "Không áp dụng"` with empty `naReason: ""`.
+- Modifying or deleting an existing `adigo_legal_history` audit entry.
+- Injecting > 20 evidences or > 10KB strings or shadow keys (`isApprovedByAdmin: true`).
+

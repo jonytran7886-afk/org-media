@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import fs from 'node:fs';
 import { createAIRouter } from './server/ai/ai-routes.js';
 import { createContentWorkspaceRouter } from './server/content/content-routes.js';
+import { createStrategyAccessRouter } from './server/strategy/strategy-routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,6 +18,7 @@ app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use('/api/ai', createAIRouter());
 app.use('/api/content-workspace', createContentWorkspaceRouter());
+app.use('/api/strategy-access', createStrategyAccessRouter());
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Không tìm thấy chức năng.' }));
 
 app.use('/documents', express.static(path.join(__dirname, 'public', 'documents')));

@@ -24,6 +24,7 @@ import {
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 import { ContentWorkspaceFirestoreService } from './content-workspace-db';
+import { AdigoLegalFirestoreService } from './adigo-legal-db';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -183,6 +184,7 @@ class FirebaseTrackerBridge {
   private initialProjectsLoaded = false;
   private callbacks: BridgeCallbacks | null = null;
   readonly contentWorkspace = new ContentWorkspaceFirestoreService();
+  readonly adigoLegal = new AdigoLegalFirestoreService();
 
   init(callbacks: BridgeCallbacks) {
     this.callbacks = callbacks;
@@ -190,6 +192,7 @@ class FirebaseTrackerBridge {
     onAuthStateChanged(auth, async (user) => {
       this.cleanupListeners();
       this.contentWorkspace.unsubscribeAll();
+      this.adigoLegal.unsubscribeAll();
       this.existingProjectIds.clear();
       this.hasPreferencesDoc = false;
       this.initialProjectsLoaded = false;

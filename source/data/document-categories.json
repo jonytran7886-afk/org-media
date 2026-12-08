@@ -54,5 +54,12 @@
     "name": "Văn bản nội bộ",
     "description": "Quyết định, thông báo, công văn và các văn bản hướng dẫn điều hành nội bộ.",
     "order": 8
+  },
+  {
+    "id": "ho-so-phap-ly-tuan-thu",
+    "code": "Nhóm I",
+    "name": "Hồ sơ pháp lý & Tuân thủ",
+    "description": "Checklist chuẩn bị hồ sơ thương mại điện tử, bộ tài liệu chính sách website và hồ sơ pháp lý tuân thủ của Organic Việt Nam & ADIGO.",
+    "order": 9
   }
 ]

@@ -4,6 +4,8 @@ import { $, $$, esc, norm, statusToneClass } from '../../shared/utils.js';
 import { data, portal } from '../../shared/data-service.js';
 import { bindWidgets } from '../communications/widgets.js';
 import { renderBusinessFullPlanView } from '../business/full-plan.js';
+import { renderAdigoLegalDocumentPage } from '../adigo-legal/index.js';
+import { renderAdigoPolicyDocView } from '../adigo-legal/policy-view.js';
 
 export { renderDocumentLibrary as renderDocumentsPage } from './library.js';
 
@@ -37,6 +39,16 @@ export function renderDocumentDetailPage(hostEl, docId) {
 
   if (doc.readerKind === 'business-plan') {
     renderBusinessFullPlanView(hostEl);
+    return;
+  }
+
+  if (doc.readerKind === 'adigo-legal-checklist') {
+    renderAdigoLegalDocumentPage(hostEl);
+    return;
+  }
+
+  if (doc.readerKind === 'adigo-policy-doc') {
+    renderAdigoPolicyDocView(hostEl, doc.id);
     return;
   }
 

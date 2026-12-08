@@ -1,5 +1,7 @@
 import { esc } from '../../shared/utils.js';
 import { data } from '../../shared/data-service.js';
+import { isStrategyUnlocked } from '../../shared/strategy-gate.js';
+import { CW_ICONS } from '../content-workspace/constants.js';
 
 // Presentation configuration only; strategy content stays in the shared data service.
 export function renderFeaturedStrategy({ strategy = data, department, banner } = {}) {
@@ -13,7 +15,7 @@ export function renderFeaturedStrategy({ strategy = data, department, banner } =
     [strategy.projects.length, 'dự án'],
   ];
   return `<section class="wp-home-section" aria-labelledby="home-featured-title">
-    <div class="wp-home-head"><h2 id="home-featured-title">Chiến lược nổi bật</h2></div>
+    <div class="wp-home-head"><div class="wp-home-head-title-row"><h2 id="home-featured-title">Chiến lược nổi bật</h2><span class="wp-lock-pill" data-strategy-lock-pill${isStrategyUnlocked() ? ' hidden' : ''} title="Yêu cầu mã PIN" aria-label="Yêu cầu mã PIN">${CW_ICONS.lock}<span>Yêu cầu mã PIN</span></span></div></div>
     <div class="wp-featured-strategy">
       <a class="wp-featured-art" href="#dashboard" aria-label="Xem chiến lược truyền thông"><img src="${esc(banner)}" width="2172" height="724" fetchpriority="high" alt="Chiến lược truyền thông tổng thể Organic Việt Nam 2027"></a>
       <div class="wp-featured-info"><div class="wp-featured-meta"><span>${esc(meta.version?.split(' – ')[0])}</span><span>${esc(meta.status)}</span></div>
